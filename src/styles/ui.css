@@ -384,6 +384,13 @@
   .ui-status-message[data-tone="error"] { color: var(--ui-color-text-error); }
   .ui-status-message[data-flush] { margin-top: 0; }
 
+  .ui-spinner {
+    flex: none; align-self: center; display: inline-block; box-sizing: border-box; width: 14px; height: 14px;
+    border: 2px solid var(--ui-color-border-default); border-top-color: var(--ui-color-text-default); border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) { .ui-spinner { animation: ui-spin 1s linear infinite; } }
+  @keyframes ui-spin { to { transform: rotate(360deg); } }
+
   /* Mark, message and dismiss share grid row 1 and the mark centres on that row, which holds only the message lines.
      The slot sits in row 2 under the text column, so it never moves the mark. */
   .ui-message-row {

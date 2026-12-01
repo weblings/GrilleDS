@@ -185,3 +185,15 @@ item still calls `onSelectionChange` with the same key, so a wrapper that forwar
 for a choice that did not change.
 
 **Fix:** compare the new key with the current `selectedKey` and call `onChange` only when it differs.
+
+---
+
+## Vitest returns empty CSS for a stylesheet import unless `test.css.include` names it
+Tags: vitest, css, testing, reduced-motion, vite-config
+Applies-when: a test must read the text of `src/styles/ui.css`, e.g. to check a rule sits inside a media query
+
+Grille-sar.15 (2026-11-30): a test importing `ui.css?raw` or `?inline` got an empty string, because vitest skips CSS
+processing by default. `node:fs` is banned in `src/` by the boundary check, so reading the file directly was not an
+option either.
+
+**Fix:** set `test: { css: { include: [/styles\/ui\.css/] } }` in `vite.config.ts`, then import `?inline`.
