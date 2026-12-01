@@ -21,6 +21,29 @@ export default {
             { id: 'b', label: 'Second', content: panel('Second panel.') },
         ]} />
     ),
+    segmented: (
+        <Tabs label="Tabs" variant="segmented" tabs={[
+            { id: 'a', label: 'First', content: panel('First panel.') },
+            { id: 'b', label: 'Second', content: panel('Second panel.') },
+            { id: 'c', label: 'Third', content: panel('Third panel.') },
+        ]} />
+    ),
+    'fill height': (
+        <div style={{ height: 240, display: 'flex', flexDirection: 'column', outline: '1px dashed currentColor' }}>
+            <Tabs label="Tabs" fillHeight tabs={[
+                { id: 'a', label: 'First', content: <div style={{ flex: 1, background: 'var(--ui-color-surface-raised)' }}>Fills the box.</div> },
+                { id: 'b', label: 'Second', content: panel('Second panel.') },
+            ]} />
+        </div>
+    ),
+    'segmented fill height': (
+        <div style={{ height: 240, display: 'flex', flexDirection: 'column', outline: '1px dashed currentColor' }}>
+            <Tabs label="Tabs" variant="segmented" fillHeight tabs={[
+                { id: 'a', label: 'First', content: <div style={{ flex: 1, background: 'var(--ui-color-surface-raised)' }}>Fills the box.</div> },
+                { id: 'b', label: 'Second', content: panel('Second panel.') },
+            ]} />
+        </div>
+    ),
     'long labels': (
         <div style={{ maxWidth: 320 }}>
             <Tabs label="Tabs" tabs={[

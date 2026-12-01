@@ -453,6 +453,22 @@ describe('Tabs', () => {
         expect(screen.queryByText('first body')).toBeNull();
     });
 
+    it('exposes variant and fillHeight as data attributes on the root', () => {
+        const { container } = render(<Tabs label="Converter" tabs={tabs} variant="segmented" fillHeight />);
+        const root = container.querySelector('.ui-tabs')!;
+        expect(root.getAttribute('data-variant')).toBe('segmented');
+        expect(root.hasAttribute('data-fill-height')).toBe(true);
+        cleanup();
+        const plain = render(<Tabs label="Converter" tabs={tabs} />).container.querySelector('.ui-tabs')!;
+        expect(plain.getAttribute('data-variant')).toBe('default');
+        expect(plain.hasAttribute('data-fill-height')).toBe(false);
+    });
+
+    it('segmented variant has no axe violations', async () => {
+        const { container } = render(<Tabs label="Converter" tabs={tabs} variant="segmented" />);
+        await expectNoViolations(container);
+    });
+
     it('has no axe violations', async () => {
         const { container } = render(<Tabs label="Converter" tabs={tabs} />);
         await expectNoViolations(container);

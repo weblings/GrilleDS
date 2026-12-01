@@ -79,3 +79,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-capture-tool-tokens]] — media surface, display font sizes and touch size tokens | Grille-sar.20 |
 | 2026-11-30 | [[2026-11-30-button-touch-fill]] — Button touch size and fill | Grille-sar.11 |
 | 2026-11-30 | [[2026-11-30-standalone-fields]] — Select, TextField and FileTrigger sit inline outside a FieldList | Grille-sar.5 |
+| 2026-11-30 | [[2026-11-30-tabs-segmented-fill]] — Tabs segmented variant and fillHeight | Grille-sar.3 |
