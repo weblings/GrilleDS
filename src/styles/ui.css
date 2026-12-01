@@ -207,6 +207,14 @@
   .ui-dialog-title {
     margin: 0; font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-bold); color: var(--ui-color-text-default);
   }
+  /* Dialog body text, for dialogs without a Menu. In a modal a negative margin turns the xl gap into md between paragraphs. */
+  .ui-dialog:not(:has(> .ui-menu)) > p { margin: 0; font-size: var(--ui-size-font-sm); }
+  .ui-modal > .ui-dialog:not(:has(> .ui-menu)) > p + p { margin-top: calc(var(--ui-size-space-md) - var(--ui-size-space-xl)); }
+  /* A Popover holding text or fields gets room. One holding a Menu keeps the popover's own padding. */
+  .ui-popover > .ui-dialog:not(:has(> .ui-menu)) {
+    padding: var(--ui-size-space-md) var(--ui-size-space-lg); gap: var(--ui-size-space-md);
+    max-width: var(--ui-dialog-popover-max-width, 260px);
+  }
   /* The close button sits in the top corner and the title keeps clear of it. */
   .ui-dialog[data-closable] { position: relative; }
   .ui-dialog[data-closable] > .ui-button:first-child { position: absolute; top: 0; right: 0; }
