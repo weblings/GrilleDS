@@ -73,3 +73,44 @@ commits had to be redone from a `git reset --mixed`.
 **Fix:** build the staged blob yourself: apply the chosen `-U0` hunks to `git show :<file>` at their old-side
 line numbers, bottom first, then `git hash-object -w` and `git update-index --cacheinfo`. Read the staged hunk
 headers before committing.
+
+---
+
+## Check the branch and the index yourself before the first commit; the session-start git status goes stale
+Tags: git, branch, staging, commits, coordinator, owner-work
+Applies-when: committing in a session that started a while ago, or after the owner has been working in the same checkout
+
+Grille-sar wave 1 (2026-11-30): the session-start status said `dev`, but the owner had switched to
+`feat/0.2.3_Splat32Requests` before the first commit, and the coordinator's summary then named the wrong branch.
+The owner had also staged their own release-log update, which would have gone into the first bead's commit.
+
+**Fix:** run `git status -sb` and `git diff --cached --stat` before the first commit of a wave. Report the branch from
+that output. Ask the owner about staged work you did not stage yourself before you commit anything.
+
+---
+
+## A `checkout-index` snapshot needs the generated, gitignored files too
+Tags: git, staging, snapshot, typecheck, tokens, verification
+Applies-when: testing a staged snapshot of this repo outside the main checkout
+
+Grille-sar wave 1 (2026-11-30): a snapshot made with `git checkout-index -a` failed typecheck on
+`viewer/Tokens.fixture.tsx`, because `viewer/generated/` and `src/tokens/` come from `build:tokens` and are not
+tracked. The staged code was fine.
+
+**Fix:** after `checkout-index`, copy `viewer/generated` and `src/tokens` from the main checkout (or run
+`npm run build:tokens` in the snapshot), then link `node_modules`.
+
+---
+
+## Agents sharing a tree put new tests and styles at assigned anchors, not at file ends
+Tags: subagents, parallel, staging, hunks, tests, css, briefs
+Applies-when: briefing more than one agent that adds tests, styles or exports to the same files
+
+Grille-sar wave 1 (2026-11-30): every agent added to `src/ui.test.tsx` and `src/styles/ui.css`. Edits inside each
+component's own describe or rule block stayed separate hunks and could be committed per bead. Additions appended at
+the same file end would have merged into one hunk. Full `npm test` runs taken while another agent was mid-edit also
+failed transiently and passed on re-run.
+
+**Fix:** in each brief, give a new component its own `src/<Name>.test.tsx` and name the existing rule or export
+line its CSS and `index.ts` line go after. Take full test runs under the same lock as build and review, and treat a
+failure in another agent's area as theirs: re-run once before reporting it.
