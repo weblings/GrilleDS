@@ -1480,7 +1480,15 @@ describe('Icon', () => {
     const all = Object.entries(icons).filter((entry): entry is [string, IconData] => 'viewBox' in entry[1]);
 
     it('exports every vendored icon', () => {
-        expect(all.length).toBe(24);
+        expect(all.length).toBe(27);
+    });
+
+    it('arrow right is arrow left mirrored as path data, with no transform', () => {
+        const [lx, ly] = icons.arrowLeftIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
+        const [rx, ry] = icons.arrowRightIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
+        expect(rx).toBeCloseTo(32 - lx, 3);
+        expect(ry).toBe(ly);
+        expect(icons.arrowRightIcon.viewBox).toBe(icons.arrowLeftIcon.viewBox);
     });
 
     it('power is padded so its ink weighs like the arrows', () => {

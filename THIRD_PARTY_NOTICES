@@ -4,7 +4,7 @@ Grille ships the icon artwork below in `src/icons`. Each icon file carries an or
 
 ## Vidstack media-icons 0.10.0 (MIT)
 
-Source: <https://github.com/vidstack/media-icons> (npm `media-icons`). Used for: arrow-left, add, chevron-down, chevron-right, chevron-up, x-mark, fullscreen-arrow, fullscreen-arrow-exit, play, pause, stop, search, menu-horizontal, arrow-up, arrow-down.
+Source: <https://github.com/vidstack/media-icons> (npm `media-icons`). Used for: arrow-left, add, chevron-down, chevron-right, chevron-up, x-mark, fullscreen-arrow, fullscreen-arrow-exit, play, pause, stop, search, menu-horizontal, arrow-up, arrow-down, refresh (`raw/replay.svg`), and arrow-right (`raw/arrow-left.svg`, mirrored as path data; the mirrored `src/icons/arrowRight.ts` and its SVG export are shared under the same MIT licence).
 
 ```
 MIT License
@@ -32,7 +32,9 @@ SOFTWARE.
 
 ## Zest Free icons (Zest Free License)
 
-Source: <https://github.com/32pixelsCo/zest-icons>, taken via SVG Repo. Used for: minus, warning, circled-info, circled-exclamation (built from two Zest symbols), square-chat (from `packages/zest-free/images/messaging/square-chat.svg`, taken from that repository).
+Source: <https://github.com/32pixelsCo/zest-icons>, taken via SVG Repo. Used for: minus, warning, circled-info, circled-exclamation (built from two Zest symbols), square-chat (from `packages/zest-free/images/messaging/square-chat.svg`, taken from that repository), undo (modified from `packages/zest-free/images/messaging/reply.svg`).
+
+Changes: undo is `reply.svg` modified by the owner (a tail stroke added and the shape redrawn on a new viewBox). The modified `src/icons/undo.ts` and its SVG export are shared under the Zest Free License below.
 
 ```
 Zest Free License

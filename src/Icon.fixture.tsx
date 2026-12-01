@@ -63,10 +63,24 @@ function GripOnRow() {
     );
 }
 
+// Left and right arrows side by side, to check the mirrored path data.
+function ArrowPair() {
+    return (
+        <div style={{ display: 'flex', gap: 16 }}>
+            {[icons.arrowLeftIcon, icons.arrowRightIcon].map((icon, i) => (
+                <div key={i} style={{ outline: '1px dashed #8886' }}>
+                    <Icon icon={icon} />
+                </div>
+            ))}
+        </div>
+    );
+}
+
 export default {
     all: <Catalog />,
     'on buttons': <OnButtons />,
     'dot beside label': <DotBesideLabel />,
     'grip on a row': <GripOnRow />,
+    'arrow left and right': <ArrowPair />,
     labelled: <Icon icon={icons.warningIcon} label="Warning" />,
 };
