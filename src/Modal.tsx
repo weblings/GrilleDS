@@ -8,12 +8,14 @@ export interface ModalProps {
     isDismissable?: boolean;
     // Escape closes the modal unless this is set.
     isKeyboardDismissDisabled?: boolean;
+    // 'sm' is a narrower modal for a short form. The default is the standard width.
+    size?: 'md' | 'sm';
     // Put a Dialog inside, which names the modal and holds its content.
     children: ReactNode;
 }
 
 // A centred surface over a scrim. Focus is trapped inside while open and returns to where it was on close.
-export function Modal({ isOpen, onOpenChange, isDismissable = true, isKeyboardDismissDisabled = false, children }: ModalProps) {
+export function Modal({ isOpen, onOpenChange, isDismissable = true, isKeyboardDismissDisabled = false, size = 'md', children }: ModalProps) {
     return (
         <ModalOverlay
             className="ui-modal-overlay"
@@ -22,7 +24,7 @@ export function Modal({ isOpen, onOpenChange, isDismissable = true, isKeyboardDi
             isDismissable={isDismissable}
             isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         >
-            <AriaModal className="ui-modal">{children}</AriaModal>
+            <AriaModal className="ui-modal" data-size={size}>{children}</AriaModal>
         </ModalOverlay>
     );
 }

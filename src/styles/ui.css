@@ -169,6 +169,7 @@
     padding: var(--ui-size-modal-pad);
   }
   .ui-modal > .ui-dialog { gap: var(--ui-size-space-xl); }
+  .ui-modal[data-size="sm"] { width: var(--ui-size-modal-width-sm); }
   .ui-drawer {
     position: fixed; z-index: 30; top: var(--ui-drawer-top, 0); bottom: 0;
     width: var(--ui-size-drawer-width); max-width: 100%;

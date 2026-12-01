@@ -942,6 +942,13 @@ describe('Modal', () => {
         await waitFor(() => expect(document.activeElement).toBe(trigger));
     });
 
+    it('is the standard width unless a named size is set', () => {
+        const { rerender } = render(<Modal isOpen onOpenChange={() => {}}><Dialog aria-label="A"><p>x</p></Dialog></Modal>);
+        expect(document.querySelector('.ui-modal')!.getAttribute('data-size')).toBe('md');
+        rerender(<Modal isOpen onOpenChange={() => {}} size="sm"><Dialog aria-label="A"><p>x</p></Dialog></Modal>);
+        expect(document.querySelector('.ui-modal')!.getAttribute('data-size')).toBe('sm');
+    });
+
     it('closes on a scrim click unless dismissal is off', async () => {
         const { rerender } = render(<NameEffect />);
         await open();
