@@ -5,6 +5,7 @@ export { MenuTrigger, DialogTrigger, type TriggerProps } from './Trigger';
 export { Tooltip, TooltipTrigger, type TooltipProps, type TooltipTriggerProps } from './Tooltip';
 export { Dialog, DialogActions, type DialogProps } from './Dialog';
 export { Modal, type ModalProps } from './Modal';
+export { MessageArea, type MessageAreaProps } from './MessageArea';
 export { Drawer, type DrawerProps } from './Drawer';
 export { TextField, type TextFieldProps } from './TextField';
 export { FileTrigger, type FileTriggerProps } from './FileTrigger';

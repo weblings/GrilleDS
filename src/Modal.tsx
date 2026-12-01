@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { Modal as AriaModal, ModalOverlay } from 'react-aria-components';
+import { FocusEdge, register, useHasTopLayer } from './topLayer';
 
 export interface ModalProps {
     isOpen: boolean;
@@ -15,7 +16,10 @@ export interface ModalProps {
 }
 
 // A centred surface over a scrim. Focus is trapped inside while open and returns to where it was on close.
+// With a MessageArea on screen, Tab cycles between the modal and the area.
 export function Modal({ isOpen, onOpenChange, isDismissable = true, isKeyboardDismissDisabled = false, size = 'md', children }: ModalProps) {
+    const hasArea = useHasTopLayer('area');
+    const track = useCallback((el: HTMLDivElement | null) => register('modal', el), []);
     return (
         <ModalOverlay
             className="ui-modal-overlay"
@@ -24,7 +28,11 @@ export function Modal({ isOpen, onOpenChange, isDismissable = true, isKeyboardDi
             isDismissable={isDismissable}
             isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         >
-            <AriaModal className="ui-modal" data-size={size}>{children}</AriaModal>
+            <AriaModal ref={track} className="ui-modal" data-size={size}>
+                {hasArea && <FocusEdge own="modal" other="area" end={false} />}
+                {children}
+                {hasArea && <FocusEdge own="modal" other="area" end />}
+            </AriaModal>
         </ModalOverlay>
     );
 }

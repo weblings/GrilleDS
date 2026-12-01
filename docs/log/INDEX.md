@@ -89,3 +89,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-action-list]] — ActionList, rows with a name, detail and action | Grille-sar.17 |
 | 2026-11-30 | [[2026-11-30-refresh-undo-arrow-right-icons]] — refresh, undo and arrow-right icons | Grille-sar.19 |
 | 2026-11-30 | [[2026-11-30-menu-keyboard-open]] — MenuTrigger keyboard open focuses the first or last item | Grille-49w |
+| 2026-11-30 | [[2026-11-30-message-area]] — MessageArea stays usable above an open Modal | Grille-sar.8 |

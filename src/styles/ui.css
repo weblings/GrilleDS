@@ -161,6 +161,18 @@
     padding: var(--ui-size-modal-gutter);
     background: var(--ui-color-scrim-bg);
   }
+  /* A MessageArea publishes its height so the modal centres in the space below it */
+  .ui-modal-overlay { padding-top: calc(var(--ui-message-area-height, 0px) + var(--ui-size-modal-gutter)); }
+  .ui-message-area {
+    position: relative; z-index: 101; flex: none; max-height: 60vh; overflow: auto;
+    background: var(--ui-color-surface-raised); border-bottom: 1px solid var(--ui-color-border-default);
+  }
+  .ui-message-area-inner {
+    display: flex; flex-direction: column; gap: var(--ui-size-space-lg);
+    max-width: 640px; margin: 0 auto; padding: var(--ui-size-space-md) var(--ui-size-space-xl);
+  }
+  /* Zero-size tab stops that pass Tab between a Modal and a MessageArea */
+  .ui-focus-edge { position: absolute; width: 0; height: 0; overflow: hidden; outline: none; }
   .ui-modal {
     width: var(--ui-size-modal-width); max-width: 100%; max-height: 100%; overflow: auto;
     border-radius: var(--ui-size-radius-md);

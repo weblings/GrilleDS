@@ -209,3 +209,16 @@ and `mergeProps` skips only `undefined`, so the `first`/`last` strategy MenuTrig
 
 **Fix:** leave the prop `undefined` when the trigger's context is present (`useContext(MenuContext) !== null`) and
 apply the wrapper's default only outside it.
+
+---
+
+## `data-react-aria-top-layer` keeps an element reachable by pointer and screen reader, not by Tab
+Tags: react-aria, modal, focus, focus-scope, top-layer, tab-order
+Applies-when: something outside an open Modal must stay usable while the modal's focus containment is active
+
+Grille-sar.8 (2026-11-30): the attribute exempts an element from `ariaHideOutside` and from FocusScope's focusin
+restore, so clicks and `focus()` work there. FocusScope's Tab handler still wraps at the modal's own edges and never
+moves focus out.
+
+**Fix:** bridge with zero-size tab stops at both ends of each region, rendered only while both exist, that move
+focus to the other region when focus arrives from inside their own. See `src/topLayer.tsx`.

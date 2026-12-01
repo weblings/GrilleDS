@@ -973,6 +973,13 @@ describe('Modal', () => {
         expect(screen.getByRole('dialog')).toBeTruthy();
     });
 
+    it('keeps Tab contained and adds no tab stops when no MessageArea is on screen', async () => {
+        render(<NameEffect />);
+        await open();
+        expect(document.querySelector('[data-ui-focus-edge]')).toBeNull();
+        expect(document.querySelector('.ui-modal-overlay')!.getAttribute('aria-hidden')).toBeNull();
+    });
+
     it('has no axe violations', async () => {
         render(<NameEffect />);
         await open();
