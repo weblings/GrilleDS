@@ -428,6 +428,15 @@ describe('Tabs', () => {
         expect(screen.getByRole('tabpanel').textContent).toBe('second body');
     });
 
+    it('with mountOnlySelected, unselected panels are absent and switching mounts the new one', async () => {
+        render(<Tabs label="Converter" tabs={tabs} mountOnlySelected />);
+        expect(screen.getByText('first body')).toBeTruthy();
+        expect(screen.queryByText('second body')).toBeNull();
+        await userEvent.click(screen.getByRole('tab', { name: 'Second' }));
+        expect(screen.getByText('second body')).toBeTruthy();
+        expect(screen.queryByText('first body')).toBeNull();
+    });
+
     it('has no axe violations', async () => {
         const { container } = render(<Tabs label="Converter" tabs={tabs} />);
         await expectNoViolations(container);

@@ -15,6 +15,12 @@ export default {
             { id: 'b', label: 'Second', content: panel('Second panel.') },
         ]} />
     ),
+    'mount only selected': (
+        <Tabs label="Tabs" mountOnlySelected tabs={[
+            { id: 'a', label: 'First', content: panel('First panel.') },
+            { id: 'b', label: 'Second', content: panel('Second panel.') },
+        ]} />
+    ),
     'long labels': (
         <div style={{ maxWidth: 320 }}>
             <Tabs label="Tabs" tabs={[
