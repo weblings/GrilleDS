@@ -1,9 +1,12 @@
+import type { Ref } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 
 interface BaseProps extends Omit<AriaButtonProps, 'className' | 'style'> {
     /** 'ghost' is a borderless icon button for row and head menus: with `icon`, size sm is a 24px square and md the 31px square. */
     variant?: 'primary' | 'secondary' | 'strong' | 'ghost';
     size?: 'sm' | 'md' | 'action';
+    // The button element, for a Popover triggerRef or focus. Passed on as a plain prop (React 19).
+    ref?: Ref<HTMLButtonElement>;
 }
 
 // An icon button has no text, so it must be named.

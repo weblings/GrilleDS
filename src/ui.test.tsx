@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
-import { useRef, useState } from 'react';
+import { createRef, useRef, useState } from 'react';
 import * as icons from './icons';
 import { chevronDownIcon, type IconData } from './icons';
 import { useDragAndDrop } from 'react-aria-components';
@@ -27,6 +27,12 @@ describe('Button', () => {
         rerender(<Button isDisabled onPress={onPress}>Go</Button>);
         await userEvent.click(screen.getByRole('button', { name: 'Go' }));
         expect(onPress).toHaveBeenCalledTimes(1);
+    });
+
+    it('passes a ref to the button element', () => {
+        const ref = createRef<HTMLButtonElement>();
+        render(<Button ref={ref}>Go</Button>);
+        expect(ref.current).toBe(screen.getByRole('button', { name: 'Go' }));
     });
 
     it('has no axe violations', async () => {
