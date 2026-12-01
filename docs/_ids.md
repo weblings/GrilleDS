@@ -88,6 +88,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-11-30-toast` | [log/2026-11-30-toast.md](log/2026-11-30-toast.md) | Toast |
 | `2026-12-01-copy-icon` | [log/2026-12-01-copy-icon.md](log/2026-12-01-copy-icon.md) | copyIcon |
 | `2026-12-01-release-0-2-3-dev-1` | [log/2026-12-01-release-0-2-3-dev-1.md](log/2026-12-01-release-0-2-3-dev-1.md) | Release v0.2.3-dev.1: Splat32 capture tool components |
+| `2026-12-01-release-0-2-3-dev-2` | [log/2026-12-01-release-0-2-3-dev-2.md](log/2026-12-01-release-0-2-3-dev-2.md) | Release v0.2.3-dev.2: copyIcon |
 | `2026-12-01-zest-icons-tight` | [log/2026-12-01-zest-icons-tight.md](log/2026-12-01-zest-icons-tight.md) | Zest icons drawn at their layout box |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
