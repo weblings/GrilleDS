@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { FieldList, FieldNote, FileTrigger, Select, Slider, TextField } from './index';
+import { Button, FieldList, FieldNote, FileTrigger, Select, Slider, TextField } from './index';
 
 const noop = () => {};
 
@@ -48,6 +48,41 @@ function SliderAt({ value }: { value: number }) {
     return <FieldList><Slider label="Slider" min={0} max={5} step={0.5} value={level} onChange={setLevel} /></FieldList>;
 }
 
+const rates = [{ id: '0', label: 'Auto' }, { id: '60', label: '60 Hz' }, { id: '120', label: '120 Hz' }];
+const row: CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, width: 480 };
+
+function Toolbar() {
+    const [text, setText] = useState('Front door');
+    const [rate, setRate] = useState('60');
+    return (
+        <div style={row}>
+            <TextField label="Name" value={text} onChange={setText} />
+            <Select label="Refresh" options={rates} value={rate} onChange={setRate} />
+            <Button>Apply</Button>
+        </div>
+    );
+}
+
+function Address() {
+    const [text, setText] = useState('http://192.168.1.20:8080');
+    return (
+        <div style={row}>
+            <TextField aria-label="Address" value={text} onChange={setText} />
+            <Button>Copy</Button>
+        </div>
+    );
+}
+
+function HiddenLabels() {
+    const [rate, setRate] = useState('60');
+    return (
+        <div style={row}>
+            <Select hideLabel label="Refresh" options={rates} value={rate} onChange={setRate} />
+            <Button>Apply</Button>
+        </div>
+    );
+}
+
 export default {
     TextField: <TextFieldDemo />,
     'TextField, empty': <FieldList><TextField label="TextField" value="" onChange={noop} /></FieldList>,
@@ -63,4 +98,7 @@ export default {
     'Slider, full width, header gap': <div style={{ '--ui-slider-header-gap': '11.5px' } as CSSProperties}><SliderFull /></div>,
     'Slider, at minimum': <SliderAt value={0} />,
     'Slider, at maximum': <SliderAt value={5} />,
+    'Standalone, toolbar row': <Toolbar />,
+    'Standalone, TextField beside a Button': <Address />,
+    'Standalone, Select label hidden': <HiddenLabels />,
 };

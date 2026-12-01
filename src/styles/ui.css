@@ -81,7 +81,14 @@
   }
 
   .ui-field-list { display: grid; grid-template-columns: max-content 1fr; }
-  .ui-field {
+  /* A standalone field is inline: label then control. FieldList rows (below) use subgrid columns and padding. */
+  .ui-field { display: inline-flex; align-items: center; }
+  .ui-text-field { display: flex; flex: 1 1 auto; min-width: 0; }
+  .ui-text-field > .ui-text-input { flex: 1 1 auto; }
+  .ui-select { flex: none; }
+  .ui-select[data-full-width] { flex: 1 1 auto; }
+  .ui-select[data-full-width] .ui-select-trigger { flex: 1 1 auto; }
+  :where(.ui-field-list) .ui-field, .ui-search-field, .ui-slider {
     display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center;
     padding: var(--ui-size-space-lg) 0;
   }
