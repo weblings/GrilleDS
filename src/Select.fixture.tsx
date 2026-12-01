@@ -31,6 +31,11 @@ function Labelled({ disabled, fullWidth }: { disabled?: boolean; fullWidth?: boo
     return <div style={{ width: 360 }}><FieldList><Select label="Refresh" options={rates} value={id} onChange={setId} isDisabled={disabled} fullWidth={fullWidth} /></FieldList></div>;
 }
 
+function Hidden() {
+    const [id, setId] = useState('60');
+    return <div style={{ width: 360 }}><FieldList><Select hideLabel fullWidth label="Refresh" options={rates} value={id} onChange={setId} /></FieldList></div>;
+}
+
 export default {
     closed: <Demo />,
     open: <Demo open />,
@@ -39,4 +44,5 @@ export default {
     'id and label options': <Labelled />,
     disabled: <Labelled disabled />,
     'full width': <Labelled fullWidth />,
+    'label hidden': <Hidden />,
 };

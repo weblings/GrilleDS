@@ -20,9 +20,11 @@ export interface SelectProps {
     isDisabled?: boolean;
     // Trigger fills the control column instead of sizing to its content.
     fullWidth?: boolean;
+    // Hides the label visually. It stays the accessible name.
+    hideLabel?: boolean;
 }
 
-export function Select({ label, options, value, onChange, defaultOpen, isDisabled, fullWidth }: SelectProps) {
+export function Select({ label, options, value, onChange, defaultOpen, isDisabled, fullWidth, hideLabel }: SelectProps) {
     const open = useRef(false);
     return (
         <AriaSelect
@@ -31,6 +33,7 @@ export function Select({ label, options, value, onChange, defaultOpen, isDisable
             defaultOpen={defaultOpen}
             isDisabled={isDisabled}
             data-full-width={fullWidth || undefined}
+            data-label-hidden={hideLabel || undefined}
             onOpenChange={(o) => { open.current = o; }}
             onSelectionChange={(key) => { if (open.current && key !== null) onChange(String(key)); }}
         >

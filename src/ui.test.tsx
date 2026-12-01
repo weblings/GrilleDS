@@ -151,6 +151,12 @@ describe('Select', () => {
         expect(onChange).not.toHaveBeenCalled();
     });
 
+    it('hides the label visually and keeps it as the accessible name', () => {
+        const { container } = render(<Select hideLabel label="Rate" options={options} value="Vocals" onChange={() => {}} />);
+        expect(screen.getByRole('button', { name: /Rate/ })).toBeTruthy();
+        expect(container.querySelector('.ui-select[data-label-hidden] > .ui-field-label')?.textContent).toBe('Rate');
+    });
+
     it('marks a full-width select', () => {
         const { container } = render(<Select fullWidth label="Rate" options={options} value="Vocals" onChange={() => {}} />);
         expect(container.querySelector('.ui-select[data-full-width]')).not.toBeNull();

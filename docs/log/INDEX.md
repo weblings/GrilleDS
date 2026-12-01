@@ -73,3 +73,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-button-ref]] — Button props type accepts ref | Grille-sar.6 |
 | 2026-11-30 | [[2026-11-30-menu-dialog-trigger]] — MenuTrigger and DialogTrigger open a Menu or Dialog from a Button | Grille-sar.7 |
 | 2026-11-30 | [[2026-11-30-tabs-mount-only-selected]] — Tabs mountOnlySelected leaves unselected panels unmounted | Grille-sar.1 |
+| 2026-11-30 | [[2026-11-30-select-hide-label]] — Select hideLabel keeps the label as the accessible name | Grille-sar.4 |
