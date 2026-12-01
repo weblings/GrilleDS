@@ -1005,6 +1005,27 @@ describe('Dialog title', () => {
         render(<Titled />);
         await expectNoViolations(document.body);
     });
+
+    it('shows a named close button before the title that closes the modal', async () => {
+        function Closable() {
+            const [open, setOpen] = useState(true);
+            return (
+                <Modal isOpen={open} onOpenChange={setOpen}>
+                    <Dialog title="Add camera" hasCloseButton><p>Body</p></Dialog>
+                </Modal>
+            );
+        }
+        render(<Closable />);
+        expect(screen.getByRole('dialog', { name: 'Add camera' }).getAttribute('data-closable')).not.toBeNull();
+        expect(screen.getByRole('heading', { name: 'Add camera' })).toBeTruthy();
+        await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
+    it('has no close button unless asked', () => {
+        render(<Titled />);
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+    });
 });
 
 describe('Button size and icon', () => {

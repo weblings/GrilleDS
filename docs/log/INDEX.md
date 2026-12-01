@@ -82,3 +82,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-tabs-segmented-fill]] — Tabs segmented variant and fillHeight | Grille-sar.3 |
 | 2026-11-30 | [[2026-11-30-segmented-control]] — SegmentedControl, a single choice with disabled items | Grille-sar.2 |
 | 2026-11-30 | [[2026-11-30-modal-size]] — Modal size="sm" (340px) | Grille-sar.14 |
+| 2026-11-30 | [[2026-11-30-dialog-close-button]] — Dialog hasCloseButton | Grille-sar.12 |

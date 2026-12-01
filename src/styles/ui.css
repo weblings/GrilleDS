@@ -207,6 +207,10 @@
   .ui-dialog-title {
     margin: 0; font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-bold); color: var(--ui-color-text-default);
   }
+  /* The close button sits in the top corner and the title keeps clear of it. */
+  .ui-dialog[data-closable] { position: relative; }
+  .ui-dialog[data-closable] > .ui-button:first-child { position: absolute; top: 0; right: 0; }
+  .ui-dialog[data-closable] > .ui-dialog-title { padding-inline-end: var(--ui-size-button-icon-size-sm); }
   .ui-dialog-actions { display: flex; justify-content: center; gap: var(--ui-size-space-lg); }
   .ui-menu-item {
     padding: var(--ui-size-space-sm) var(--ui-size-control-pad-x); border-radius: var(--ui-size-radius-sm); cursor: pointer; outline: none;
