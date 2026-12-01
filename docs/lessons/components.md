@@ -173,3 +173,15 @@ focus moves back to the trigger, so an `expect(document.activeElement).toBe(butt
 fails although the behaviour is correct.
 
 **Fix:** `await waitFor(() => expect(document.activeElement).toBe(button))`.
+
+---
+
+## React Aria's ToggleButtonGroup reports a re-press of the selected item as a selection change
+Tags: react-aria, toggle-button-group, segmented-control, controlled, onChange
+Applies-when: wrapping ToggleButtonGroup with single selection as a controlled component that calls an app `onChange`
+
+Grille-sar.2 (2026-11-30): with `selectionMode="single"` and `disallowEmptySelection`, pressing the already-selected
+item still calls `onSelectionChange` with the same key, so a wrapper that forwards it fires the app's `onChange`
+for a choice that did not change.
+
+**Fix:** compare the new key with the current `selectedKey` and call `onChange` only when it differs.
