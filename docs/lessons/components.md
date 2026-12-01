@@ -197,3 +197,15 @@ processing by default. `node:fs` is banned in `src/` by the boundary check, so r
 option either.
 
 **Fix:** set `test: { css: { include: [/styles\/ui\.css/] } }` in `vite.config.ts`, then import `?inline`.
+
+---
+
+## A wrapper that passes a React Aria prop explicitly overrides what a trigger supplies through context
+Tags: react-aria, context, menu, menu-trigger, autofocus, defaults
+Applies-when: a Grille wrapper gives a React Aria prop a default value and the component can also sit inside a React Aria trigger
+
+Grille-49w (2026-11-30): Menu defaulted `autoFocus={true}`. React Aria merges context props under explicit ones,
+and `mergeProps` skips only `undefined`, so the `first`/`last` strategy MenuTrigger sets on a keyboard open was lost.
+
+**Fix:** leave the prop `undefined` when the trigger's context is present (`useContext(MenuContext) !== null`) and
+apply the wrapper's default only outside it.

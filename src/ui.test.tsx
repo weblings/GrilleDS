@@ -842,6 +842,19 @@ describe('MenuTrigger and DialogTrigger', () => {
         await waitFor(() => expect(document.activeElement).toBe(btn));
     });
 
+    it('MenuTrigger opens on the first item with ArrowDown and the last with ArrowUp', async () => {
+        render(<MenuCase />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        btn.focus();
+        await userEvent.keyboard('{ArrowDown}');
+        await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'A' })));
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+        await userEvent.keyboard('{ArrowUp}');
+        await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'B' })));
+    });
+
     it('MenuTrigger closes on Escape and returns focus to the button', async () => {
         render(<MenuCase />);
         const btn = screen.getByRole('button', { name: 'Actions' });
