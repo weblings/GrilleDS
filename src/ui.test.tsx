@@ -77,6 +77,16 @@ describe('TextField', () => {
         expect(onChange).toHaveBeenLastCalledWith('A');
     });
 
+    it('disables the input and ignores typing', async () => {
+        const onChange = vi.fn();
+        render(<TextField label="Address" value="" onChange={onChange} isDisabled />);
+        const input = screen.getByRole('textbox', { name: 'Address' });
+        expect(input.hasAttribute('disabled')).toBe(true);
+        expect(input.hasAttribute('data-disabled')).toBe(true);
+        await userEvent.type(input, 'A');
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
     it('has no axe violations without a visible label', async () => {
         const { container } = render(<TextField aria-label="Name" value="" onChange={() => {}} multiline />);
         await expectNoViolations(container);

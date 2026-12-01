@@ -52,6 +52,7 @@ export default {
     TextField: <TextFieldDemo />,
     'TextField, empty': <FieldList><TextField label="TextField" value="" onChange={noop} /></FieldList>,
     'TextField, long text': <TextFieldLong />,
+    'TextField, disabled': <FieldList><TextField label="TextField" value="Artist" onChange={noop} isDisabled /></FieldList>,
     FileTrigger: <FileTriggerDemo />,
     'FileTrigger, file chosen': <FileTriggerChosen />,
     'FileTrigger, inline': <FileTriggerChosen layout="inline" />,

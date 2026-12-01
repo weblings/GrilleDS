@@ -96,6 +96,7 @@
     font-size: var(--ui-size-font-sm); font-family: inherit;
   }
   .ui-text-input[data-hovered] { background: var(--ui-color-control-bg-hover); }
+  .ui-text-input[data-disabled] { opacity: 0.4; cursor: not-allowed; }
   .ui-text-input[data-invalid] { box-shadow: inset 0 0 0 1px var(--ui-color-text-error); }
   /* A TextField fills its container. In a FieldList the input reverts to its own sized width in the control column. */
   .ui-text-field > .ui-text-input { justify-self: stretch; width: 100%; min-width: 0; box-sizing: border-box; }
