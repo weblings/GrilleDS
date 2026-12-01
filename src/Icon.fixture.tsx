@@ -1,5 +1,5 @@
 import './styles/ui.css';
-import { Button, Icon } from './index';
+import { Button, Icon, MessageRow } from './index';
 import * as icons from './icons';
 import type { IconData } from './icons';
 
@@ -63,10 +63,83 @@ function GripOnRow() {
     );
 }
 
+// Left and right arrows side by side, to check the mirrored path data.
+function ArrowPair() {
+    return (
+        <div style={{ display: 'flex', gap: 16 }}>
+            {[icons.arrowLeftIcon, icons.arrowRightIcon].map((icon, i) => (
+                <div key={i} style={{ outline: '1px dashed #8886' }}>
+                    <Icon icon={icon} />
+                </div>
+            ))}
+        </div>
+    );
+}
+
+// Tight Zest icons against add and search, beside text at three sizes, in buttons and as a MessageRow mark.
+const sized = [
+    ['add', icons.addIcon],
+    ['search', icons.searchIcon],
+    ['circledInfo', icons.circledInfoIcon],
+    ['circledExclamation', icons.circledExclamationIcon],
+    ['warning', icons.warningIcon],
+    ['squareChat', icons.squareChatIcon],
+] as const;
+
+function BesideText() {
+    return (
+        <div style={{ display: 'grid', gap: 8 }}>
+            {[12, 13, 15].map((px) => (
+                <div key={px} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: px }}>
+                    {sized.map(([name, icon]) => (
+                        <span key={name} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                            <Icon icon={icon} />
+                            <span>{name} {px}px</span>
+                        </span>
+                    ))}
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function InButtons() {
+    return (
+        <div style={{ display: 'grid', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 8 }}>
+                {sized.map(([name, icon]) => (
+                    <Button key={name}><Icon icon={icon} />{name}</Button>
+                ))}
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+                {sized.map(([name, icon]) => (
+                    <Button key={name} icon aria-label={name}><Icon icon={icon} /></Button>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function AsMessageMark() {
+    return (
+        <div style={{ display: 'grid', gap: 8, maxWidth: 360 }}>
+            {sized.slice(2).map(([name, icon]) => (
+                <MessageRow key={name} icon={icon} message={`Mark: ${name}`} />
+            ))}
+            <MessageRow tone="error" message="Default error mark" />
+            <MessageRow message="Default notice mark" />
+        </div>
+    );
+}
+
 export default {
     all: <Catalog />,
     'on buttons': <OnButtons />,
+    'beside 12, 13 and 15px text': <BesideText />,
+    'in buttons': <InButtons />,
+    'as a message mark': <AsMessageMark />,
     'dot beside label': <DotBesideLabel />,
     'grip on a row': <GripOnRow />,
+    'arrow left and right': <ArrowPair />,
     labelled: <Icon icon={icons.warningIcon} label="Warning" />,
 };

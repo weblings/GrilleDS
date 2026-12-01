@@ -66,5 +66,27 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-11-25-square-chat-icon` | [log/2026-11-25-square-chat-icon.md](log/2026-11-25-square-chat-icon.md) | squareChatIcon |
 | `2026-11-25-square-chat-icon-padding` | [log/2026-11-25-square-chat-icon-padding.md](log/2026-11-25-square-chat-icon-padding.md) | squareChatIcon viewBox padding |
 | `2026-11-25-switch-motion` | [log/2026-11-25-switch-motion.md](log/2026-11-25-switch-motion.md) | Switch motion |
+| `2026-11-30-action-list` | [log/2026-11-30-action-list.md](log/2026-11-30-action-list.md) | ActionList |
+| `2026-11-30-button-ref` | [log/2026-11-30-button-ref.md](log/2026-11-30-button-ref.md) | Button ref |
+| `2026-11-30-button-touch-fill` | [log/2026-11-30-button-touch-fill.md](log/2026-11-30-button-touch-fill.md) | Button touch size and fill |
+| `2026-11-30-capture-tool-tokens` | [log/2026-11-30-capture-tool-tokens.md](log/2026-11-30-capture-tool-tokens.md) | Capture tool tokens |
+| `2026-11-30-dialog-close-button` | [log/2026-11-30-dialog-close-button.md](log/2026-11-30-dialog-close-button.md) | Dialog close button |
+| `2026-11-30-dialog-text-popover-padding` | [log/2026-11-30-dialog-text-popover-padding.md](log/2026-11-30-dialog-text-popover-padding.md) | Dialog body text and popover dialog padding |
+| `2026-11-30-menu-dialog-trigger` | [log/2026-11-30-menu-dialog-trigger.md](log/2026-11-30-menu-dialog-trigger.md) | MenuTrigger and DialogTrigger |
+| `2026-11-30-menu-keyboard-open` | [log/2026-11-30-menu-keyboard-open.md](log/2026-11-30-menu-keyboard-open.md) | Menu keyboard open from a trigger |
+| `2026-11-30-message-area` | [log/2026-11-30-message-area.md](log/2026-11-30-message-area.md) | MessageArea above a Modal |
+| `2026-11-30-modal-size` | [log/2026-11-30-modal-size.md](log/2026-11-30-modal-size.md) | Modal size |
+| `2026-11-30-refresh-undo-arrow-right-icons` | [log/2026-11-30-refresh-undo-arrow-right-icons.md](log/2026-11-30-refresh-undo-arrow-right-icons.md) | Refresh, undo and arrow-right icons |
+| `2026-11-30-segmented-control` | [log/2026-11-30-segmented-control.md](log/2026-11-30-segmented-control.md) | SegmentedControl |
+| `2026-11-30-select-hide-label` | [log/2026-11-30-select-hide-label.md](log/2026-11-30-select-hide-label.md) | Select hideLabel |
+| `2026-11-30-spinner` | [log/2026-11-30-spinner.md](log/2026-11-30-spinner.md) | Spinner |
+| `2026-11-30-standalone-fields` | [log/2026-11-30-standalone-fields.md](log/2026-11-30-standalone-fields.md) | Standalone fields |
+| `2026-11-30-status-message-flush` | [log/2026-11-30-status-message-flush.md](log/2026-11-30-status-message-flush.md) | StatusMessage flush |
+| `2026-11-30-tabs-mount-only-selected` | [log/2026-11-30-tabs-mount-only-selected.md](log/2026-11-30-tabs-mount-only-selected.md) | Tabs mountOnlySelected |
+| `2026-11-30-tabs-segmented-fill` | [log/2026-11-30-tabs-segmented-fill.md](log/2026-11-30-tabs-segmented-fill.md) | Tabs segmented variant and fill-height |
+| `2026-11-30-textfield-disabled` | [log/2026-11-30-textfield-disabled.md](log/2026-11-30-textfield-disabled.md) | TextField isDisabled |
+| `2026-11-30-toast` | [log/2026-11-30-toast.md](log/2026-11-30-toast.md) | Toast |
+| `2026-12-01-release-0-2-3-dev-1` | [log/2026-12-01-release-0-2-3-dev-1.md](log/2026-12-01-release-0-2-3-dev-1.md) | Release v0.2.3-dev.1: Splat32 capture tool components |
+| `2026-12-01-zest-icons-tight` | [log/2026-12-01-zest-icons-tight.md](log/2026-12-01-zest-icons-tight.md) | Zest icons drawn at their layout box |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

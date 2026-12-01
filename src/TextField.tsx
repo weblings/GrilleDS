@@ -16,6 +16,8 @@ interface TextFieldBaseProps {
     multiline?: boolean;
     // Visible lines of a multiline field.
     rows?: number;
+    // Dims the field and ignores typing and focus.
+    isDisabled?: boolean;
 }
 
 // A visible label, or an aria-label when the surroundings already name the field (a dialog title).
@@ -27,7 +29,7 @@ export type TextFieldProps = TextFieldBaseProps & (
 // Fills its container, except inside a FieldList where the control keeps its own width.
 export function TextField({
     label, 'aria-label': ariaLabel, value, onChange, id, placeholder, autoFocus, isInvalid,
-    'aria-describedby': describedBy, multiline, rows = 3,
+    'aria-describedby': describedBy, multiline, rows = 3, isDisabled,
 }: TextFieldProps) {
     return (
         <AriaTextField
@@ -39,6 +41,7 @@ export function TextField({
             aria-describedby={describedBy}
             autoFocus={autoFocus}
             isInvalid={isInvalid}
+            isDisabled={isDisabled}
         >
             {label !== undefined && <Label className="ui-field-label">{label}</Label>}
             {multiline

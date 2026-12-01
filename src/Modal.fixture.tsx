@@ -30,6 +30,20 @@ function NameEffect() {
     );
 }
 
+function AddCamera({ size }: { size?: 'sm' }) {
+    const [open, setOpen] = useState(true);
+    return (
+        <Modal isOpen={open} onOpenChange={setOpen} size={size}>
+            <Dialog title="Add camera" hasCloseButton>
+                <p>Open the camera page on a phone, tablet or laptop on the same network as this PC.</p>
+                <p>If the browser says the connection isn&apos;t private, choose to continue.</p>
+            </Dialog>
+        </Modal>
+    );
+}
+
 export default {
     'Name effect': <NameEffect />,
+    'Close button': <AddCamera />,
+    'Small with close button': <AddCamera size="sm" />,
 };

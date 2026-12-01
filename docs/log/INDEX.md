@@ -69,4 +69,26 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-25 | [[2026-11-25-switch-motion]] — Switch eases track and knob over 0.2s, off under reduced motion, released in v0.2.2-dev.4 | Grille-chz |
 | 2026-11-25 | [[2026-11-25-square-chat-icon-padding]] — squareChatIcon viewBox padded to -0.8 -0.8 25.6 25.6, released in v0.2.2-dev.5 | Grille-6co |
 | 2026-11-25 | [[2026-11-25-message-row-icon]] — MessageRow optional icon prop replaces the tone mark, released in v0.2.2-dev.5 | Grille-qy0 |
-| 2026-11-25 | [[2026-11-25-release-0-2-2]] — stable v0.2.2 prepared from v0.2.2-dev.5, npm publish pending | Grille-0p9 |
+| 2026-11-25 | [[2026-11-25-release-0-2-2]] — stable v0.2.2 from v0.2.2-dev.5, on GitHub Releases and npm | Grille-0p9 |
+| 2026-11-30 | [[2026-11-30-button-ref]] — Button props type accepts ref | Grille-sar.6 |
+| 2026-11-30 | [[2026-11-30-menu-dialog-trigger]] — MenuTrigger and DialogTrigger open a Menu or Dialog from a Button | Grille-sar.7 |
+| 2026-11-30 | [[2026-11-30-tabs-mount-only-selected]] — Tabs mountOnlySelected leaves unselected panels unmounted | Grille-sar.1 |
+| 2026-11-30 | [[2026-11-30-select-hide-label]] — Select hideLabel keeps the label as the accessible name | Grille-sar.4 |
+| 2026-11-30 | [[2026-11-30-textfield-disabled]] — TextField isDisabled, dimmed like Select | Grille-sar.9 |
+| 2026-11-30 | [[2026-11-30-status-message-flush]] — StatusMessage flush drops the top margin | Grille-sar.18 |
+| 2026-11-30 | [[2026-11-30-capture-tool-tokens]] — media surface, display font sizes and touch size tokens | Grille-sar.20 |
+| 2026-11-30 | [[2026-11-30-button-touch-fill]] — Button touch size and fill | Grille-sar.11 |
+| 2026-11-30 | [[2026-11-30-standalone-fields]] — Select, TextField and FileTrigger sit inline outside a FieldList | Grille-sar.5 |
+| 2026-11-30 | [[2026-11-30-tabs-segmented-fill]] — Tabs segmented variant and fillHeight | Grille-sar.3 |
+| 2026-11-30 | [[2026-11-30-segmented-control]] — SegmentedControl, a single choice with disabled items | Grille-sar.2 |
+| 2026-11-30 | [[2026-11-30-modal-size]] — Modal size="sm" (340px) | Grille-sar.14 |
+| 2026-11-30 | [[2026-11-30-dialog-close-button]] — Dialog hasCloseButton | Grille-sar.12 |
+| 2026-11-30 | [[2026-11-30-dialog-text-popover-padding]] — Dialog body text and popover dialog padding | Grille-sar.13 |
+| 2026-11-30 | [[2026-11-30-spinner]] — Spinner, still under reduced motion | Grille-sar.15 |
+| 2026-11-30 | [[2026-11-30-toast]] — Toast, success and warning with actions | Grille-sar.16 |
+| 2026-11-30 | [[2026-11-30-action-list]] — ActionList, rows with a name, detail and action | Grille-sar.17 |
+| 2026-11-30 | [[2026-11-30-refresh-undo-arrow-right-icons]] — refresh, undo and arrow-right icons | Grille-sar.19 |
+| 2026-11-30 | [[2026-11-30-menu-keyboard-open]] — MenuTrigger keyboard open focuses the first or last item | Grille-49w |
+| 2026-11-30 | [[2026-11-30-message-area]] — MessageArea stays usable above an open Modal | Grille-sar.8 |
+| 2026-12-01 | [[2026-12-01-zest-icons-tight]] — Zest icons draw at their layout box (tight) | Grille-sar.10 |
+| 2026-12-01 | [[2026-12-01-release-0-2-3-dev-1]] — v0.2.3-dev.1 GitHub prerelease from feat/0.2.3_Splat32Requests | Grille-sar |

@@ -4,7 +4,7 @@ import { menuHorizontalIcon } from './icons';
 
 const variants = ['secondary', 'primary', 'strong'] as const;
 const ghostSizes = ['sm', 'md'] as const;
-const sizes = ['md', 'sm', 'action'] as const;
+const sizes = ['md', 'sm', 'action', 'touch'] as const;
 
 function Row({ children }: { children: ReactNode }) {
     return <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}>{children}</div>;
@@ -64,6 +64,23 @@ function Ghost() {
     );
 }
 
+// A 360px phone box: two touch buttons share a row, then a 44px icon button beside a filling one.
+function Touch() {
+    return (
+        <div style={{ width: 360, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 8 }}>
+                <Button size="touch" fill>Cancel</Button>
+                <Button size="touch" fill variant="primary">Save changes</Button>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+                <Button size="touch" icon aria-label="More"><Icon icon={menuHorizontalIcon} /></Button>
+                <Button size="touch" variant="ghost" icon aria-label="More ghost"><Icon icon={menuHorizontalIcon} /></Button>
+                <Button size="touch" fill variant="strong">Fill beside icons</Button>
+            </div>
+        </div>
+    );
+}
+
 export default {
     default: <Button>Default</Button>,
     primary: <Button variant="primary">Primary</Button>,
@@ -72,4 +89,5 @@ export default {
     'long label': <div style={{ maxWidth: 200 }}><Button>A button label long enough that it has to wrap</Button></div>,
     ghost: <Ghost />,
     matrix: <Matrix />,
+    'touch and fill': <Touch />,
 };

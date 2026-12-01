@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Dialog, Icon, Menu, MenuItem, MenuSection, MenuSeparator, Popover, SubmenuItem } from './index';
+import { Button, Dialog, DialogTrigger, Icon, Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, Popover, SubmenuItem } from './index';
 import { chevronDownIcon, dotIcon } from './icons';
 
 const noop = () => {};
@@ -182,6 +182,39 @@ function ChevronStatesFixture() {
     );
 }
 
+// Open from the start so the review screenshot shows the popover and aria-expanded on the trigger.
+function MenuTriggerFixture() {
+    return (
+        <div style={{ minHeight: 160 }}>
+            <MenuTrigger defaultOpen trigger={<Button>Camera <Icon icon={chevronDownIcon} size="sm" /></Button>}>
+                <ActionsMenu />
+            </MenuTrigger>
+        </div>
+    );
+}
+
+// Text-only dialog in a popover: default padding, small text and an md gap between paragraphs.
+function DialogTextFixture() {
+    return (
+        <div className="ui-popover" style={{ position: 'static', display: 'inline-block' }}>
+            <Dialog aria-label="More info">
+                <p>A phone, tablet or laptop on the same network as this PC.</p>
+                <p>If the browser says the connection isn&apos;t private, choose to continue.</p>
+            </Dialog>
+        </div>
+    );
+}
+
+function DialogTriggerFixture() {
+    return (
+        <div style={{ minHeight: 160 }}>
+            <DialogTrigger defaultOpen trigger={<Button>Info</Button>}>
+                <Dialog aria-label="Info"><p>Exposure is set by the camera.</p></Dialog>
+            </DialogTrigger>
+        </div>
+    );
+}
+
 export default {
     'Trigger chevron states': <ChevronStatesFixture />,
     'Popover at a point': <PopoverAtPoint />,
@@ -193,5 +226,8 @@ export default {
     'Menu row tooltips': <RowTooltipFixture />,
     'Menu long grouped submenu': <LongGroupedSubmenuFixture />,
     Dialog: <DialogFixture />,
+    'Dialog text': <DialogTextFixture />,
     'Trigger toggles open popover': <TriggerToggleFixture />,
+    MenuTrigger: <MenuTriggerFixture />,
+    DialogTrigger: <DialogTriggerFixture />,
 };

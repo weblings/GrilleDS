@@ -41,6 +41,11 @@
   /* Square, same height as a default text button (8 + 15 line + 8 = 31), so icon-only and text buttons share a row line. */
   .ui-button[data-icon] { width: var(--ui-size-button-icon-size); height: var(--ui-size-button-icon-size); padding: 0; line-height: 1; }
   .ui-button[data-icon][data-size="sm"] { width: auto; height: auto; padding: var(--ui-size-space-sm); }
+  /* Touch: 44px tall text button, or a 44x44 square with an icon. */
+  .ui-button[data-size="touch"] { height: var(--ui-size-control-touch); padding: 0 var(--ui-size-control-pad-x); font-size: var(--ui-size-font-sm); }
+  .ui-button[data-icon][data-size="touch"] { width: var(--ui-size-control-touch); padding: 0; }
+  /* Fill shares the row with siblings; min-width 0 lets a long label wrap instead of overflowing. */
+  .ui-button[data-fill] { flex: 1; min-width: 0; }
   /* Borderless icon button for row and head menus: fills on hover or while its menu is open. */
   .ui-button[data-variant="ghost"] { background: transparent; color: var(--ui-color-text-muted); }
   .ui-button[data-variant="ghost"][data-hovered],
@@ -76,7 +81,14 @@
   }
 
   .ui-field-list { display: grid; grid-template-columns: max-content 1fr; }
-  .ui-field {
+  /* A standalone field is inline: label then control. FieldList rows (below) use subgrid columns and padding. */
+  .ui-field { display: inline-flex; align-items: center; }
+  .ui-text-field { display: flex; flex: 1 1 auto; min-width: 0; }
+  .ui-text-field > .ui-text-input { flex: 1 1 auto; }
+  .ui-select { flex: none; }
+  .ui-select[data-full-width] { flex: 1 1 auto; }
+  .ui-select[data-full-width] .ui-select-trigger { flex: 1 1 auto; }
+  :where(.ui-field-list) .ui-field, .ui-search-field, .ui-slider {
     display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center;
     padding: var(--ui-size-space-lg) 0;
   }
@@ -96,6 +108,7 @@
     font-size: var(--ui-size-font-sm); font-family: inherit;
   }
   .ui-text-input[data-hovered] { background: var(--ui-color-control-bg-hover); }
+  .ui-text-input[data-disabled] { opacity: 0.4; cursor: not-allowed; }
   .ui-text-input[data-invalid] { box-shadow: inset 0 0 0 1px var(--ui-color-text-error); }
   /* A TextField fills its container. In a FieldList the input reverts to its own sized width in the control column. */
   .ui-text-field > .ui-text-input { justify-self: stretch; width: 100%; min-width: 0; box-sizing: border-box; }
@@ -117,6 +130,10 @@
     font-size: var(--ui-size-font-sm); font-family: inherit; cursor: pointer;
   }
   .ui-select[data-full-width] .ui-select-trigger { justify-self: stretch; justify-content: space-between; }
+  .ui-select[data-label-hidden] { display: block; padding: 0; }
+  .ui-select[data-label-hidden] > .ui-field-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
   .ui-select-trigger[data-disabled] { opacity: 0.4; cursor: not-allowed; }
   .ui-select-trigger[data-hovered] { background: var(--ui-color-control-bg-hover); }
   .ui-popover {
@@ -144,6 +161,18 @@
     padding: var(--ui-size-modal-gutter);
     background: var(--ui-color-scrim-bg);
   }
+  /* A MessageArea publishes its height so the modal centres in the space below it */
+  .ui-modal-overlay { padding-top: calc(var(--ui-message-area-height, 0px) + var(--ui-size-modal-gutter)); }
+  .ui-message-area {
+    position: relative; z-index: 101; flex: none; max-height: 60vh; overflow: auto;
+    background: var(--ui-color-surface-raised); border-bottom: 1px solid var(--ui-color-border-default);
+  }
+  .ui-message-area-inner {
+    display: flex; flex-direction: column; gap: var(--ui-size-space-lg);
+    max-width: 640px; margin: 0 auto; padding: var(--ui-size-space-md) var(--ui-size-space-xl);
+  }
+  /* Zero-size tab stops that pass Tab between a Modal and a MessageArea */
+  .ui-focus-edge { position: absolute; width: 0; height: 0; overflow: hidden; outline: none; }
   .ui-modal {
     width: var(--ui-size-modal-width); max-width: 100%; max-height: 100%; overflow: auto;
     border-radius: var(--ui-size-radius-md);
@@ -152,6 +181,7 @@
     padding: var(--ui-size-modal-pad);
   }
   .ui-modal > .ui-dialog { gap: var(--ui-size-space-xl); }
+  .ui-modal[data-size="sm"] { width: var(--ui-size-modal-width-sm); }
   .ui-drawer {
     position: fixed; z-index: 30; top: var(--ui-drawer-top, 0); bottom: 0;
     width: var(--ui-size-drawer-width); max-width: 100%;
@@ -189,6 +219,18 @@
   .ui-dialog-title {
     margin: 0; font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-bold); color: var(--ui-color-text-default);
   }
+  /* Dialog body text, for dialogs without a Menu. In a modal a negative margin turns the xl gap into md between paragraphs. */
+  .ui-dialog:not(:has(> .ui-menu)) > p { margin: 0; font-size: var(--ui-size-font-sm); }
+  .ui-modal > .ui-dialog:not(:has(> .ui-menu)) > p + p { margin-top: calc(var(--ui-size-space-md) - var(--ui-size-space-xl)); }
+  /* A Popover holding text or fields gets room. One holding a Menu keeps the popover's own padding. */
+  .ui-popover > .ui-dialog:not(:has(> .ui-menu)) {
+    padding: var(--ui-size-space-md) var(--ui-size-space-lg); gap: var(--ui-size-space-md);
+    max-width: var(--ui-dialog-popover-max-width, 260px);
+  }
+  /* The close button sits in the top corner and the title keeps clear of it. */
+  .ui-dialog[data-closable] { position: relative; }
+  .ui-dialog[data-closable] > .ui-button:first-child { position: absolute; top: 0; right: 0; }
+  .ui-dialog[data-closable] > .ui-dialog-title { padding-inline-end: var(--ui-size-button-icon-size-sm); }
   .ui-dialog-actions { display: flex; justify-content: center; gap: var(--ui-size-space-lg); }
   .ui-menu-item {
     padding: var(--ui-size-space-sm) var(--ui-size-control-pad-x); border-radius: var(--ui-size-radius-sm); cursor: pointer; outline: none;
@@ -352,6 +394,43 @@
   .ui-status-message { margin-top: var(--ui-size-space-xs); font-size: var(--ui-size-font-sm); display: flex; align-items: baseline; gap: var(--ui-size-space-md); }
   .ui-status-message[data-tone="warning"] { color: var(--ui-color-text-warning); }
   .ui-status-message[data-tone="error"] { color: var(--ui-color-text-error); }
+  .ui-status-message[data-flush] { margin-top: 0; }
+
+  .ui-spinner {
+    flex: none; align-self: center; display: inline-block; box-sizing: border-box; width: 14px; height: 14px;
+    border: 2px solid var(--ui-color-border-default); border-top-color: var(--ui-color-text-default); border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) { .ui-spinner { animation: ui-spin 1s linear infinite; } }
+  @keyframes ui-spin { to { transform: rotate(360deg); } }
+
+  /* Bottom-centred over the nearest positioned ancestor. */
+  .ui-toast {
+    position: absolute; left: 50%; bottom: var(--ui-size-space-xl); transform: translateX(-50%); z-index: 20;
+    width: max-content; max-width: calc(100% - 2 * var(--ui-size-space-xl)); box-sizing: border-box;
+    padding: var(--ui-size-space-md) var(--ui-size-space-xl);
+    background: var(--ui-color-popup-bg); border: 1px solid var(--ui-color-popup-border); border-radius: var(--ui-size-radius-md);
+    box-shadow: var(--ui-shadow-popup); font-size: var(--ui-size-font-sm); text-align: center;
+  }
+  .ui-toast[data-tone="warning"] {
+    display: flex; flex-direction: column; align-items: center; gap: var(--ui-size-space-md);
+    border-color: var(--ui-color-text-warning);
+  }
+  .ui-toast .ui-status-message { text-align: left; }
+  .ui-toast-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-size-space-md); }
+
+  .ui-action-list {
+    flex: 1; display: flex; flex-direction: column; overflow: auto; min-height: 0;
+    background: var(--ui-color-surface-page); border-radius: var(--ui-size-radius-sm);
+  }
+  .ui-action-list > .ui-status-message { margin: auto; padding: var(--ui-size-space-lg); }
+  .ui-action-list ul { list-style: none; margin: 0; padding: 0; }
+  .ui-action-list-item {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--ui-size-space-lg);
+    padding: var(--ui-size-space-sm) var(--ui-size-space-lg); font-size: var(--ui-size-font-sm);
+  }
+  .ui-action-list-item + .ui-action-list-item { border-top: 1px solid var(--ui-color-border-default); }
+  .ui-action-list-text { min-width: 0; }
+  .ui-action-list-text small { display: block; font-size: var(--ui-size-font-xs); color: var(--ui-color-text-muted); }
 
   /* Mark, message and dismiss share grid row 1 and the mark centres on that row, which holds only the message lines.
      The slot sits in row 2 under the text column, so it never moves the mark. */
@@ -383,6 +462,34 @@
   /* The divider bleeds by --ui-tab-panel-bleed (set by the app) past the panel's edges. */
   .ui-tab-panel { position: relative; padding-top: var(--ui-size-space-2xl); }
   .ui-tab-panel[inert] { display: none; }
+
+  /* Segmented look, shared by SegmentedControl and the Tabs segmented variant. */
+  .ui-segmented, .ui-tabs[data-variant="segmented"] .ui-tab-list {
+    display: flex; width: fit-content; gap: 2px; padding: 2px;
+    background: var(--ui-color-surface-page); border-radius: var(--ui-size-radius-md);
+  }
+  .ui-tabs[data-variant="segmented"] .ui-tab-list { margin-inline: auto; justify-content: flex-start; }
+  .ui-segmented-item, .ui-tabs[data-variant="segmented"] .ui-tab {
+    padding: var(--ui-size-space-sm) var(--ui-size-space-xl); border: 0; border-radius: var(--ui-size-radius-sm); outline: none;
+    background: transparent; color: var(--ui-color-text-secondary);
+    font: inherit; font-size: var(--ui-size-font-sm); white-space: nowrap; cursor: pointer;
+  }
+  .ui-segmented-item[data-hovered], .ui-tabs[data-variant="segmented"] .ui-tab[data-hovered] {
+    background: var(--ui-color-control-bg-hover); color: var(--ui-color-text-default);
+  }
+  .ui-segmented-item[data-selected], .ui-tabs[data-variant="segmented"] .ui-tab[data-selected] {
+    background: var(--ui-color-control-bg); color: var(--ui-color-text-default);
+  }
+  .ui-segmented-item[data-disabled] { background: transparent; color: var(--ui-color-text-disabled); opacity: 0.6; cursor: not-allowed; }
+  .ui-segmented-item[data-focus-visible], .ui-tabs[data-variant="segmented"] .ui-tab[data-focus-visible] {
+    outline: var(--ui-size-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: calc(-1 * var(--ui-size-focus-ring-width));
+  }
+  .ui-tabs[data-variant="segmented"] .ui-tab-panel { padding-top: 0; }
+  .ui-tabs[data-variant="segmented"] .ui-tab-panel::before { display: none; }
+
+  /* Fill-height: the Tabs root fills its parent and the selected panel takes what the list leaves. */
+  .ui-tabs[data-fill-height] { height: 100%; min-height: 0; flex: 1; display: flex; flex-direction: column; }
+  .ui-tabs[data-fill-height] .ui-tab-panel:not([inert]) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .ui-tab-panel::before {
     content: ""; position: absolute; top: 0; height: 3px; background: var(--ui-color-surface-raised);
     left: calc(-1 * var(--ui-tab-panel-bleed, 0px)); right: calc(-1 * var(--ui-tab-panel-bleed, 0px));

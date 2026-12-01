@@ -4,11 +4,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
-import { useRef, useState } from 'react';
+import { createRef, useRef, useState } from 'react';
 import * as icons from './icons';
 import { chevronDownIcon, type IconData } from './icons';
 import { useDragAndDrop } from 'react-aria-components';
-import { Icon, Autocomplete, ListBox, ListBoxItem, Section, SearchField, Button, Callout, Dialog, DialogActions, Drawer, Menu, MenuItem, MenuSection, SubmenuItem, Modal, Popover, Disclosure, FieldList, FieldNote, FileTrigger, mountIsland, Select, Slider, Switch, MessageRow, StatusMessage, Tabs, TextField, Tooltip, TooltipTrigger, Tree, TreeCard, TreeDragHandle, TreeDropIndicator, TreeSection } from './index';
+import { Icon, Autocomplete, ListBox, ListBoxItem, Section, SearchField, Button, Callout, Dialog, DialogActions, Drawer, Menu, MenuItem, MenuSection, SubmenuItem, Modal, Popover, MenuTrigger, DialogTrigger, Disclosure, FieldList, FieldNote, FileTrigger, mountIsland, Select, Slider, Switch, MessageRow, StatusMessage, Tabs, TextField, Tooltip, TooltipTrigger, Tree, TreeCard, TreeDragHandle, TreeDropIndicator, TreeSection } from './index';
 
 afterEach(cleanup);
 
@@ -27,6 +27,12 @@ describe('Button', () => {
         rerender(<Button isDisabled onPress={onPress}>Go</Button>);
         await userEvent.click(screen.getByRole('button', { name: 'Go' }));
         expect(onPress).toHaveBeenCalledTimes(1);
+    });
+
+    it('passes a ref to the button element', () => {
+        const ref = createRef<HTMLButtonElement>();
+        render(<Button ref={ref}>Go</Button>);
+        expect(ref.current).toBe(screen.getByRole('button', { name: 'Go' }));
     });
 
     it('has no axe violations', async () => {
@@ -69,6 +75,16 @@ describe('TextField', () => {
         expect(area.getAttribute('aria-invalid')).toBe('true');
         await userEvent.type(area, 'A');
         expect(onChange).toHaveBeenLastCalledWith('A');
+    });
+
+    it('disables the input and ignores typing', async () => {
+        const onChange = vi.fn();
+        render(<TextField label="Address" value="" onChange={onChange} isDisabled />);
+        const input = screen.getByRole('textbox', { name: 'Address' });
+        expect(input.hasAttribute('disabled')).toBe(true);
+        expect(input.hasAttribute('data-disabled')).toBe(true);
+        await userEvent.type(input, 'A');
+        expect(onChange).not.toHaveBeenCalled();
     });
 
     it('has no axe violations without a visible label', async () => {
@@ -143,6 +159,12 @@ describe('Select', () => {
         await userEvent.click(trigger);
         expect(screen.queryByRole('option')).toBeNull();
         expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('hides the label visually and keeps it as the accessible name', () => {
+        const { container } = render(<Select hideLabel label="Rate" options={options} value="Vocals" onChange={() => {}} />);
+        expect(screen.getByRole('button', { name: /Rate/ })).toBeTruthy();
+        expect(container.querySelector('.ui-select[data-label-hidden] > .ui-field-label')?.textContent).toBe('Rate');
     });
 
     it('marks a full-width select', () => {
@@ -422,6 +444,31 @@ describe('Tabs', () => {
         expect(screen.getByRole('tabpanel').textContent).toBe('second body');
     });
 
+    it('with mountOnlySelected, unselected panels are absent and switching mounts the new one', async () => {
+        render(<Tabs label="Converter" tabs={tabs} mountOnlySelected />);
+        expect(screen.getByText('first body')).toBeTruthy();
+        expect(screen.queryByText('second body')).toBeNull();
+        await userEvent.click(screen.getByRole('tab', { name: 'Second' }));
+        expect(screen.getByText('second body')).toBeTruthy();
+        expect(screen.queryByText('first body')).toBeNull();
+    });
+
+    it('exposes variant and fillHeight as data attributes on the root', () => {
+        const { container } = render(<Tabs label="Converter" tabs={tabs} variant="segmented" fillHeight />);
+        const root = container.querySelector('.ui-tabs')!;
+        expect(root.getAttribute('data-variant')).toBe('segmented');
+        expect(root.hasAttribute('data-fill-height')).toBe(true);
+        cleanup();
+        const plain = render(<Tabs label="Converter" tabs={tabs} />).container.querySelector('.ui-tabs')!;
+        expect(plain.getAttribute('data-variant')).toBe('default');
+        expect(plain.hasAttribute('data-fill-height')).toBe(false);
+    });
+
+    it('segmented variant has no axe violations', async () => {
+        const { container } = render(<Tabs label="Converter" tabs={tabs} variant="segmented" />);
+        await expectNoViolations(container);
+    });
+
     it('has no axe violations', async () => {
         const { container } = render(<Tabs label="Converter" tabs={tabs} />);
         await expectNoViolations(container);
@@ -516,6 +563,13 @@ describe('StatusMessage', () => {
         expect(region.getAttribute('data-tone')).toBe('warning');
         expect(region.textContent).toBe('Partly done');
         expect(region.querySelector('svg.ui-icon')).toBeTruthy();
+    });
+
+    it('drops the top margin only when flush', () => {
+        render(<><StatusMessage>Default</StatusMessage><StatusMessage flush>Flush</StatusMessage></>);
+        const [normal, flush] = screen.getAllByRole('status');
+        expect(normal.hasAttribute('data-flush')).toBe(false);
+        expect(flush.hasAttribute('data-flush')).toBe(true);
     });
 
     it('has no axe violations', async () => {
@@ -757,6 +811,90 @@ describe('Dialog in a Popover', () => {
     });
 });
 
+describe('MenuTrigger and DialogTrigger', () => {
+    function MenuCase({ onAction }: { onAction?: (id: string) => void }) {
+        return (
+            <MenuTrigger trigger={<Button>Actions</Button>}>
+                <Menu aria-label="Actions" onAction={onAction}><MenuItem id="a">A</MenuItem><MenuItem id="b">B</MenuItem></Menu>
+            </MenuTrigger>
+        );
+    }
+    function DialogCase() {
+        return (
+            <DialogTrigger trigger={<Button>Info</Button>}>
+                <Dialog aria-label="Info"><p>Details</p><Button>Inside</Button></Dialog>
+            </DialogTrigger>
+        );
+    }
+
+    it('MenuTrigger sets aria-expanded, runs the action, closes and returns focus', async () => {
+        const onAction = vi.fn();
+        render(<MenuCase onAction={onAction} />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await userEvent.click(btn);
+        expect(btn.getAttribute('aria-expanded')).toBe('true');
+        expect(screen.getByRole('menu').closest('.ui-popover')).toBeTruthy();
+        await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+        expect(onAction).toHaveBeenCalledWith('b');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+    });
+
+    it('MenuTrigger opens on the first item with ArrowDown and the last with ArrowUp', async () => {
+        render(<MenuCase />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        btn.focus();
+        await userEvent.keyboard('{ArrowDown}');
+        await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'A' })));
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+        await userEvent.keyboard('{ArrowUp}');
+        await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('menuitem', { name: 'B' })));
+    });
+
+    it('MenuTrigger closes on Escape and returns focus to the button', async () => {
+        render(<MenuCase />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        await userEvent.click(btn);
+        expect(screen.getByRole('menu')).toBeTruthy();
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+    });
+
+    it('MenuTrigger toggles closed when the button is clicked again', async () => {
+        render(<MenuCase />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        await userEvent.click(btn);
+        await userEvent.click(btn);
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('DialogTrigger opens a dialog, closes on Escape and returns focus', async () => {
+        render(<DialogCase />);
+        const btn = screen.getByRole('button', { name: 'Info' });
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await userEvent.click(btn);
+        expect(btn.getAttribute('aria-expanded')).toBe('true');
+        expect(screen.getByRole('dialog', { name: 'Info' }).closest('.ui-popover')).toBeTruthy();
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+    });
+
+    it('has no axe violations when open', async () => {
+        const { container } = render(<DialogCase />);
+        await userEvent.click(screen.getByRole('button', { name: 'Info' }));
+        await expectNoViolations(container);
+    });
+});
+
 describe('Modal', () => {
     function NameEffect({ dismissable, onRename }: { dismissable?: boolean; onRename?: (name: string) => void }) {
         const [open, setOpen] = useState(false);
@@ -817,6 +955,13 @@ describe('Modal', () => {
         await waitFor(() => expect(document.activeElement).toBe(trigger));
     });
 
+    it('is the standard width unless a named size is set', () => {
+        const { rerender } = render(<Modal isOpen onOpenChange={() => {}}><Dialog aria-label="A"><p>x</p></Dialog></Modal>);
+        expect(document.querySelector('.ui-modal')!.getAttribute('data-size')).toBe('md');
+        rerender(<Modal isOpen onOpenChange={() => {}} size="sm"><Dialog aria-label="A"><p>x</p></Dialog></Modal>);
+        expect(document.querySelector('.ui-modal')!.getAttribute('data-size')).toBe('sm');
+    });
+
     it('closes on a scrim click unless dismissal is off', async () => {
         const { rerender } = render(<NameEffect />);
         await open();
@@ -826,6 +971,13 @@ describe('Modal', () => {
         await open();
         await userEvent.click(document.querySelector('.ui-modal-overlay')!);
         expect(screen.getByRole('dialog')).toBeTruthy();
+    });
+
+    it('keeps Tab contained and adds no tab stops when no MessageArea is on screen', async () => {
+        render(<NameEffect />);
+        await open();
+        expect(document.querySelector('[data-ui-focus-edge]')).toBeNull();
+        expect(document.querySelector('.ui-modal-overlay')!.getAttribute('aria-hidden')).toBeNull();
     });
 
     it('has no axe violations', async () => {
@@ -873,6 +1025,27 @@ describe('Dialog title', () => {
         render(<Titled />);
         await expectNoViolations(document.body);
     });
+
+    it('shows a named close button before the title that closes the modal', async () => {
+        function Closable() {
+            const [open, setOpen] = useState(true);
+            return (
+                <Modal isOpen={open} onOpenChange={setOpen}>
+                    <Dialog title="Add camera" hasCloseButton><p>Body</p></Dialog>
+                </Modal>
+            );
+        }
+        render(<Closable />);
+        expect(screen.getByRole('dialog', { name: 'Add camera' }).getAttribute('data-closable')).not.toBeNull();
+        expect(screen.getByRole('heading', { name: 'Add camera' })).toBeTruthy();
+        await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
+    it('has no close button unless asked', () => {
+        render(<Titled />);
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+    });
 });
 
 describe('Button size and icon', () => {
@@ -881,6 +1054,18 @@ describe('Button size and icon', () => {
         const b = screen.getByRole('button', { name: 'More' });
         expect(b.getAttribute('data-size')).toBe('sm');
         expect(b.hasAttribute('data-icon')).toBe(true);
+    });
+});
+
+describe('Button touch and fill', () => {
+    it('marks the touch size, an icon square and the fill option', () => {
+        render(<><Button size="touch" fill>Save</Button><Button size="touch" icon aria-label="More">+</Button></>);
+        const save = screen.getByRole('button', { name: 'Save' });
+        expect(save.getAttribute('data-size')).toBe('touch');
+        expect(save.hasAttribute('data-fill')).toBe(true);
+        const more = screen.getByRole('button', { name: 'More' });
+        expect(more.hasAttribute('data-icon')).toBe(true);
+        expect(more.hasAttribute('data-fill')).toBe(false);
     });
 });
 
@@ -1315,7 +1500,24 @@ describe('Icon', () => {
     const all = Object.entries(icons).filter((entry): entry is [string, IconData] => 'viewBox' in entry[1]);
 
     it('exports every vendored icon', () => {
-        expect(all.length).toBe(24);
+        expect(all.length).toBe(27);
+    });
+
+    it('near edge-to-edge Zest icons are tight', () => {
+        for (const icon of [icons.circledInfoIcon, icons.circledExclamationIcon, icons.warningIcon, icons.squareChatIcon]) {
+            expect(icon.tight).toBe(true);
+            const { container } = render(<Icon icon={icon} />);
+            expect(container.querySelector('svg')!.hasAttribute('data-tight')).toBe(true);
+        }
+        expect(icons.dotIcon.tight).toBeUndefined();
+    });
+
+    it('arrow right is arrow left mirrored as path data, with no transform', () => {
+        const [lx, ly] = icons.arrowLeftIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
+        const [rx, ry] = icons.arrowRightIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
+        expect(rx).toBeCloseTo(32 - lx, 3);
+        expect(ry).toBe(ly);
+        expect(icons.arrowRightIcon.viewBox).toBe(icons.arrowLeftIcon.viewBox);
     });
 
     it('power is padded so its ink weighs like the arrows', () => {

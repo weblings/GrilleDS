@@ -161,3 +161,64 @@ React Aria's drag manager is module-global. A drag left open captured keys and f
 **Fix:** end the test with `userEvent.keyboard('{Escape}')` and wait for `[data-dragging]` to go.
 
 Wait one `requestAnimationFrame` (inside `act`) before the Escape: the drag session attaches its key listeners in a rAF, so an Escape sent as soon as the drop indicators render can be lost. That raced on a fast machine and passed on CI by timing luck, with the same 13-test cascade.
+
+---
+
+## Focus returns to a React Aria trigger a tick after its popup unmounts; assert it with `waitFor`
+Tags: react-aria, popover, menu, dialog, focus, testing, jsdom
+Applies-when: a test checks that focus goes back to a MenuTrigger or DialogTrigger button after Escape or an action
+
+Grille-sar.7 (2026-11-30): with React Aria's MenuTrigger and DialogTrigger, the popup is gone from the DOM before
+focus moves back to the trigger, so an `expect(document.activeElement).toBe(button)` right after the menu disappears
+fails although the behaviour is correct.
+
+**Fix:** `await waitFor(() => expect(document.activeElement).toBe(button))`.
+
+---
+
+## React Aria's ToggleButtonGroup reports a re-press of the selected item as a selection change
+Tags: react-aria, toggle-button-group, segmented-control, controlled, onChange
+Applies-when: wrapping ToggleButtonGroup with single selection as a controlled component that calls an app `onChange`
+
+Grille-sar.2 (2026-11-30): with `selectionMode="single"` and `disallowEmptySelection`, pressing the already-selected
+item still calls `onSelectionChange` with the same key, so a wrapper that forwards it fires the app's `onChange`
+for a choice that did not change.
+
+**Fix:** compare the new key with the current `selectedKey` and call `onChange` only when it differs.
+
+---
+
+## Vitest returns empty CSS for a stylesheet import unless `test.css.include` names it
+Tags: vitest, css, testing, reduced-motion, vite-config
+Applies-when: a test must read the text of `src/styles/ui.css`, e.g. to check a rule sits inside a media query
+
+Grille-sar.15 (2026-11-30): a test importing `ui.css?raw` or `?inline` got an empty string, because vitest skips CSS
+processing by default. `node:fs` is banned in `src/` by the boundary check, so reading the file directly was not an
+option either.
+
+**Fix:** set `test: { css: { include: [/styles\/ui\.css/] } }` in `vite.config.ts`, then import `?inline`.
+
+---
+
+## A wrapper that passes a React Aria prop explicitly overrides what a trigger supplies through context
+Tags: react-aria, context, menu, menu-trigger, autofocus, defaults
+Applies-when: a Grille wrapper gives a React Aria prop a default value and the component can also sit inside a React Aria trigger
+
+Grille-49w (2026-11-30): Menu defaulted `autoFocus={true}`. React Aria merges context props under explicit ones,
+and `mergeProps` skips only `undefined`, so the `first`/`last` strategy MenuTrigger sets on a keyboard open was lost.
+
+**Fix:** leave the prop `undefined` when the trigger's context is present (`useContext(MenuContext) !== null`) and
+apply the wrapper's default only outside it.
+
+---
+
+## `data-react-aria-top-layer` keeps an element reachable by pointer and screen reader, not by Tab
+Tags: react-aria, modal, focus, focus-scope, top-layer, tab-order
+Applies-when: something outside an open Modal must stay usable while the modal's focus containment is active
+
+Grille-sar.8 (2026-11-30): the attribute exempts an element from `ariaHideOutside` and from FocusScope's focusin
+restore, so clicks and `focus()` work there. FocusScope's Tab handler still wraps at the modal's own edges and never
+moves focus out.
+
+**Fix:** bridge with zero-size tab stops at both ends of each region, rendered only while both exist, that move
+focus to the other region when focus arrives from inside their own. See `src/topLayer.tsx`.
