@@ -91,4 +91,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-menu-keyboard-open]] — MenuTrigger keyboard open focuses the first or last item | Grille-49w |
 | 2026-11-30 | [[2026-11-30-message-area]] — MessageArea stays usable above an open Modal | Grille-sar.8 |
 | 2026-12-01 | [[2026-12-01-zest-icons-tight]] — Zest icons draw at their layout box (tight) | Grille-sar.10 |
-| 2026-12-01 | [[2026-12-01-release-0-2-3-dev-1]] — v0.2.3-dev.1 prepared from feat/0.2.3_Splat32Requests | Grille-sar |
+| 2026-12-01 | [[2026-12-01-release-0-2-3-dev-1]] — v0.2.3-dev.1 GitHub prerelease from feat/0.2.3_Splat32Requests | Grille-sar |
