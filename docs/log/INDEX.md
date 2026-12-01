@@ -85,3 +85,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-dialog-close-button]] — Dialog hasCloseButton | Grille-sar.12 |
 | 2026-11-30 | [[2026-11-30-dialog-text-popover-padding]] — Dialog body text and popover dialog padding | Grille-sar.13 |
 | 2026-11-30 | [[2026-11-30-spinner]] — Spinner, still under reduced motion | Grille-sar.15 |
+| 2026-11-30 | [[2026-11-30-toast]] — Toast, success and warning with actions | Grille-sar.16 |

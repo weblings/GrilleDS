@@ -25,6 +25,7 @@ export { Callout, type CalloutProps } from './Callout';
 export { MessageRow, type MessageRowProps } from './MessageRow';
 export { StatusMessage, type StatusMessageProps } from './StatusMessage';
 export { Spinner, type SpinnerProps } from './Spinner';
+export { Toast, type ToastProps } from './Toast';
 export { FieldList, FieldNote } from './FieldList';
 export { mountIsland } from './mountIsland';
 import './styles/ui.css';

@@ -391,6 +391,21 @@
   @media (prefers-reduced-motion: no-preference) { .ui-spinner { animation: ui-spin 1s linear infinite; } }
   @keyframes ui-spin { to { transform: rotate(360deg); } }
 
+  /* Bottom-centred over the nearest positioned ancestor. */
+  .ui-toast {
+    position: absolute; left: 50%; bottom: var(--ui-size-space-xl); transform: translateX(-50%); z-index: 20;
+    width: max-content; max-width: calc(100% - 2 * var(--ui-size-space-xl)); box-sizing: border-box;
+    padding: var(--ui-size-space-md) var(--ui-size-space-xl);
+    background: var(--ui-color-popup-bg); border: 1px solid var(--ui-color-popup-border); border-radius: var(--ui-size-radius-md);
+    box-shadow: var(--ui-shadow-popup); font-size: var(--ui-size-font-sm); text-align: center;
+  }
+  .ui-toast[data-tone="warning"] {
+    display: flex; flex-direction: column; align-items: center; gap: var(--ui-size-space-md);
+    border-color: var(--ui-color-text-warning);
+  }
+  .ui-toast .ui-status-message { text-align: left; }
+  .ui-toast-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-size-space-md); }
+
   /* Mark, message and dismiss share grid row 1 and the mark centres on that row, which holds only the message lines.
      The slot sits in row 2 under the text column, so it never moves the mark. */
   .ui-message-row {
