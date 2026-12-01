@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## Zest Free icons (Zest Free License)
 
-Source: <https://github.com/32pixelsCo/zest-icons>, taken via SVG Repo. Used for: minus, warning, circled-info, circled-exclamation (built from two Zest symbols), square-chat (from `packages/zest-free/images/messaging/square-chat.svg`, taken from that repository), undo (modified from `packages/zest-free/images/messaging/reply.svg`).
+Source: <https://github.com/32pixelsCo/zest-icons>, taken via SVG Repo. Used for: minus, warning, circled-info, circled-exclamation (built from two Zest symbols), square-chat (from `packages/zest-free/images/messaging/square-chat.svg`, taken from that repository), copy (from `packages/zest-free/images/wysiwyg/copy.svg`, taken from that repository), undo (modified from `packages/zest-free/images/messaging/reply.svg`).
 
 Changes: undo is `reply.svg` modified by the owner (a tail stroke added and the shape redrawn on a new viewBox). The modified `src/icons/undo.ts` and its SVG export are shared under the Zest Free License below.
 

@@ -86,6 +86,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-11-30-tabs-segmented-fill` | [log/2026-11-30-tabs-segmented-fill.md](log/2026-11-30-tabs-segmented-fill.md) | Tabs segmented variant and fill-height |
 | `2026-11-30-textfield-disabled` | [log/2026-11-30-textfield-disabled.md](log/2026-11-30-textfield-disabled.md) | TextField isDisabled |
 | `2026-11-30-toast` | [log/2026-11-30-toast.md](log/2026-11-30-toast.md) | Toast |
+| `2026-12-01-copy-icon` | [log/2026-12-01-copy-icon.md](log/2026-12-01-copy-icon.md) | copyIcon |
 | `2026-12-01-release-0-2-3-dev-1` | [log/2026-12-01-release-0-2-3-dev-1.md](log/2026-12-01-release-0-2-3-dev-1.md) | Release v0.2.3-dev.1: Splat32 capture tool components |
 | `2026-12-01-zest-icons-tight` | [log/2026-12-01-zest-icons-tight.md](log/2026-12-01-zest-icons-tight.md) | Zest icons drawn at their layout box |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
