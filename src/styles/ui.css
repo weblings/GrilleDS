@@ -41,6 +41,11 @@
   /* Square, same height as a default text button (8 + 15 line + 8 = 31), so icon-only and text buttons share a row line. */
   .ui-button[data-icon] { width: var(--ui-size-button-icon-size); height: var(--ui-size-button-icon-size); padding: 0; line-height: 1; }
   .ui-button[data-icon][data-size="sm"] { width: auto; height: auto; padding: var(--ui-size-space-sm); }
+  /* Touch: 44px tall text button, or a 44x44 square with an icon. */
+  .ui-button[data-size="touch"] { height: var(--ui-size-control-touch); padding: 0 var(--ui-size-control-pad-x); font-size: var(--ui-size-font-sm); }
+  .ui-button[data-icon][data-size="touch"] { width: var(--ui-size-control-touch); padding: 0; }
+  /* Fill shares the row with siblings; min-width 0 lets a long label wrap instead of overflowing. */
+  .ui-button[data-fill] { flex: 1; min-width: 0; }
   /* Borderless icon button for row and head menus: fills on hover or while its menu is open. */
   .ui-button[data-variant="ghost"] { background: transparent; color: var(--ui-color-text-muted); }
   .ui-button[data-variant="ghost"][data-hovered],

@@ -993,6 +993,18 @@ describe('Button size and icon', () => {
     });
 });
 
+describe('Button touch and fill', () => {
+    it('marks the touch size, an icon square and the fill option', () => {
+        render(<><Button size="touch" fill>Save</Button><Button size="touch" icon aria-label="More">+</Button></>);
+        const save = screen.getByRole('button', { name: 'Save' });
+        expect(save.getAttribute('data-size')).toBe('touch');
+        expect(save.hasAttribute('data-fill')).toBe(true);
+        const more = screen.getByRole('button', { name: 'More' });
+        expect(more.hasAttribute('data-icon')).toBe(true);
+        expect(more.hasAttribute('data-fill')).toBe(false);
+    });
+});
+
 describe('Button disabled', () => {
     it('keeps its variant marker and disabled state so CSS can dim it', () => {
         render(<Button variant="primary" isDisabled>Rename</Button>);
