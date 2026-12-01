@@ -161,3 +161,15 @@ React Aria's drag manager is module-global. A drag left open captured keys and f
 **Fix:** end the test with `userEvent.keyboard('{Escape}')` and wait for `[data-dragging]` to go.
 
 Wait one `requestAnimationFrame` (inside `act`) before the Escape: the drag session attaches its key listeners in a rAF, so an Escape sent as soon as the drop indicators render can be lost. That raced on a fast machine and passed on CI by timing luck, with the same 13-test cascade.
+
+---
+
+## Focus returns to a React Aria trigger a tick after its popup unmounts; assert it with `waitFor`
+Tags: react-aria, popover, menu, dialog, focus, testing, jsdom
+Applies-when: a test checks that focus goes back to a MenuTrigger or DialogTrigger button after Escape or an action
+
+Grille-sar.7 (2026-11-30): with React Aria's MenuTrigger and DialogTrigger, the popup is gone from the DOM before
+focus moves back to the trigger, so an `expect(document.activeElement).toBe(button)` right after the menu disappears
+fails although the behaviour is correct.
+
+**Fix:** `await waitFor(() => expect(document.activeElement).toBe(button))`.

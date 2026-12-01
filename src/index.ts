@@ -1,6 +1,7 @@
 export { Button, type ButtonProps } from './Button';
 export { Popover, type PopoverProps, type PopoverPoint } from './Popover';
 export { Menu, MenuItem, MenuSection, MenuSeparator, SubmenuItem, type MenuProps, type MenuItemProps, type MenuSectionProps, type SubmenuItemProps } from './Menu';
+export { MenuTrigger, DialogTrigger, type TriggerProps } from './Trigger';
 export { Tooltip, TooltipTrigger, type TooltipProps, type TooltipTriggerProps } from './Tooltip';
 export { Dialog, DialogActions, type DialogProps } from './Dialog';
 export { Modal, type ModalProps } from './Modal';

@@ -8,7 +8,7 @@ import { createRef, useRef, useState } from 'react';
 import * as icons from './icons';
 import { chevronDownIcon, type IconData } from './icons';
 import { useDragAndDrop } from 'react-aria-components';
-import { Icon, Autocomplete, ListBox, ListBoxItem, Section, SearchField, Button, Callout, Dialog, DialogActions, Drawer, Menu, MenuItem, MenuSection, SubmenuItem, Modal, Popover, Disclosure, FieldList, FieldNote, FileTrigger, mountIsland, Select, Slider, Switch, MessageRow, StatusMessage, Tabs, TextField, Tooltip, TooltipTrigger, Tree, TreeCard, TreeDragHandle, TreeDropIndicator, TreeSection } from './index';
+import { Icon, Autocomplete, ListBox, ListBoxItem, Section, SearchField, Button, Callout, Dialog, DialogActions, Drawer, Menu, MenuItem, MenuSection, SubmenuItem, Modal, Popover, MenuTrigger, DialogTrigger, Disclosure, FieldList, FieldNote, FileTrigger, mountIsland, Select, Slider, Switch, MessageRow, StatusMessage, Tabs, TextField, Tooltip, TooltipTrigger, Tree, TreeCard, TreeDragHandle, TreeDropIndicator, TreeSection } from './index';
 
 afterEach(cleanup);
 
@@ -760,6 +760,77 @@ describe('Dialog in a Popover', () => {
         expect(document.activeElement).toBe(items[1]);
         await userEvent.keyboard('{Enter}');
         expect(onAction).toHaveBeenCalledWith('new');
+    });
+});
+
+describe('MenuTrigger and DialogTrigger', () => {
+    function MenuCase({ onAction }: { onAction?: (id: string) => void }) {
+        return (
+            <MenuTrigger trigger={<Button>Actions</Button>}>
+                <Menu aria-label="Actions" onAction={onAction}><MenuItem id="a">A</MenuItem><MenuItem id="b">B</MenuItem></Menu>
+            </MenuTrigger>
+        );
+    }
+    function DialogCase() {
+        return (
+            <DialogTrigger trigger={<Button>Info</Button>}>
+                <Dialog aria-label="Info"><p>Details</p><Button>Inside</Button></Dialog>
+            </DialogTrigger>
+        );
+    }
+
+    it('MenuTrigger sets aria-expanded, runs the action, closes and returns focus', async () => {
+        const onAction = vi.fn();
+        render(<MenuCase onAction={onAction} />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await userEvent.click(btn);
+        expect(btn.getAttribute('aria-expanded')).toBe('true');
+        expect(screen.getByRole('menu').closest('.ui-popover')).toBeTruthy();
+        await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+        expect(onAction).toHaveBeenCalledWith('b');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+    });
+
+    it('MenuTrigger closes on Escape and returns focus to the button', async () => {
+        render(<MenuCase />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        await userEvent.click(btn);
+        expect(screen.getByRole('menu')).toBeTruthy();
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+    });
+
+    it('MenuTrigger toggles closed when the button is clicked again', async () => {
+        render(<MenuCase />);
+        const btn = screen.getByRole('button', { name: 'Actions' });
+        await userEvent.click(btn);
+        await userEvent.click(btn);
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('DialogTrigger opens a dialog, closes on Escape and returns focus', async () => {
+        render(<DialogCase />);
+        const btn = screen.getByRole('button', { name: 'Info' });
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await userEvent.click(btn);
+        expect(btn.getAttribute('aria-expanded')).toBe('true');
+        expect(screen.getByRole('dialog', { name: 'Info' }).closest('.ui-popover')).toBeTruthy();
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+        expect(btn.getAttribute('aria-expanded')).toBe('false');
+        await waitFor(() => expect(document.activeElement).toBe(btn));
+    });
+
+    it('has no axe violations when open', async () => {
+        const { container } = render(<DialogCase />);
+        await userEvent.click(screen.getByRole('button', { name: 'Info' }));
+        await expectNoViolations(container);
     });
 });
 

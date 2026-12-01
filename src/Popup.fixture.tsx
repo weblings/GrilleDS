@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Dialog, Icon, Menu, MenuItem, MenuSection, MenuSeparator, Popover, SubmenuItem } from './index';
+import { Button, Dialog, DialogTrigger, Icon, Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, Popover, SubmenuItem } from './index';
 import { chevronDownIcon, dotIcon } from './icons';
 
 const noop = () => {};
@@ -182,6 +182,27 @@ function ChevronStatesFixture() {
     );
 }
 
+// Open from the start so the review screenshot shows the popover and aria-expanded on the trigger.
+function MenuTriggerFixture() {
+    return (
+        <div style={{ minHeight: 160 }}>
+            <MenuTrigger defaultOpen trigger={<Button>Camera <Icon icon={chevronDownIcon} size="sm" /></Button>}>
+                <ActionsMenu />
+            </MenuTrigger>
+        </div>
+    );
+}
+
+function DialogTriggerFixture() {
+    return (
+        <div style={{ minHeight: 160 }}>
+            <DialogTrigger defaultOpen trigger={<Button>Info</Button>}>
+                <Dialog aria-label="Info"><p style={{ margin: 0, padding: '8px 12px' }}>Exposure is set by the camera.</p></Dialog>
+            </DialogTrigger>
+        </div>
+    );
+}
+
 export default {
     'Trigger chevron states': <ChevronStatesFixture />,
     'Popover at a point': <PopoverAtPoint />,
@@ -194,4 +215,6 @@ export default {
     'Menu long grouped submenu': <LongGroupedSubmenuFixture />,
     Dialog: <DialogFixture />,
     'Trigger toggles open popover': <TriggerToggleFixture />,
+    MenuTrigger: <MenuTriggerFixture />,
+    DialogTrigger: <DialogTriggerFixture />,
 };
