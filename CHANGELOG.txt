@@ -1,3 +1,17 @@
+v0.2.3-dev.1:
+- New - SegmentedControl, MenuTrigger, DialogTrigger, MessageArea (stays usable and in the Tab cycle above an open Modal), Spinner, Toast and ActionList
+- New - refreshIcon, undoIcon (Zest Free reply.svg, modified) and arrowRightIcon
+- Tabs - New mountOnlySelected, variant="segmented" and fillHeight. The root now has class ui-tabs instead of react-aria-Tabs
+- Button - Accepts ref. New size="touch" (44px, a 44x44 square with icon) and fill (shares a flex row)
+- Select - New hideLabel keeps the label as the accessible name. TextField - New isDisabled
+- Dialog - New hasCloseButton. Modal - New size="sm" (340px)
+- StatusMessage - New flush drops the top margin
+- Menu - Opening a MenuTrigger with ArrowDown or ArrowUp focuses the first or last item
+- Tokens - New color.surface.media, size.font.display-sm (40), size.font.display-lg (64), size.control.touch (44), size.modal.width-sm (340)
+- Visual - A Select, TextField or FileTrigger outside a FieldList sits inline with no row padding, so a TextField directly in a Dialog is about 20px shorter. FieldList layouts are unchanged
+- Visual - A paragraph directly in a Dialog is 13px with an 8px gap, and a Dialog in a Popover gets its own padding and a 260px max width. Dialogs holding a Menu are unchanged
+- Visual - circledInfoIcon, circledExclamationIcon, warningIcon and squareChatIcon draw at their layout box (tight), so they are smaller beside text, in buttons and as MessageRow marks
+
 v0.2.2:
 - Stable release of the 0.2.2-dev line, same code as v0.2.2-dev.5. The entries below list the details
 - Breaking - undoIcon and redoIcon are removed (they were Zest Pro artwork)
