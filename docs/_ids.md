@@ -73,6 +73,8 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-11-30-dialog-close-button` | [log/2026-11-30-dialog-close-button.md](log/2026-11-30-dialog-close-button.md) | Dialog close button |
 | `2026-11-30-dialog-text-popover-padding` | [log/2026-11-30-dialog-text-popover-padding.md](log/2026-11-30-dialog-text-popover-padding.md) | Dialog body text and popover dialog padding |
 | `2026-11-30-menu-dialog-trigger` | [log/2026-11-30-menu-dialog-trigger.md](log/2026-11-30-menu-dialog-trigger.md) | MenuTrigger and DialogTrigger |
+| `2026-11-30-menu-keyboard-open` | [log/2026-11-30-menu-keyboard-open.md](log/2026-11-30-menu-keyboard-open.md) | Menu keyboard open from a trigger |
+| `2026-11-30-message-area` | [log/2026-11-30-message-area.md](log/2026-11-30-message-area.md) | MessageArea above a Modal |
 | `2026-11-30-modal-size` | [log/2026-11-30-modal-size.md](log/2026-11-30-modal-size.md) | Modal size |
 | `2026-11-30-refresh-undo-arrow-right-icons` | [log/2026-11-30-refresh-undo-arrow-right-icons.md](log/2026-11-30-refresh-undo-arrow-right-icons.md) | Refresh, undo and arrow-right icons |
 | `2026-11-30-segmented-control` | [log/2026-11-30-segmented-control.md](log/2026-11-30-segmented-control.md) | SegmentedControl |
@@ -84,5 +86,6 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-11-30-tabs-segmented-fill` | [log/2026-11-30-tabs-segmented-fill.md](log/2026-11-30-tabs-segmented-fill.md) | Tabs segmented variant and fill-height |
 | `2026-11-30-textfield-disabled` | [log/2026-11-30-textfield-disabled.md](log/2026-11-30-textfield-disabled.md) | TextField isDisabled |
 | `2026-11-30-toast` | [log/2026-11-30-toast.md](log/2026-11-30-toast.md) | Toast |
+| `2026-12-01-zest-icons-tight` | [log/2026-12-01-zest-icons-tight.md](log/2026-12-01-zest-icons-tight.md) | Zest icons drawn at their layout box |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

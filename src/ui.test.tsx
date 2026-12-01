@@ -1503,6 +1503,15 @@ describe('Icon', () => {
         expect(all.length).toBe(27);
     });
 
+    it('near edge-to-edge Zest icons are tight', () => {
+        for (const icon of [icons.circledInfoIcon, icons.circledExclamationIcon, icons.warningIcon, icons.squareChatIcon]) {
+            expect(icon.tight).toBe(true);
+            const { container } = render(<Icon icon={icon} />);
+            expect(container.querySelector('svg')!.hasAttribute('data-tight')).toBe(true);
+        }
+        expect(icons.dotIcon.tight).toBeUndefined();
+    });
+
     it('arrow right is arrow left mirrored as path data, with no transform', () => {
         const [lx, ly] = icons.arrowLeftIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
         const [rx, ry] = icons.arrowRightIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);

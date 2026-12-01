@@ -90,3 +90,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-refresh-undo-arrow-right-icons]] — refresh, undo and arrow-right icons | Grille-sar.19 |
 | 2026-11-30 | [[2026-11-30-menu-keyboard-open]] — MenuTrigger keyboard open focuses the first or last item | Grille-49w |
 | 2026-11-30 | [[2026-11-30-message-area]] — MessageArea stays usable above an open Modal | Grille-sar.8 |
+| 2026-12-01 | [[2026-12-01-zest-icons-tight]] — Zest icons draw at their layout box (tight) | Grille-sar.10 |
