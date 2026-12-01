@@ -1,3 +1,6 @@
+v0.2.3-dev.2:
+- Icons - New copyIcon (Zest Free)
+
 v0.2.3-dev.1:
 - New - SegmentedControl, MenuTrigger, DialogTrigger, MessageArea (stays usable and in the Tab cycle above an open Modal), Spinner, Toast and ActionList
 - New - refreshIcon, undoIcon (Zest Free reply.svg, modified) and arrowRightIcon

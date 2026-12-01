@@ -76,10 +76,11 @@ function ArrowPair() {
     );
 }
 
-// Tight Zest icons against add and search, beside text at three sizes, in buttons and as a MessageRow mark.
+// Tight Zest icons against add, search and the padded copy, beside text at three sizes, in buttons and as a MessageRow mark.
 const sized = [
     ['add', icons.addIcon],
     ['search', icons.searchIcon],
+    ['copy', icons.copyIcon],
     ['circledInfo', icons.circledInfoIcon],
     ['circledExclamation', icons.circledExclamationIcon],
     ['warning', icons.warningIcon],
@@ -123,7 +124,7 @@ function InButtons() {
 function AsMessageMark() {
     return (
         <div style={{ display: 'grid', gap: 8, maxWidth: 360 }}>
-            {sized.slice(2).map(([name, icon]) => (
+            {sized.slice(3).map(([name, icon]) => (
                 <MessageRow key={name} icon={icon} message={`Mark: ${name}`} />
             ))}
             <MessageRow tone="error" message="Default error mark" />

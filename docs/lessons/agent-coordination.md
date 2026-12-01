@@ -74,6 +74,11 @@ commits had to be redone from a `git reset --mixed`.
 line numbers, bottom first, then `git hash-object -w` and `git update-index --cacheinfo`. Read the staged hunk
 headers before committing.
 
+Confirmed again (Grille-sar wave 2, 2026-11-30): a hunk regex for `data-fill` also matched another bead's
+`data-fill-height` block, and two beads' CSS rules landed in one hunk because their anchors were adjacent. Match on
+text unique to the bead, read the staged lines (`git diff --cached`, not only `--stat`), and split a shared hunk by
+lines into the staged blob. Give agents in the same CSS block anchors at least a few rules apart.
+
 ---
 
 ## Check the branch and the index yourself before the first commit; the session-start git status goes stale
@@ -114,3 +119,54 @@ failed transiently and passed on re-run.
 **Fix:** in each brief, give a new component its own `src/<Name>.test.tsx` and name the existing rule or export
 line its CSS and `index.ts` line go after. Take full test runs under the same lock as build and review, and treat a
 failure in another agent's area as theirs: re-run once before reporting it.
+
+---
+
+## An acceptance item an agent marks "my call, not tested" is the coordinator's to test before committing
+Tags: subagents, verification, acceptance, screenshots, hand-back, review
+Applies-when: a hand-back leaves an acceptance line unverified, or explains a Changed fixture outside its own area
+
+Grille-sar.10 (2026-12-01): the acceptance said to decide squareChat by screenshot. The agent left it out
+"untested". A one-run comparison (the icon as is and with `tight` side by side in one fixture) showed it was the one
+oversized mark, so it shipped tight. In the same wave the Dialog agent put another fixture's change down to Button
+edits; base and head screenshots showed it came from the fields bead.
+
+**Fix:** before committing, check each unverified acceptance line yourself, and attribute Changed fixtures from their
+base and head PNGs, not from an agent's reading of the diff.
+
+---
+
+## Read a spike's measurements, not only its recommendation
+Tags: spike, subagents, decisions, options, owner
+Applies-when: presenting a spike agent's options to the owner for a decision
+
+Grille-sar.10 (2026-11-30): the spike recommended dropping the overhang for every icon in a text Button. Its own ink
+table (Zest icons fill about 0.92 of their viewBox, Vidstack 0.44 to 0.66) and screenshot pointed at a smaller fix
+it had not listed: the existing `tight` flag on four Zest icons. The owner chose that, with no API or CSS change.
+
+**Fix:** read the spike's data and images before relaying its options, and add any option they support that it
+missed. Brief spikes to report raw measurements, not only conclusions.
+
+---
+
+## A stop-and-report gate in the brief keeps a risky bead from building on a bad route
+Tags: briefs, subagents, react-aria, focus, gate, design
+Applies-when: a bead may need patching a dependency, global listeners or internals to meet its acceptance
+
+Grille-sar.8 (2026-11-30): the brief told the agent to stop and hand back options, with no code, if the only routes
+to Tab into a MessageArea meant patching React Aria internals or a global key listener. It checked the route first,
+found one on public APIs (zero-size tab stops), and named its trade-offs in the report for the owner.
+
+**Fix:** for a bead whose acceptance may push toward internals, name the routes that are off limits in the brief and
+ask for options instead of code if only those remain.
+
+---
+
+## A piped command inside the lock reports the pipe's exit code
+Tags: subagents, lock, bash, pipefail, exit-code, briefs
+Applies-when: an agent wraps `npm test` or `npm run review` in the build lock and pipes it through `tail` or `grep`
+
+Grille-sar wave 2 (2026-11-30): two agents ran `<cmd> | tail; rc=$?` inside the lock, so `rc` was tail's 0 and
+the command's own failure or success went unreported. One also left the lock held and released it by hand.
+
+**Fix:** put `set -o pipefail` in the brief's lock rule, or redirect output to a file and tail it afterwards.

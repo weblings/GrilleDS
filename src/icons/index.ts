@@ -5,6 +5,7 @@ export { arrowLeftIcon } from './arrowLeft';
 export { arrowRightIcon } from './arrowRight';
 export { arrowUpIcon } from './arrowUp';
 export { checkIcon } from './check';
+export { copyIcon } from './copy';
 export { dotIcon } from './dot';
 export { circledExclamationIcon } from './circledExclamation';
 export { circledInfoIcon } from './circledInfo';
