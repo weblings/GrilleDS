@@ -549,6 +549,13 @@ describe('StatusMessage', () => {
         expect(region.querySelector('svg.ui-icon')).toBeTruthy();
     });
 
+    it('drops the top margin only when flush', () => {
+        render(<><StatusMessage>Default</StatusMessage><StatusMessage flush>Flush</StatusMessage></>);
+        const [normal, flush] = screen.getAllByRole('status');
+        expect(normal.hasAttribute('data-flush')).toBe(false);
+        expect(flush.hasAttribute('data-flush')).toBe(true);
+    });
+
     it('has no axe violations', async () => {
         const { container } = render(<StatusMessage tone="error">Failed</StatusMessage>);
         await expectNoViolations(container);

@@ -7,16 +7,19 @@ export interface StatusMessageProps {
     tone?: 'neutral' | 'warning' | 'error';
     // Assertive announcement for feedback to an action the user just took.
     urgent?: boolean;
+    // Drops the default top margin so it can sit flush in a tight container.
+    flush?: boolean;
     children?: ReactNode;
 }
 
 // The live region stays mounted while empty so screen readers announce text that appears later.
-export function StatusMessage({ id, tone = 'neutral', urgent = false, children }: StatusMessageProps) {
+export function StatusMessage({ id, tone = 'neutral', urgent = false, flush = false, children }: StatusMessageProps) {
     return (
         <div
             id={id}
             className="ui-status-message"
             data-tone={tone}
+            data-flush={flush || undefined}
             role={urgent ? 'alert' : 'status'}
             aria-live={urgent ? 'assertive' : 'polite'}
         >

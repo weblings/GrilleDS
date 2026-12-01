@@ -357,6 +357,7 @@
   .ui-status-message { margin-top: var(--ui-size-space-xs); font-size: var(--ui-size-font-sm); display: flex; align-items: baseline; gap: var(--ui-size-space-md); }
   .ui-status-message[data-tone="warning"] { color: var(--ui-color-text-warning); }
   .ui-status-message[data-tone="error"] { color: var(--ui-color-text-error); }
+  .ui-status-message[data-flush] { margin-top: 0; }
 
   /* Mark, message and dismiss share grid row 1 and the mark centres on that row, which holds only the message lines.
      The slot sits in row 2 under the text column, so it never moves the mark. */

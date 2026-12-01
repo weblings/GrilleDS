@@ -44,3 +44,32 @@ default include also finds `.claude/worktrees/*/src/*.test.tsx`, and `.claude/wo
 `git add -A`. Bring an agent's work over with `git diff --binary` in the worktree (after `git add -N` for new
 files) and `git apply -3` in the main checkout. Expect `docs/log/INDEX.md` to conflict when two beads each
 added a row: keep both rows.
+
+---
+
+## Parallel agents' `npm run review` runs overwrite one shared review-out; the coordinator views the screenshots
+Tags: subagents, parallel, review, screenshots, fixtures
+Applies-when: briefing more than one agent in the same checkout to run `npm run review`
+
+Grille-sar wave 1 (2026-11-30): four agents ran `npm run review` one after another under a lock, but each run
+rebuilds `review-out/`. Two agents found `review-out/img` empty or missing their fixtures and handed back with no
+visual check. Separately, review renders head fixture files against the base source, so a fixture file that imports
+a new export fails on base and every fixture in it shows as "new", and a new fixture can show as "unchanged".
+
+**Fix:** have agents run review only for its summary, and have the coordinator run it once after the wave and open
+each new or changed fixture's PNG. Read "new" for a whole fixture file as a missing base export, not new fixtures.
+
+---
+
+## `git apply --cached --unidiff-zero` with a filtered `-U0` patch can land hunks at the wrong lines
+Tags: git, staging, hunks, commits, subagents, git-apply
+Applies-when: staging one bead's hunks of a file that other uncommitted beads also changed
+
+Grille-sar wave 1 (2026-11-30): hunks filtered from `git diff -U0` and applied with `git apply --cached
+--unidiff-zero` were placed by working-tree line numbers, not index ones. A whole test `describe` landed inside
+another block. Typecheck and tests still passed, so only reading `git diff --cached` hunk headers caught it, and two
+commits had to be redone from a `git reset --mixed`.
+
+**Fix:** build the staged blob yourself: apply the chosen `-U0` hunks to `git show :<file>` at their old-side
+line numbers, bottom first, then `git hash-object -w` and `git update-index --cacheinfo`. Read the staged hunk
+headers before committing.

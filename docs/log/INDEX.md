@@ -75,3 +75,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-11-30 | [[2026-11-30-tabs-mount-only-selected]] — Tabs mountOnlySelected leaves unselected panels unmounted | Grille-sar.1 |
 | 2026-11-30 | [[2026-11-30-select-hide-label]] — Select hideLabel keeps the label as the accessible name | Grille-sar.4 |
 | 2026-11-30 | [[2026-11-30-textfield-disabled]] — TextField isDisabled, dimmed like Select | Grille-sar.9 |
+| 2026-11-30 | [[2026-11-30-status-message-flush]] — StatusMessage flush drops the top margin | Grille-sar.18 |
