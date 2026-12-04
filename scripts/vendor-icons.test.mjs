@@ -6,7 +6,7 @@ import * as icons from '../src/icons/index';
 const vidstack = {
     arrowLeftIcon: 'arrow-left', addIcon: 'add', chevronDownIcon: 'chevron-down', chevronUpIcon: 'chevron-up', xMarkIcon: 'x-mark',
     fullscreenArrowIcon: 'fullscreen-arrow', fullscreenArrowExitIcon: 'fullscreen-arrow-exit', playIcon: 'play', pauseIcon: 'pause',
-    stopIcon: 'stop', searchIcon: 'search', menuHorizontalIcon: 'menu-horizontal', arrowUpIcon: 'arrow-up', arrowDownIcon: 'arrow-down', refreshIcon: 'replay', downloadIcon: 'download',
+    stopIcon: 'stop', searchIcon: 'search', menuHorizontalIcon: 'menu-horizontal', arrowUpIcon: 'arrow-up', arrowDownIcon: 'arrow-down', refreshIcon: 'replay', downloadIcon: 'download', gearIcon: 'settings', menuVerticalIcon: 'menu-vertical',
 };
 
 describe('icon source', () => {
@@ -17,7 +17,7 @@ describe('icon source', () => {
         expect(icons[key].viewBox).toBe('0 0 32 32');
     });
 
-    it('exports all 30 icons', () => {
-        expect(Object.keys(icons)).toHaveLength(30);
+    it('exports all 32 icons', () => {
+        expect(Object.keys(icons)).toHaveLength(32);
     });
 });

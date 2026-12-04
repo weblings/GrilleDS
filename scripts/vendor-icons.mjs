@@ -5,9 +5,9 @@ import { join } from 'node:path';
 
 const version = JSON.parse(readFileSync('node_modules/media-icons/package.json', 'utf8')).version;
 const names = ['arrow-left', 'add', 'chevron-down', 'chevron-right', 'chevron-up', 'x-mark', 'fullscreen-arrow', 'fullscreen-arrow-exit',
-    'play', 'pause', 'stop', 'search', 'menu-horizontal', 'arrow-up', 'arrow-down', 'replay', 'download'];
+    'play', 'pause', 'stop', 'search', 'menu-horizontal', 'arrow-up', 'arrow-down', 'replay', 'download', 'settings', 'menu-vertical'];
 // Names that differ from the media-icons file name.
-const renames = { replay: 'refresh' };
+const renames = { replay: 'refresh', settings: 'gear' };
 const camel = (n) => (renames[n] ?? n).replace(/-(\w)/g, (_, c) => c.toUpperCase());
 
 for (const name of names) {

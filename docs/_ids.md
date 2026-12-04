@@ -92,6 +92,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-01-zest-icons-tight` | [log/2026-12-01-zest-icons-tight.md](log/2026-12-01-zest-icons-tight.md) | Zest icons drawn at their layout box |
 | `2026-12-03-download-icon` | [log/2026-12-03-download-icon.md](log/2026-12-03-download-icon.md) | downloadIcon |
 | `2026-12-03-release-0-2-3-dev-3` | [log/2026-12-03-release-0-2-3-dev-3.md](log/2026-12-03-release-0-2-3-dev-3.md) | Release v0.2.3-dev.3: downloadIcon |
+| `2026-12-04-gear-menu-vertical-icons` | [log/2026-12-04-gear-menu-vertical-icons.md](log/2026-12-04-gear-menu-vertical-icons.md) | gearIcon and menuVerticalIcon |
 | `2026-12-04-qr-code-icon` | [log/2026-12-04-qr-code-icon.md](log/2026-12-04-qr-code-icon.md) | qrCodeIcon |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
