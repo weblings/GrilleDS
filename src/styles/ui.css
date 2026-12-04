@@ -403,6 +403,12 @@
   @media (prefers-reduced-motion: no-preference) { .ui-spinner { animation: ui-spin 1s linear infinite; } }
   @keyframes ui-spin { to { transform: rotate(360deg); } }
 
+  .ui-progress-bar {
+    display: block; flex: 1; width: 100%; height: 6px; overflow: hidden; border-radius: var(--ui-size-radius-pill);
+    background: var(--ui-color-control-bg);
+  }
+  .ui-progress-bar-fill { display: block; height: 100%; background: var(--ui-color-primary-bg); }
+
   /* Bottom-centred over the nearest positioned ancestor. */
   .ui-toast {
     position: absolute; left: 50%; bottom: var(--ui-size-space-xl); transform: translateX(-50%); z-index: 20;

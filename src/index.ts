@@ -26,6 +26,7 @@ export { Callout, type CalloutProps } from './Callout';
 export { MessageRow, type MessageRowProps } from './MessageRow';
 export { StatusMessage, type StatusMessageProps } from './StatusMessage';
 export { Spinner, type SpinnerProps } from './Spinner';
+export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { Toast, type ToastProps } from './Toast';
 export { ActionList, ActionListItem, type ActionListProps, type ActionListItemProps } from './ActionList';
 export { FieldList, FieldNote } from './FieldList';

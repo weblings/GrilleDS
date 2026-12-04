@@ -1,4 +1,5 @@
 Unreleased:
+- New - ProgressBar, a determinate bar that fills the width it is given
 - Icons - New qrCodeIcon (Zest Free tile.svg and rss.svg, modified)
 - Icons - New gearIcon (Vidstack settings.svg) and menuVerticalIcon (Vidstack)
 
