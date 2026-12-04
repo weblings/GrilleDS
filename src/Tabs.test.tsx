@@ -167,3 +167,36 @@ describe('Tabs tooltip', () => {
         await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
     });
 });
+
+describe('Tabs joined variant', () => {
+    const two = [{ id: 'a', label: 'One', content: <p>one</p> }, { id: 'b', label: 'Two', content: <p>two</p> }];
+
+    it('sets data-variant and wraps the tab list and actions in a strip', () => {
+        const { container } = render(<Tabs label="T" variant="joined" tabs={two} actions={<button>Go</button>} />);
+        expect(container.querySelector('.ui-tabs')?.getAttribute('data-variant')).toBe('joined');
+        const strip = container.querySelector('.ui-tab-strip')!;
+        expect(strip.querySelector('[role="tablist"]')).not.toBeNull();
+        expect(strip.querySelector('.ui-tab-actions')?.textContent).toBe('Go');
+    });
+
+    it('keeps the actions outside the tablist, and focusable', async () => {
+        render(<Tabs label="T" variant="joined" tabs={two} actions={<button>Go</button>} />);
+        expect(screen.getByRole('tablist').contains(screen.getByRole('button', { name: 'Go' }))).toBe(false);
+        await userEvent.tab();
+        await userEvent.tab();
+        expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Go' }));
+    });
+
+    it('renders no strip wrapper for other variants and no actions box when none are given', () => {
+        const { container, rerender } = render(<Tabs label="T" tabs={two} actions={<button>Go</button>} />);
+        expect(container.querySelector('.ui-tab-strip')).toBeNull();
+        rerender(<Tabs label="T" variant="joined" tabs={two} />);
+        expect(container.querySelector('.ui-tab-actions')).toBeNull();
+    });
+
+    it('keeps disabled tabs unavailable and has no axe violations', async () => {
+        const { container } = render(<Tabs label="T" variant="joined" tabs={tabs} actions={<button>Go</button>} />);
+        expect(screen.getByRole('tab', { name: 'Second' }).hasAttribute('data-unavailable')).toBe(true);
+        expect((await axe(container)).violations).toEqual([]);
+    });
+});

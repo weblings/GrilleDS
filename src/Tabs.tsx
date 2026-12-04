@@ -21,13 +21,17 @@ export interface TabsProps {
     // Mount only the selected panel (default false: all panels stay mounted and keep state).
     mountOnlySelected?: boolean;
     // 'segmented' draws the tab list as a segmented control and drops the panel divider.
-    variant?: 'default' | 'segmented';
+    // 'joined' attaches the tabs to a bar under them. That bar is app markup and must be
+    // color.surface.raised, and the strip must touch the container's left edge (the first tab has a flat left side).
+    variant?: 'default' | 'segmented' | 'joined';
+    // Controls at the right end of the strip (joined only). Never overlap the tabs, which tighten their padding when narrow.
+    actions?: ReactNode;
     // Fill the parent's height: the selected panel takes the space left under the tab list.
     fillHeight?: boolean;
 }
 
 // Panels are force-mounted by default so each keeps its local state while hidden.
-export function Tabs({ label, tabs, selectedKey, onSelectionChange, mountOnlySelected = false, variant = 'default', fillHeight = false }: TabsProps) {
+export function Tabs({ label, tabs, selectedKey, onSelectionChange, mountOnlySelected = false, variant = 'default', actions, fillHeight = false }: TabsProps) {
     // Tabs owns selection when uncontrolled so it can refuse a disabled tab.
     const [inner, setInner] = useState(() => tabs.find((t) => !t.isDisabled)?.id ?? tabs[0]?.id);
     const current = selectedKey ?? inner;
@@ -37,11 +41,19 @@ export function Tabs({ label, tabs, selectedKey, onSelectionChange, mountOnlySel
         setInner(id);
         onSelectionChange?.(id);
     };
+    const list = (
+        <TabList className="ui-tab-list" aria-label={label}>
+            {tabs.map((t) => <TabButton key={t.id} item={t} isSelected={t.id === current} />)}
+        </TabList>
+    );
     return (
         <AriaTabs className="ui-tabs" data-variant={variant} data-fill-height={fillHeight || undefined} selectedKey={current} onSelectionChange={select}>
-            <TabList className="ui-tab-list" aria-label={label}>
-                {tabs.map((t) => <TabButton key={t.id} item={t} isSelected={t.id === current} />)}
-            </TabList>
+            {variant === 'joined' ? (
+                <div className="ui-tab-strip">
+                    {list}
+                    {actions ? <div className="ui-tab-actions">{actions}</div> : null}
+                </div>
+            ) : list}
             {tabs.map((t) => (
                 <TabPanel key={t.id} id={t.id} className="ui-tab-panel" shouldForceMount={!mountOnlySelected}>{t.content}</TabPanel>
             ))}
