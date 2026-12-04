@@ -8,6 +8,20 @@ per-bead commits). See [`README.md`](README.md) for filing rules.
 
 ---
 
+## Brief every agent from Grille's common brief template, not from memory of Aurora's method
+Tags: subagents, briefs, template, bd, lock, progress, coordinator
+Applies-when: about to spawn the first agent of a wave on Grille beads
+
+Grille-sar wave 3 (2026-12-04): this file pointed at Aurora's lessons for the general method, and the routing skill
+fired only on verifying or handing off, so the coordinator wrote briefs without either. They told agents to claim,
+note and export beads, set no build lock, gave no anchors in shared files and asked for no progress file. The icons
+agent finished before a correction message reached it. The rest were redirected mid-run.
+
+**Fix:** before the first spawn, copy `.claude/skills/engineering-hygiene-lessons/brief-common.template.md` to the
+scratchpad, fill it, and point every spawn prompt at it. Settle commit authority with the owner first.
+
+---
+
 ## Parallel agents must not each run npm install: give every worktree its node_modules before fan-out
 Tags: subagents, parallel, worktree, npm-install, windows, node_modules
 Applies-when: briefing more than one agent to work in separate worktrees of this repo
