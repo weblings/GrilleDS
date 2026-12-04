@@ -21,6 +21,7 @@ export { minusIcon } from './minus';
 export { pauseIcon } from './pause';
 export { playIcon } from './play';
 export { powerIcon } from './power';
+export { qrCodeIcon } from './qrCode';
 export { refreshIcon } from './refresh';
 export { searchIcon } from './search';
 export { squareChatIcon } from './squareChat';

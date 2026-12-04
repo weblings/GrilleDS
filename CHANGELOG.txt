@@ -1,3 +1,6 @@
+Unreleased:
+- Icons - New qrCodeIcon (Zest Free tile.svg and rss.svg, modified)
+
 v0.2.3-dev.3:
 - Icons - New downloadIcon (Vidstack)
 

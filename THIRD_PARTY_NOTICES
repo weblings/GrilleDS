@@ -32,9 +32,9 @@ SOFTWARE.
 
 ## Zest Free icons (Zest Free License)
 
-Source: <https://github.com/32pixelsCo/zest-icons>, taken via SVG Repo. Used for: minus, warning, circled-info, circled-exclamation (built from two Zest symbols), square-chat (from `packages/zest-free/images/messaging/square-chat.svg`, taken from that repository), copy (from `packages/zest-free/images/wysiwyg/copy.svg`, taken from that repository), undo (modified from `packages/zest-free/images/messaging/reply.svg`).
+Source: <https://github.com/32pixelsCo/zest-icons>, taken via SVG Repo. Used for: minus, warning, circled-info, circled-exclamation (built from two Zest symbols), square-chat (from `packages/zest-free/images/messaging/square-chat.svg`, taken from that repository), copy (from `packages/zest-free/images/wysiwyg/copy.svg`, taken from that repository), undo (modified from `packages/zest-free/images/messaging/reply.svg`), qr-code (modified from `packages/zest-free/images/file-system/tile.svg` and `misc/rss.svg`).
 
-Changes: undo is `reply.svg` modified by the owner (a tail stroke added and the shape redrawn on a new viewBox). The modified `src/icons/undo.ts` and its SVG export are shared under the Zest Free License below.
+Changes: undo is `reply.svg` modified by the owner (a tail stroke added and the shape redrawn on a new viewBox). qr-code combines the two: the tile squares are redrawn with thicker lines, four small solid squares fill the empty quadrant, and the RSS arc is redrawn as four round-capped corner strokes. The modified `src/icons/undo.ts`, `src/icons/qrCode.ts` and their SVG exports are shared under the Zest Free License below.
 
 ```
 Zest Free License
