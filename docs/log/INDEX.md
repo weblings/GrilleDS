@@ -97,5 +97,6 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-03 | [[2026-12-03-download-icon]] — downloadIcon (Vidstack) back for Splat32 | Grille-sar.21 |
 | 2026-12-03 | [[2026-12-03-release-0-2-3-dev-3]] — v0.2.3-dev.3 GitHub prerelease with downloadIcon | Grille-sar.21 |
 | 2026-12-04 | [[2026-12-04-qr-code-icon]] — qrCodeIcon from Zest Free tile and rss, padded to a 43 box, unreleased | Grille-sar.26 |
+| 2026-12-04 | [[2026-12-04-tabs-disabled-tooltip]] — Tabs isDisabled and per-tab tooltip, unreleased | Grille-sar.23, Grille-sar.24 |
 | 2026-12-04 | [[2026-12-04-gear-menu-vertical-icons]] — gearIcon and menuVerticalIcon (Vidstack), unreleased | Grille-sar.25, Grille-sar.27 |
 | 2026-12-04 | [[2026-12-04-progress-bar]] — ProgressBar component, unreleased | Grille-sar.28 |

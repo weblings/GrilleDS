@@ -95,5 +95,6 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-04-gear-menu-vertical-icons` | [log/2026-12-04-gear-menu-vertical-icons.md](log/2026-12-04-gear-menu-vertical-icons.md) | gearIcon and menuVerticalIcon |
 | `2026-12-04-progress-bar` | [log/2026-12-04-progress-bar.md](log/2026-12-04-progress-bar.md) | ProgressBar |
 | `2026-12-04-qr-code-icon` | [log/2026-12-04-qr-code-icon.md](log/2026-12-04-qr-code-icon.md) | qrCodeIcon |
+| `2026-12-04-tabs-disabled-tooltip` | [log/2026-12-04-tabs-disabled-tooltip.md](log/2026-12-04-tabs-disabled-tooltip.md) | Tabs: disabled tab and tooltip per tab |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

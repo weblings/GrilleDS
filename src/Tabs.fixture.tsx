@@ -15,6 +15,28 @@ export default {
             { id: 'b', label: 'Second', content: panel('Second panel.') },
         ]} />
     ),
+    'disabled tab': (
+        <Tabs label="Tabs" tabs={[
+            { id: 'a', label: 'First', content: panel('First panel.') },
+            { id: 'b', label: 'Second', isDisabled: true, content: panel('Second panel.') },
+            { id: 'c', label: 'Third', content: panel('Third panel.') },
+        ]} />
+    ),
+    'disabled tab segmented': (
+        <Tabs label="Tabs" variant="segmented" tabs={[
+            { id: 'a', label: 'Capture', content: panel('Capture panel.') },
+            { id: 'b', label: 'Calibrate', isDisabled: true, content: panel('Calibrate panel.') },
+        ]} />
+    ),
+    'tooltips': (
+        <div style={{ paddingTop: 48 }}>
+            <Tabs label="Tabs" tabs={[
+                { id: 'a', label: 'Capture', tooltip: 'Record a take with the camera.', content: panel('Hover, focus, or tap the selected tab.') },
+                { id: 'b', label: 'Calibrate', isDisabled: true, tooltip: 'Stop recording to calibrate.', content: panel('Disabled, with a tooltip saying why.') },
+                { id: 'c', label: 'Review', content: panel('No tooltip.') },
+            ]} />
+        </div>
+    ),
     'mount only selected': (
         <Tabs label="Tabs" mountOnlySelected tabs={[
             { id: 'a', label: 'First', content: panel('First panel.') },

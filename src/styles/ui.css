@@ -464,6 +464,9 @@
   .ui-tab[data-selected] { background: var(--ui-color-primary-bg); color: var(--ui-color-text-on-primary); }
   .ui-tab[data-selected][data-hovered] { background: var(--ui-color-primary-bg-hover); }
   .ui-tab[data-selected][data-pressed] { background: var(--ui-color-primary-bg-active); }
+  /* An unavailable tab stays focusable and keeps its place, so hover and press show nothing. */
+  .ui-tabs .ui-tab[data-unavailable]:not([data-selected]) { background: var(--ui-color-control-bg); color: var(--ui-color-text-disabled); opacity: 0.6; cursor: not-allowed; }
+  .ui-tabs[data-variant="segmented"] .ui-tab[data-unavailable]:not([data-selected]) { background: transparent; }
 
   /* The divider bleeds by --ui-tab-panel-bleed (set by the app) past the panel's edges. */
   .ui-tab-panel { position: relative; padding-top: var(--ui-size-space-2xl); }
