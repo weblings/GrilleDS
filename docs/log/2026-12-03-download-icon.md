@@ -12,7 +12,7 @@ calibration pattern page.
 
 ## Open
 
-- Ships in v0.2.3-dev.3. The bead stays open until that release exists.
+- Released in v0.2.3-dev.3 (GitHub prerelease, not on npm). The bead stays open until it is on npm.
 - Splat32 then drops `web/src/pattern/downloadIcon.ts` and `downloadIcon.LICENSE` (Splat32-04e.14).
 
 ## Verification
