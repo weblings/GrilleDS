@@ -1,8 +1,15 @@
+<p align="center">
+  <a href="https://weblings.github.io/GrilleDS/">
+    <img src="docs/images/catalog.png" alt="Grille buttons, icons, form fields, tabs, messages and color tokens" width="720" />
+  </a>
+</p>
+
 # Grille
 
-Shared design tokens and React components for the weblings projects. Components wrap
-[React Aria](https://react-spectrum.adobe.com/react-aria/), so keyboard and screen reader behavior
-comes built in.
+- Shared design tokens and React components for the weblings projects, across web, XR and mobile
+- Components wrap [React Aria](https://react-spectrum.adobe.com/react-aria/), so keyboard and screen reader behavior comes built in
+
+**[Browse the components and tokens](https://weblings.github.io/GrilleDS/)** (no install needed). Pick one from the sidebar.
 
 ## Install
 
