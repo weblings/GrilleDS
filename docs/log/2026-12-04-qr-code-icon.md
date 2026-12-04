@@ -15,8 +15,7 @@ Id: 2026-12-04-qr-code-icon
 
 ## Open
 
-- Closed at the owner's request before a release. Splat32 still needs a release containing it, and
-  imports `qrCodeIcon` in place of its `qrIcon` placeholder.
+- Closed at the owner's request before a release. Shipped in [[2026-12-04-release-0-2-3-dev-4]] (GitHub prerelease, not on npm). Splat32 stillimports `qrCodeIcon` in place of its `qrIcon` placeholder.
 
 ## Verification
 

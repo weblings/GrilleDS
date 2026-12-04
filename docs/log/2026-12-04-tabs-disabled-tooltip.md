@@ -15,7 +15,7 @@ Id: 2026-12-04-tabs-disabled-tooltip
 
 ## Open
 
-- Not in a release yet. Splat32 then drops its `.views.locked` CSS and its `.ui-tab` query for tooltips.
+- Shipped in [[2026-12-04-release-0-2-3-dev-4]] (GitHub prerelease, not on npm). Splat32 then drops its `.views.locked` CSS and its `.ui-tab` query for tooltips.
 - An unselected disabled tab is dimmed twice (text-disabled colour and 0.6 opacity), so it reads very faint in dark mode. Owner call.
 - `aria-describedby` is set by an effect after focus, so whether a screen reader announces it on arrival is untested.
 

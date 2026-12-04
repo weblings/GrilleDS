@@ -12,7 +12,7 @@ Consumer: Splat32's Settings button and its vertical "..." buttons.
 
 ## Open
 
-- Not in a release yet. Splat32 needs one, then drops its placeholder gear and the CSS rotation of `menuHorizontalIcon`.
+- Shipped in [[2026-12-04-release-0-2-3-dev-4]] (GitHub prerelease, not on npm). Splat32 drops its placeholder gear and the CSS rotation of `menuHorizontalIcon`.
 
 ## Verification
 

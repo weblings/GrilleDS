@@ -9,7 +9,7 @@ in the activity list and Library, which drew its own `role="progressbar"` div.
 - Props: `label` (required, the accessible name), `value`, `minValue` (0), `maxValue` (100), `valueText`
   (mapped to React Aria's `valueLabel`, otherwise screen readers hear the percentage).
 - No new tokens. The fill width is an inline `style` from React Aria's `percentage`, so it needs no CSS variable.
-- Not released. Needs a release before Splat32 can install it.
+- Shipped in [[2026-12-04-release-0-2-3-dev-4]] (GitHub prerelease, not on npm).
 
 ## Verification
 

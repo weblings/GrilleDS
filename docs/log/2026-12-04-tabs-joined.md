@@ -15,7 +15,7 @@ Id: 2026-12-04-tabs-joined
 
 ## Open
 
-- Not in a release yet.
+- Shipped in [[2026-12-04-release-0-2-3-dev-4]] (GitHub prerelease, not on npm).
 - Very long labels are clipped at the strip edge, no ellipsis (it would clip the flare).
 - Tab height is 44px (`size.control.touch`), not the mock's 40px. Owner call.
 - In the 300px narrow fixture the last tab is clipped at the strip edge, beside the actions. It never overlaps them. Owner call on scrolling instead.
