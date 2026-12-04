@@ -7,6 +7,7 @@ export { arrowUpIcon } from './arrowUp';
 export { checkIcon } from './check';
 export { copyIcon } from './copy';
 export { dotIcon } from './dot';
+export { downloadIcon } from './download';
 export { circledExclamationIcon } from './circledExclamation';
 export { circledInfoIcon } from './circledInfo';
 export { chevronDownIcon } from './chevronDown';

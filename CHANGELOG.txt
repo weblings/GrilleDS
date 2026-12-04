@@ -1,3 +1,6 @@
+v0.2.3-dev.3:
+- Icons - New downloadIcon (Vidstack)
+
 v0.2.3-dev.2:
 - Icons - New copyIcon (Zest Free)
 

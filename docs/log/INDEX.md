@@ -94,3 +94,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-01 | [[2026-12-01-release-0-2-3-dev-1]] — v0.2.3-dev.1 GitHub prerelease from feat/0.2.3_Splat32Requests | Grille-sar |
 | 2026-12-01 | [[2026-12-01-copy-icon]] — copyIcon (Zest Free) | Grille-ky2.7 |
 | 2026-12-01 | [[2026-12-01-release-0-2-3-dev-2]] — v0.2.3-dev.2 GitHub prerelease with copyIcon | Grille-ky2.7 |
+| 2026-12-03 | [[2026-12-03-download-icon]] — downloadIcon (Vidstack) back for Splat32 | Grille-sar.21 |
