@@ -90,5 +90,13 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-01-release-0-2-3-dev-1` | [log/2026-12-01-release-0-2-3-dev-1.md](log/2026-12-01-release-0-2-3-dev-1.md) | Release v0.2.3-dev.1: Splat32 capture tool components |
 | `2026-12-01-release-0-2-3-dev-2` | [log/2026-12-01-release-0-2-3-dev-2.md](log/2026-12-01-release-0-2-3-dev-2.md) | Release v0.2.3-dev.2: copyIcon |
 | `2026-12-01-zest-icons-tight` | [log/2026-12-01-zest-icons-tight.md](log/2026-12-01-zest-icons-tight.md) | Zest icons drawn at their layout box |
+| `2026-12-03-download-icon` | [log/2026-12-03-download-icon.md](log/2026-12-03-download-icon.md) | downloadIcon |
+| `2026-12-03-release-0-2-3-dev-3` | [log/2026-12-03-release-0-2-3-dev-3.md](log/2026-12-03-release-0-2-3-dev-3.md) | Release v0.2.3-dev.3: downloadIcon |
+| `2026-12-04-gear-menu-vertical-icons` | [log/2026-12-04-gear-menu-vertical-icons.md](log/2026-12-04-gear-menu-vertical-icons.md) | gearIcon and menuVerticalIcon |
+| `2026-12-04-progress-bar` | [log/2026-12-04-progress-bar.md](log/2026-12-04-progress-bar.md) | ProgressBar |
+| `2026-12-04-qr-code-icon` | [log/2026-12-04-qr-code-icon.md](log/2026-12-04-qr-code-icon.md) | qrCodeIcon |
+| `2026-12-04-release-0-2-3-dev-4` | [log/2026-12-04-release-0-2-3-dev-4.md](log/2026-12-04-release-0-2-3-dev-4.md) | Release v0.2.3-dev.4: Tabs, ProgressBar and three icons for Splat32 |
+| `2026-12-04-tabs-disabled-tooltip` | [log/2026-12-04-tabs-disabled-tooltip.md](log/2026-12-04-tabs-disabled-tooltip.md) | Tabs: disabled tab and tooltip per tab |
+| `2026-12-04-tabs-joined` | [log/2026-12-04-tabs-joined.md](log/2026-12-04-tabs-joined.md) | Tabs: joined look |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

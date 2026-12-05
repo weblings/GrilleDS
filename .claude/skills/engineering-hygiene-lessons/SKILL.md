@@ -1,6 +1,6 @@
 ---
 name: engineering-hygiene-lessons
-description: Grille verification and workflow habits, library-vs-consumer boundaries — check before verifying, handing off, or closing work that isn't about one component.
+description: Grille verification and workflow habits, library-vs-consumer boundaries, and coordinating several agents — check before spawning or briefing subagents, verifying, handing off, or closing work that isn't about one component.
 allowed-tools: Read, Grep, Glob
 ---
 

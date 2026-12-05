@@ -1500,7 +1500,7 @@ describe('Icon', () => {
     const all = Object.entries(icons).filter((entry): entry is [string, IconData] => 'viewBox' in entry[1]);
 
     it('exports every vendored icon', () => {
-        expect(all.length).toBe(28);
+        expect(all.length).toBe(32);
     });
 
     it('near edge-to-edge Zest icons are tight', () => {

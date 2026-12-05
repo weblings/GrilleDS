@@ -1,4 +1,7 @@
-import { Tabs } from './index';
+import { Button, Icon, Tabs, gearIcon } from './index';
+
+// The joined variant relies on this bar, so every joined fixture draws it under the strip.
+const bar = <div style={{ background: 'var(--ui-color-surface-raised)', padding: 12 }}>Toolbar bar (surface-raised)</div>;
 
 const panel = (text: string) => <p>{text}</p>;
 
@@ -14,6 +17,53 @@ export default {
             { id: 'a', label: 'First', content: panel('First panel.') },
             { id: 'b', label: 'Second', content: panel('Second panel.') },
         ]} />
+    ),
+    'disabled tab': (
+        <Tabs label="Tabs" tabs={[
+            { id: 'a', label: 'First', content: panel('First panel.') },
+            { id: 'b', label: 'Second', isDisabled: true, content: panel('Second panel.') },
+            { id: 'c', label: 'Third', content: panel('Third panel.') },
+        ]} />
+    ),
+    'disabled tab segmented': (
+        <Tabs label="Tabs" variant="segmented" tabs={[
+            { id: 'a', label: 'Capture', content: panel('Capture panel.') },
+            { id: 'b', label: 'Calibrate', isDisabled: true, content: panel('Calibrate panel.') },
+        ]} />
+    ),
+    'tooltips': (
+        <div style={{ paddingTop: 48 }}>
+            <Tabs label="Tabs" tabs={[
+                { id: 'a', label: 'Capture', tooltip: 'Record a take with the camera.', content: panel('Hover, focus, or tap the selected tab.') },
+                { id: 'b', label: 'Calibrate', isDisabled: true, tooltip: 'Stop recording to calibrate.', content: panel('Disabled, with a tooltip saying why.') },
+                { id: 'c', label: 'Review', content: panel('No tooltip.') },
+            ]} />
+        </div>
+    ),
+    'joined with actions': (
+        <Tabs label="Tabs" variant="joined" tabs={[
+            { id: 'a', label: 'Capture', content: bar },
+            { id: 'b', label: 'Calibrate', content: bar },
+            { id: 'c', label: 'Review', content: bar },
+        ]} actions={<><Button variant="ghost" size="sm">Activity</Button><Button icon size="sm" variant="ghost" aria-label="Settings"><Icon icon={gearIcon} size="sm" /></Button></>} />
+    ),
+    'joined disabled and tooltips': (
+        <div style={{ paddingTop: 48 }}>
+            <Tabs label="Tabs" variant="joined" tabs={[
+                { id: 'a', label: 'Capture', tooltip: 'Record a take with the camera.', content: bar },
+                { id: 'b', label: 'Calibrate', isDisabled: true, tooltip: 'Stop recording to calibrate.', content: bar },
+                { id: 'c', label: 'Review', content: bar },
+            ]} />
+        </div>
+    ),
+    'joined narrow': (
+        <div style={{ width: 300 }}>
+            <Tabs label="Tabs" variant="joined" tabs={[
+                { id: 'a', label: 'Capture', content: bar },
+                { id: 'b', label: 'Calibrate', content: bar },
+                { id: 'c', label: 'Review', content: bar },
+            ]} actions={<><Button variant="ghost" size="sm">Activity</Button><Button icon size="sm" variant="ghost" aria-label="Settings"><Icon icon={gearIcon} size="sm" /></Button></>} />
+        </div>
     ),
     'mount only selected': (
         <Tabs label="Tabs" mountOnlySelected tabs={[

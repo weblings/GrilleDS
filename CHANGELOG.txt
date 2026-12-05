@@ -1,3 +1,13 @@
+v0.2.3-dev.4:
+- New - ProgressBar, a determinate bar that fills the width it is given
+- Tabs - New isDisabled on a tab (looks unavailable, stays focusable, cannot be selected) and tooltip on a tab (hover, keyboard focus, touch tap of the selected or a disabled tab). Tabs now holds its own selection when uncontrolled
+- Tabs - New variant="joined" (tabs attached to a surface-raised bar, flared foot) and actions (controls at the right end of the strip)
+- Icons - New qrCodeIcon (Zest Free tile.svg and rss.svg, modified)
+- Icons - New gearIcon (Vidstack settings.svg) and menuVerticalIcon (Vidstack)
+
+v0.2.3-dev.3:
+- Icons - New downloadIcon (Vidstack)
+
 v0.2.3-dev.2:
 - Icons - New copyIcon (Zest Free)
 

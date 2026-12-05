@@ -403,6 +403,12 @@
   @media (prefers-reduced-motion: no-preference) { .ui-spinner { animation: ui-spin 1s linear infinite; } }
   @keyframes ui-spin { to { transform: rotate(360deg); } }
 
+  .ui-progress-bar {
+    display: block; flex: 1; width: 100%; height: 6px; overflow: hidden; border-radius: var(--ui-size-radius-pill);
+    background: var(--ui-color-control-bg);
+  }
+  .ui-progress-bar-fill { display: block; height: 100%; background: var(--ui-color-primary-bg); }
+
   /* Bottom-centred over the nearest positioned ancestor. */
   .ui-toast {
     position: absolute; left: 50%; bottom: var(--ui-size-space-xl); transform: translateX(-50%); z-index: 20;
@@ -458,6 +464,9 @@
   .ui-tab[data-selected] { background: var(--ui-color-primary-bg); color: var(--ui-color-text-on-primary); }
   .ui-tab[data-selected][data-hovered] { background: var(--ui-color-primary-bg-hover); }
   .ui-tab[data-selected][data-pressed] { background: var(--ui-color-primary-bg-active); }
+  /* An unavailable tab stays focusable and keeps its place, so hover and press show nothing. */
+  .ui-tabs .ui-tab[data-unavailable]:not([data-selected]) { background: var(--ui-color-control-bg); color: var(--ui-color-text-disabled); opacity: 0.6; cursor: not-allowed; }
+  .ui-tabs[data-variant="segmented"] .ui-tab[data-unavailable]:not([data-selected]) { background: transparent; }
 
   /* The divider bleeds by --ui-tab-panel-bleed (set by the app) past the panel's edges. */
   .ui-tab-panel { position: relative; padding-top: var(--ui-size-space-2xl); }
@@ -486,6 +495,51 @@
   }
   .ui-tabs[data-variant="segmented"] .ui-tab-panel { padding-top: 0; }
   .ui-tabs[data-variant="segmented"] .ui-tab-panel::before { display: none; }
+
+  /* Joined look: tabs attach to an app bar (surface-raised) under them. Height is the touch control token. */
+  .ui-tabs[data-variant="joined"] { --ui-tabs-strip: color-mix(in srgb, var(--ui-color-surface-raised) 50%, var(--ui-color-surface-page)); --ui-tabs-flare: 8px; }
+  .ui-tab-strip {
+    container-type: inline-size; display: flex; align-items: stretch; flex: none;
+    height: var(--ui-size-control-touch); background: var(--ui-tabs-strip);
+  }
+  .ui-tabs[data-variant="joined"] .ui-tab-list {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-content: start; align-items: end;
+    width: max-content; max-width: 100%; min-width: 0; margin: 0; gap: 2px; padding: 0 var(--ui-tabs-flare) 0 0; overflow: hidden;
+  }
+  .ui-tabs[data-variant="joined"] .ui-tab {
+    position: relative; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+    height: calc(var(--ui-size-control-touch) - 4px); padding: 0 var(--ui-size-space-2xl);
+    border: 1px solid var(--ui-color-border-default); border-bottom: 0; border-radius: var(--ui-size-radius-md) var(--ui-size-radius-md) 0 0;
+    background: var(--ui-tabs-strip); color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-sm);
+  }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-hovered] { background: var(--ui-tabs-strip); color: var(--ui-color-text-default); }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-pressed] { background: var(--ui-tabs-strip); }
+  .ui-tabs[data-variant="joined"] .ui-tab:first-child { border-left: 0; border-top-left-radius: 0; }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-selected] {
+    height: var(--ui-size-control-touch); border-color: transparent; z-index: 1;
+    background: var(--ui-color-surface-raised); color: var(--ui-color-text-default); font-weight: var(--ui-font-weight-semibold);
+  }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-unavailable]:not([data-selected]) { background: var(--ui-tabs-strip); color: var(--ui-color-text-disabled); }
+  /* The flared foot: two corner gradients that blend the selected tab into the bar. */
+  .ui-tabs[data-variant="joined"] .ui-tab[data-selected]::before, .ui-tabs[data-variant="joined"] .ui-tab[data-selected]::after {
+    content: ""; position: absolute; bottom: 0; width: var(--ui-tabs-flare); height: var(--ui-tabs-flare); pointer-events: none;
+  }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-selected]::before {
+    right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--ui-tabs-flare) - 0.5px), var(--ui-color-surface-raised) var(--ui-tabs-flare));
+  }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-selected]::after {
+    left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--ui-tabs-flare) - 0.5px), var(--ui-color-surface-raised) var(--ui-tabs-flare));
+  }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-selected]:first-child::before { display: none; }
+  /* Inset ring: the list clips its overflow and the selected tab meets the bar. */
+  .ui-tabs[data-variant="joined"] .ui-tab[data-focus-visible] { outline-offset: calc(-1 * var(--ui-size-focus-ring-width)); }
+  .ui-tabs[data-variant="joined"] .ui-tab-panel { padding: 0; }
+  .ui-tabs[data-variant="joined"] .ui-tab-panel::before { display: none; }
+  .ui-tab-actions { display: flex; align-items: center; flex: none; gap: var(--ui-size-space-md); margin-inline-start: auto; padding-inline: var(--ui-size-space-md); }
+  @container (max-width: 480px) {
+    .ui-tabs[data-variant="joined"] .ui-tab { padding-inline: var(--ui-size-space-md); }
+    .ui-tab-actions { gap: var(--ui-size-space-xs); padding-inline: var(--ui-size-space-xs); }
+  }
 
   /* Fill-height: the Tabs root fills its parent and the selected panel takes what the list leaves. */
   .ui-tabs[data-fill-height] { height: 100%; min-height: 0; flex: 1; display: flex; flex-direction: column; }
