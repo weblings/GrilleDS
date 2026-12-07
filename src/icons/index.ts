@@ -30,4 +30,5 @@ export { squareChatIcon } from './squareChat';
 export { stopIcon } from './stop';
 export { undoIcon } from './undo';
 export { warningIcon } from './warning';
+export { webLinkIcon } from './webLink';
 export { xMarkIcon } from './xMark';

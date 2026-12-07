@@ -1,3 +1,11 @@
+v0.2.3-dev.5:
+- ProgressBar - value is optional. Without it a block sweeps the track, 2s a pass, and under reduced motion the track stays empty
+- Tokens - New motion.duration.fast (0.15s) and move (0.4s), and motion.easing.fast (ease-out) and move (steep ease-out)
+- Icons - New webLinkIcon (Zest Free)
+- Visual - Chevrons on expand buttons, Disclosure and Tree sections turn over 0.15s (was 0.1s), and at once under reduced motion
+- Visual - A Dialog's close button shares a row with its title
+- Visual - A neutral StatusMessage in an empty ActionList is muted
+
 v0.2.3-dev.4:
 - New - ProgressBar, a determinate bar that fills the width it is given
 - Tabs - New isDisabled on a tab (looks unavailable, stays focusable, cannot be selected) and tooltip on a tab (hover, keyboard focus, touch tap of the selected or a disabled tab). Tabs now holds its own selection when uncontrolled
