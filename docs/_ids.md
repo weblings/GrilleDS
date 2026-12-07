@@ -100,6 +100,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-04-tabs-joined` | [log/2026-12-04-tabs-joined.md](log/2026-12-04-tabs-joined.md) | Tabs: joined look |
 | `2026-12-07-motion-and-splat32-tweaks` | [log/2026-12-07-motion-and-splat32-tweaks.md](log/2026-12-07-motion-and-splat32-tweaks.md) | Motion tokens and Splat32 tweaks |
 | `2026-12-07-release-0-2-3-dev-5` | [log/2026-12-07-release-0-2-3-dev-5.md](log/2026-12-07-release-0-2-3-dev-5.md) | Release v0.2.3-dev.5: motion tokens and Splat32 tweaks |
+| `2026-12-07-release-0-2-3-dev-6` | [log/2026-12-07-release-0-2-3-dev-6.md](log/2026-12-07-release-0-2-3-dev-6.md) | Release v0.2.3-dev.6: Tabs fill width and TabBar |
 | `2026-12-07-tabs-fill-width-and-bar` | [log/2026-12-07-tabs-fill-width-and-bar.md](log/2026-12-07-tabs-fill-width-and-bar.md) | Tabs: fill width and a bar with a dividing line |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
