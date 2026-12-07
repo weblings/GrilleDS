@@ -21,6 +21,13 @@ describe('ProgressBar', () => {
         expect(screen.getByRole('progressbar').getAttribute('aria-valuetext')).toBe('50 of 200');
     });
 
+    it('has no value while the length is unknown', () => {
+        const { container } = render(<ProgressBar label="Export progress" />);
+        expect(screen.getByRole('progressbar').hasAttribute('aria-valuenow')).toBe(false);
+        expect(screen.getByRole('progressbar').hasAttribute('data-indeterminate')).toBe(true);
+        expect((container.querySelector('.ui-progress-bar-fill') as HTMLElement).style.width).toBe('');
+    });
+
     it('has no axe violations', async () => {
         const { container } = render(<ProgressBar label="Export progress" value={30} />);
         expect((await axe(container)).violations).toEqual([]);

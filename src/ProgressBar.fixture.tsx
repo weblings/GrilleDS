@@ -1,6 +1,7 @@
 import { ProgressBar } from './index';
 
 export default {
+    'unknown length': <ProgressBar label="Export progress" />,
     empty: <ProgressBar label="Export progress" value={0} />,
     'half way': <ProgressBar label="Export progress" value={50} />,
     full: <ProgressBar label="Export progress" value={100} />,

@@ -17,7 +17,7 @@ describe('icon source', () => {
         expect(icons[key].viewBox).toBe('0 0 32 32');
     });
 
-    it('exports all 32 icons', () => {
-        expect(Object.keys(icons)).toHaveLength(32);
+    it('exports all 33 icons', () => {
+        expect(Object.keys(icons)).toHaveLength(33);
     });
 });

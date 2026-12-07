@@ -98,5 +98,6 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-04-release-0-2-3-dev-4` | [log/2026-12-04-release-0-2-3-dev-4.md](log/2026-12-04-release-0-2-3-dev-4.md) | Release v0.2.3-dev.4: Tabs, ProgressBar and three icons for Splat32 |
 | `2026-12-04-tabs-disabled-tooltip` | [log/2026-12-04-tabs-disabled-tooltip.md](log/2026-12-04-tabs-disabled-tooltip.md) | Tabs: disabled tab and tooltip per tab |
 | `2026-12-04-tabs-joined` | [log/2026-12-04-tabs-joined.md](log/2026-12-04-tabs-joined.md) | Tabs: joined look |
+| `2026-12-07-motion-and-splat32-tweaks` | [log/2026-12-07-motion-and-splat32-tweaks.md](log/2026-12-07-motion-and-splat32-tweaks.md) | Motion tokens and Splat32 tweaks |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

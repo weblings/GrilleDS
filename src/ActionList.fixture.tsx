@@ -28,4 +28,9 @@ export default {
             <ActionList aria-label="Webcams" empty={<StatusMessage tone="warning">No webcams found on the PC.</StatusMessage>} />
         </div>
     ),
+    'empty, neutral': (
+        <div style={{ width: 360, height: 120, display: 'flex', flexDirection: 'column' }}>
+            <ActionList aria-label="Exports" empty={<StatusMessage>No exports yet.</StatusMessage>} />
+        </div>
+    ),
 };
