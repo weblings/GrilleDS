@@ -26,12 +26,14 @@ export interface TabsProps {
     variant?: 'default' | 'segmented' | 'joined';
     // Controls at the right end of the strip (joined only). Never overlap the tabs, which tighten their padding when narrow.
     actions?: ReactNode;
+    // Tabs share the strip's width equally, up to the actions (joined only).
+    fillWidth?: boolean;
     // Fill the parent's height: the selected panel takes the space left under the tab list.
     fillHeight?: boolean;
 }
 
 // Panels are force-mounted by default so each keeps its local state while hidden.
-export function Tabs({ label, tabs, selectedKey, onSelectionChange, mountOnlySelected = false, variant = 'default', actions, fillHeight = false }: TabsProps) {
+export function Tabs({ label, tabs, selectedKey, onSelectionChange, mountOnlySelected = false, variant = 'default', actions, fillWidth = false, fillHeight = false }: TabsProps) {
     // Tabs owns selection when uncontrolled so it can refuse a disabled tab.
     const [inner, setInner] = useState(() => tabs.find((t) => !t.isDisabled)?.id ?? tabs[0]?.id);
     const current = selectedKey ?? inner;
@@ -47,7 +49,7 @@ export function Tabs({ label, tabs, selectedKey, onSelectionChange, mountOnlySel
         </TabList>
     );
     return (
-        <AriaTabs className="ui-tabs" data-variant={variant} data-fill-height={fillHeight || undefined} selectedKey={current} onSelectionChange={select}>
+        <AriaTabs className="ui-tabs" data-variant={variant} data-fill-height={fillHeight || undefined} data-fill-width={fillWidth || undefined} selectedKey={current} onSelectionChange={select}>
             {variant === 'joined' ? (
                 <div className="ui-tab-strip">
                     {list}
@@ -59,6 +61,11 @@ export function Tabs({ label, tabs, selectedKey, onSelectionChange, mountOnlySel
             ))}
         </AriaTabs>
     );
+}
+
+// The bar joined tabs attach to, with a line under it. Put it first in a panel. Empty, it is a thin foot.
+export function TabBar({ children }: { children?: ReactNode }) {
+    return <div className="ui-tab-bar">{children}</div>;
 }
 
 const HOVER_DELAY = 400;

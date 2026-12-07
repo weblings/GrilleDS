@@ -1,3 +1,8 @@
+v0.2.3-dev.6:
+- Tabs - New fillWidth on variant="joined" shares the strip equally between the tabs, up to the actions
+- New - TabBar, the bar joined tabs attach to, with a line under it. Empty it is a 4px foot
+- Visual - In variant="joined" the selected tab is as short as the others
+
 v0.2.3-dev.5:
 - ProgressBar - value is optional. Without it a block sweeps the track, 2s a pass, and under reduced motion the track stays empty
 - Tokens - New motion.duration.fast (0.15s) and move (0.4s), and motion.easing.fast (ease-out) and move (steep ease-out)
