@@ -512,7 +512,7 @@
   .ui-tabs[data-variant="segmented"] .ui-tab-panel { padding-top: 0; }
   .ui-tabs[data-variant="segmented"] .ui-tab-panel::before { display: none; }
 
-  /* Joined look: tabs attach to an app bar (surface-raised) under them. Height is the touch control token. */
+  /* Joined look: tabs attach to a TabBar under them. The strip is the touch control token tall. */
   .ui-tabs[data-variant="joined"] { --ui-tabs-strip: color-mix(in srgb, var(--ui-color-surface-raised) 50%, var(--ui-color-surface-page)); --ui-tabs-flare: 8px; }
   .ui-tab-strip {
     container-type: inline-size; display: flex; align-items: stretch; flex: none;
@@ -532,7 +532,7 @@
   .ui-tabs[data-variant="joined"] .ui-tab[data-pressed] { background: var(--ui-tabs-strip); }
   .ui-tabs[data-variant="joined"] .ui-tab:first-child { border-left: 0; border-top-left-radius: 0; }
   .ui-tabs[data-variant="joined"] .ui-tab[data-selected] {
-    height: var(--ui-size-control-touch); border-color: transparent; z-index: 1;
+    border-color: transparent; z-index: 1;
     background: var(--ui-color-surface-raised); color: var(--ui-color-text-default); font-weight: var(--ui-font-weight-semibold);
   }
   .ui-tabs[data-variant="joined"] .ui-tab[data-unavailable]:not([data-selected]) { background: var(--ui-tabs-strip); color: var(--ui-color-text-disabled); }
@@ -551,6 +551,13 @@
   .ui-tabs[data-variant="joined"] .ui-tab[data-focus-visible] { outline-offset: calc(-1 * var(--ui-size-focus-ring-width)); }
   .ui-tabs[data-variant="joined"] .ui-tab-panel { padding: 0; }
   .ui-tabs[data-variant="joined"] .ui-tab-panel::before { display: none; }
+  .ui-tabs[data-variant="joined"][data-fill-width] .ui-tab-list { flex: 1; width: auto; justify-content: stretch; }
+  .ui-tab-bar {
+    flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-size-space-xl);
+    padding: var(--ui-size-space-md) var(--ui-size-space-xl);
+    background: var(--ui-color-surface-raised); border-bottom: 1px solid var(--ui-color-border-default);
+  }
+  .ui-tab-bar:empty { height: var(--ui-size-space-xs); padding-block: 0; box-sizing: content-box; }
   .ui-tab-actions { display: flex; align-items: center; flex: none; gap: var(--ui-size-space-md); margin-inline-start: auto; padding-inline: var(--ui-size-space-md); }
   @container (max-width: 480px) {
     .ui-tabs[data-variant="joined"] .ui-tab { padding-inline: var(--ui-size-space-md); }

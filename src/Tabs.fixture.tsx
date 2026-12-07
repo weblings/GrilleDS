@@ -1,7 +1,7 @@
-import { Button, Icon, Tabs, gearIcon } from './index';
+import { Button, Icon, TabBar, Tabs, gearIcon } from './index';
 
 // The joined variant relies on this bar, so every joined fixture draws it under the strip.
-const bar = <div style={{ background: 'var(--ui-color-surface-raised)', padding: 12 }}>Toolbar bar (surface-raised)</div>;
+const bar = <TabBar>Toolbar bar</TabBar>;
 
 const panel = (text: string) => <p>{text}</p>;
 
@@ -63,6 +63,14 @@ export default {
                 { id: 'b', label: 'Calibrate', content: bar },
                 { id: 'c', label: 'Review', content: bar },
             ]} actions={<><Button variant="ghost" size="sm">Activity</Button><Button icon size="sm" variant="ghost" aria-label="Settings"><Icon icon={gearIcon} size="sm" /></Button></>} />
+        </div>
+    ),
+    'joined fill width, empty bar': (
+        <div style={{ width: 480 }}>
+            <Tabs label="Tabs" variant="joined" fillWidth tabs={[
+                { id: 'a', label: 'Capture', content: <TabBar /> },
+                { id: 'b', label: 'Library', content: <TabBar /> },
+            ]} actions={<Button icon size="sm" variant="ghost" aria-label="Settings"><Icon icon={gearIcon} size="sm" /></Button>} />
         </div>
     ),
     'mount only selected': (

@@ -169,6 +169,11 @@ describe('Tabs tooltip', () => {
 });
 
 describe('Tabs joined variant', () => {
+    it('marks the root when the tabs fill the width', () => {
+        const { container } = render(<Tabs label="T" variant="joined" fillWidth tabs={[{ id: 'a', label: 'A', content: null }]} />);
+        expect(container.querySelector('.ui-tabs')?.hasAttribute('data-fill-width')).toBe(true);
+    });
+
     const two = [{ id: 'a', label: 'One', content: <p>one</p> }, { id: 'b', label: 'Two', content: <p>two</p> }];
 
     it('sets data-variant and wraps the tab list and actions in a strip', () => {

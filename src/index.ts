@@ -20,7 +20,7 @@ export { Slider, type SliderProps } from './Slider';
 export { Switch, type SwitchProps } from './Switch';
 export { Disclosure, type DisclosureProps } from './Disclosure';
 export { Tree, TreeSection, TreeCard, TreeDragHandle, TreeDropIndicator, type TreeProps, type TreeSectionProps, type TreeCardProps, type TreeDragHandleProps, type TreeDropIndicatorProps } from './Tree';
-export { Tabs, type TabsProps, type TabItem } from './Tabs';
+export { Tabs, TabBar, type TabsProps, type TabItem } from './Tabs';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedItem } from './SegmentedControl';
 export { Callout, type CalloutProps } from './Callout';
 export { MessageRow, type MessageRowProps } from './MessageRow';
