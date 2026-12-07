@@ -103,3 +103,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-04 | [[2026-12-04-gear-menu-vertical-icons]] — gearIcon and menuVerticalIcon (Vidstack), unreleased | Grille-sar.25, Grille-sar.27 |
 | 2026-12-04 | [[2026-12-04-progress-bar]] — ProgressBar component, unreleased | Grille-sar.28 |
 | 2026-12-07 | [[2026-12-07-motion-and-splat32-tweaks]] — motion tokens, unknown-length ProgressBar, dialog title row, webLinkIcon | Grille-sar.29 |
+| 2026-12-07 | [[2026-12-07-release-0-2-3-dev-5]] — v0.2.3-dev.5 released from the feature branch | Grille-sar.29 |

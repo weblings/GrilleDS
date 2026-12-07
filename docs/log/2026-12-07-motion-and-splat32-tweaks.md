@@ -2,7 +2,7 @@
 
 Id: 2026-12-07-motion-and-splat32-tweaks
 
-Grille-sar.29 (from Splat32-ua7). Built for 0.2.3-dev.5, not tagged or released.
+Grille-sar.29 (from Splat32-ua7). Shipped in 0.2.3-dev.5, see [[2026-12-07-release-0-2-3-dev-5]].
 
 - Motion tokens: duration fast and move, easing fast and move. Chevrons use fast, only without reduced motion. Switch stays at 0.2s. No spring token, as nothing here takes a gesture.
 - ProgressBar without a value sweeps, timed off the page clock. Holding the sweep to the end of its pass is left to the consumer, whose text changes with it.
