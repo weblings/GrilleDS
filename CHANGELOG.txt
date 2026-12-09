@@ -1,4 +1,4 @@
-Unreleased:
+v0.2.3-dev.10:
 - Card - Buttons on a card are styled: secondary takes the hover fill so it stands out, and ghost uses secondary text colour
 - SegmentedControl - New fill spans the container and shares the width between the items
 - Disclosure - Fixed the heading being taller than its trigger, which put the title above centre
