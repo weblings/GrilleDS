@@ -2,7 +2,7 @@
 
 Id: 2026-12-08-icons-repeat-on-and-live
 
-Grille-sar.37. Unreleased.
+Grille-sar.37. Shipped in 0.2.3-dev.7, see [[2026-12-08-release-0-2-3-dev-7]].
 
 - `repeatOnIcon`: Vidstack media-icons 0.10.0 `raw/repeat-on.svg` paths, unchanged, on a padded `-2 -2 36 36` viewBox (ink about 61%).
 - `liveIcon`: the owner's broadcast mark from Zest Free `misc/rss.svg` (`Live_Modified.svg` in the Splat32 mock), transforms baked, two evenodd paths on a square 42.76 viewBox.

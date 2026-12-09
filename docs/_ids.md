@@ -107,6 +107,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-08-disclosure-title-accessory` | [log/2026-12-08-disclosure-title-accessory.md](log/2026-12-08-disclosure-title-accessory.md) | Disclosure: a control beside the title |
 | `2026-12-08-icons-repeat-on-and-live` | [log/2026-12-08-icons-repeat-on-and-live.md](log/2026-12-08-icons-repeat-on-and-live.md) | Icons: repeat-on and live |
 | `2026-12-08-message-row-warning` | [log/2026-12-08-message-row-warning.md](log/2026-12-08-message-row-warning.md) | MessageRow: warning tone |
+| `2026-12-08-release-0-2-3-dev-7` | [log/2026-12-08-release-0-2-3-dev-7.md](log/2026-12-08-release-0-2-3-dev-7.md) | Release v0.2.3-dev.7: Splat32 wave 4 components |
 | `2026-12-08-switch-row-and-description` | [log/2026-12-08-switch-row-and-description.md](log/2026-12-08-switch-row-and-description.md) | Switch: row layout and description line |
 | `2026-12-08-tabs-indicator` | [log/2026-12-08-tabs-indicator.md](log/2026-12-08-tabs-indicator.md) | Tabs: indicator dot |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
