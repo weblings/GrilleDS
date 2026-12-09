@@ -102,7 +102,6 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-07-release-0-2-3-dev-5` | [log/2026-12-07-release-0-2-3-dev-5.md](log/2026-12-07-release-0-2-3-dev-5.md) | Release v0.2.3-dev.5: motion tokens and Splat32 tweaks |
 | `2026-12-07-release-0-2-3-dev-6` | [log/2026-12-07-release-0-2-3-dev-6.md](log/2026-12-07-release-0-2-3-dev-6.md) | Release v0.2.3-dev.6: Tabs fill width and TabBar |
 | `2026-12-07-tabs-fill-width-and-bar` | [log/2026-12-07-tabs-fill-width-and-bar.md](log/2026-12-07-tabs-fill-width-and-bar.md) | Tabs: fill width and a bar with a dividing line |
-| `2026-12-09-card-header-action-small-icon` | [log/2026-12-09-card-header-action-small-icon.md](log/2026-12-09-card-header-action-small-icon.md) | Card, Header action, small icon button |
 | `2026-12-08-button-soft-disabled` | [log/2026-12-08-button-soft-disabled.md](log/2026-12-08-button-soft-disabled.md) | Button: soft-disabled |
 | `2026-12-08-button-warning-tone` | [log/2026-12-08-button-warning-tone.md](log/2026-12-08-button-warning-tone.md) | Button: warning outline |
 | `2026-12-08-disclosure-title-accessory` | [log/2026-12-08-disclosure-title-accessory.md](log/2026-12-08-disclosure-title-accessory.md) | Disclosure: a control beside the title |
@@ -111,5 +110,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-08-release-0-2-3-dev-7` | [log/2026-12-08-release-0-2-3-dev-7.md](log/2026-12-08-release-0-2-3-dev-7.md) | Release v0.2.3-dev.7: Splat32 wave 4 components |
 | `2026-12-08-switch-row-and-description` | [log/2026-12-08-switch-row-and-description.md](log/2026-12-08-switch-row-and-description.md) | Switch: row layout and description line |
 | `2026-12-08-tabs-indicator` | [log/2026-12-08-tabs-indicator.md](log/2026-12-08-tabs-indicator.md) | Tabs: indicator dot |
+| `2026-12-09-card-header-action-small-icon` | [log/2026-12-09-card-header-action-small-icon.md](log/2026-12-09-card-header-action-small-icon.md) | Card, Header action, small icon button |
+| `2026-12-09-refresh-icon-viewbox` | [log/2026-12-09-refresh-icon-viewbox.md](log/2026-12-09-refresh-icon-viewbox.md) | Refresh icon viewBox |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
