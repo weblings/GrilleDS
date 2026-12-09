@@ -50,3 +50,11 @@ describe('Button isSoftDisabled', () => {
         expect(await screen.findByRole('tooltip')).toBeTruthy();
     });
 });
+
+describe('Button tone', () => {
+    it('renders data-tone="warning" and none by default', () => {
+        render(<><Button tone="warning">Calibrate</Button><Button>Plain</Button></>);
+        expect(screen.getByRole('button', { name: 'Calibrate' }).getAttribute('data-tone')).toBe('warning');
+        expect(screen.getByRole('button', { name: 'Plain' }).hasAttribute('data-tone')).toBe(false);
+    });
+});

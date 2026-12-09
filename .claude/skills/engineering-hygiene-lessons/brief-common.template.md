@@ -23,6 +23,7 @@ with `docs/lessons/agent-coordination.md`; a lesson that says "put X in every br
 - `npm run review`: at most once, for its summary only. The coordinator opens the screenshots after the wave.
 - Off limits: <patching React Aria internals, global key or pointer listeners, ...>. If the acceptance can only be met that way, stop and report options instead of code.
 - Node paths: C:/..., never /c/... .
+- Edit with the Edit tool. If you must script an edit, read and write bytes (Python `newline=''`) so CRLF files stay CRLF.
 - Code comments: 2 lines max. No em dashes or semicolons in prose.
 - Progress file: append a timestamped line to <scratchpad>/progress-<bead>.txt at each milestone (spec read, code done, own tests green, gates done).
 - Hand back ONCE, after your own runs finish.

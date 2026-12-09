@@ -98,6 +98,22 @@ function SoftDisabled() {
     );
 }
 
+// Warning outline keeps the button size. Hover and focus-visible are seen live (hover, then Tab). Primary and strong ignore it.
+function Warning() {
+    return (
+        <>
+            {(['secondary', 'ghost', 'primary'] as const).map((variant) => (
+                <Row key={variant}>
+                    <Button variant={variant} tone="warning">{variant} warning</Button>
+                    <Button variant={variant} tone="warning" isDisabled>Disabled</Button>
+                    <Button variant={variant} tone="warning" isSoftDisabled>Soft disabled</Button>
+                    <Button variant={variant}>No tone</Button>
+                </Row>
+            ))}
+        </>
+    );
+}
+
 export default {
     default: <Button>Default</Button>,
     primary: <Button variant="primary">Primary</Button>,
@@ -105,6 +121,7 @@ export default {
     'disabled variants': <DisabledVariants />,
     'long label': <div style={{ maxWidth: 200 }}><Button>A button label long enough that it has to wrap</Button></div>,
     'soft disabled': <SoftDisabled />,
+    'warning tone': <Warning />,
     ghost: <Ghost />,
     matrix: <Matrix />,
     'touch and fill': <Touch />,

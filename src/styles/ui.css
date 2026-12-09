@@ -58,6 +58,8 @@
   .ui-button[data-disabled],
   .ui-button[data-soft-disabled] { opacity: 0.4; cursor: not-allowed; }
   /* Soft-disabled stays focusable and takes press and hover, so only the look is disabled (hover and pressed fills are skipped above). */
+  /* Warning outline is an inset shadow so the size does not change. Primary and strong ignore it. */
+  .ui-button[data-tone="warning"]:is([data-variant="secondary"], [data-variant="ghost"]) { box-shadow: inset 0 0 0 1px var(--ui-color-text-warning); }
 
   /* The glyph is drawn larger than its layout box: the margin pulls the overhang back in, so Vidstack's 32 grid
      and Zest's 24 grid (both padded) read at the same weight as text. Layout size is --ui-size-icon; glyph is that plus 2x overhang. */
