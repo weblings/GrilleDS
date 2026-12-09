@@ -14,6 +14,7 @@ export { SearchField, type SearchFieldProps } from './SearchField';
 export { Autocomplete, type AutocompleteProps } from './Autocomplete';
 export { ListBox, ListBoxItem, Section, type ListBoxProps, type ListBoxItemProps, type SectionProps } from './ListBox';
 export { Header } from './Header';
+export { Card, type CardProps } from './Card';
 export { Icon, type IconProps } from './Icon';
 export * from './icons';
 export { Slider, type SliderProps } from './Slider';
