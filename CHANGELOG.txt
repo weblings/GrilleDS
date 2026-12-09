@@ -1,4 +1,4 @@
-Unreleased:
+v0.2.3-dev.7:
 - Icons - New repeatOnIcon (Vidstack) and liveIcon (a broadcast mark modified from Zest rss)
 - Tabs - New indicator on a tab item draws a small error, warning or accent dot at its top right, and its label is added to the tab's accessible name
 - MessageRow - New tone="warning" draws the warning icon and a warning border without app CSS
