@@ -333,7 +333,9 @@
   .ui-slider-output { font-size: var(--ui-size-font-xs); color: var(--ui-color-text-secondary); }
 
   .ui-disclosure { margin-top: var(--ui-size-disclosure-margin-top); }
+  .ui-disclosure-header { display: flex; align-items: center; gap: var(--ui-size-space-md); }
   .ui-disclosure-heading { margin: 0; font-size: inherit; font-weight: inherit; }
+  .ui-disclosure-accessory { display: inline-flex; align-items: center; flex: none; }
   .ui-disclosure-trigger {
     padding: 0; border: none; background: none; cursor: pointer; font-family: inherit;
     font-size: var(--ui-size-font-sm); color: var(--ui-color-text-muted);
@@ -343,12 +345,20 @@
     .ui-disclosure-trigger .ui-icon { transition: rotate var(--ui-motion-duration-fast) var(--ui-motion-easing-fast); }
   }
   .ui-disclosure-trigger[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-header {
+    margin-inline: calc(-1 * var(--ui-disclosure-overhang, 21px)); border-radius: var(--ui-size-radius-md);
+    background: var(--ui-color-surface-raised);
+  }
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-heading { flex: 1; min-width: 0; }
   .ui-disclosure[data-variant="accordion"] .ui-disclosure-trigger {
-    display: flex; justify-content: space-between; width: calc(100% + 2 * var(--ui-disclosure-overhang, 21px)); margin-inline: calc(-1 * var(--ui-disclosure-overhang, 21px));
+    display: flex; justify-content: space-between; width: 100%;
     padding-inline: var(--ui-disclosure-overhang, 21px); box-sizing: border-box; text-align: left;
     padding-block: 12px; border-radius: var(--ui-size-radius-md);
-    background: var(--ui-color-surface-raised); color: var(--ui-color-text-default); font-size: var(--ui-size-font-md);
+    background: none; color: var(--ui-color-text-default); font-size: var(--ui-size-font-md);
   }
+  /* The accessory trails the chevron, inside the same pill. */
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-header[data-has-accessory] .ui-disclosure-trigger { padding-inline-end: 0; }
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-accessory { margin-inline-end: calc(var(--ui-disclosure-overhang, 21px) - 8px); }
   .ui-disclosure[data-variant="accordion"] .ui-disclosure-trigger[aria-expanded="true"] .ui-icon { rotate: 180deg; }
 
   .ui-tree { display: flex; flex-direction: column; outline: none; }
