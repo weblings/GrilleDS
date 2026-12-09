@@ -54,6 +54,8 @@
   .ui-button[data-variant="ghost"][data-icon][data-size="sm"] {
     width: var(--ui-size-button-icon-size-sm); height: var(--ui-size-button-icon-size-sm); padding: 0;
   }
+  /* A small icon button is tight: the glyph takes the text-size box, no overhang, so stock icons read at text weight. */
+  .ui-button[data-icon][data-size="sm"] .ui-icon[data-size="md"] { width: var(--ui-size-icon); height: var(--ui-size-icon); margin: 0; }
   /* Disabled keeps the variant's own colours, dimmed. React Aria sets no hover or pressed state while disabled. */
   .ui-button[data-disabled],
   .ui-button[data-soft-disabled] { opacity: 0.4; cursor: not-allowed; }
@@ -291,6 +293,10 @@
     padding: var(--ui-size-space-sm) var(--ui-size-control-pad-x);
     color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-semibold);
   }
+  /* With an action the header is a fixed 24px row, title left and action right. */
+  .ui-section-header[data-action] { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-size-space-lg); height: var(--ui-size-button-icon-size-sm); padding-block: 0; box-sizing: content-box; }
+  .ui-section-header-title { min-width: 0; }
+  .ui-card { padding: var(--ui-size-space-lg); border-radius: var(--ui-size-radius-md); background: var(--ui-color-popup-bg-hover); }
   .ui-listbox-empty { padding: var(--ui-size-space-sm) var(--ui-size-control-pad-x); color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-sm); }
 
   .ui-slider { --ui-slider-bar: 4px; }

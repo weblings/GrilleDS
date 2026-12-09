@@ -114,3 +114,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-08 | [[2026-12-08-button-soft-disabled]] — Button isSoftDisabled, unreleased | Grille-sar.31 |
 | 2026-12-08 | [[2026-12-08-button-warning-tone]] — Button tone="warning" outline, unreleased | Grille-sar.33 |
 | 2026-12-08 | [[2026-12-08-release-0-2-3-dev-7]] — v0.2.3-dev.7 released from the feature branch | Grille-sar.31, Grille-sar.32, Grille-sar.33, Grille-sar.34, Grille-sar.35, Grille-sar.36, Grille-sar.37 |
+| 2026-12-09 | [[2026-12-09-card-header-action-small-icon]] — Card, Header action, small icon button sizing | Grille-4lk, Grille-whf, Grille-9nz |

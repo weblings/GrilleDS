@@ -1,3 +1,8 @@
+v0.2.3-dev.8:
+- Card - New raised surface for a row or block
+- Header - New action puts a control (an icon-only ghost Button) in the right corner of a 24px row
+- Button - Fixed icons in size="sm" icon buttons drawing too large: they now take the text-size box
+
 v0.2.3-dev.7:
 - Icons - New repeatOnIcon (Vidstack) and liveIcon (a broadcast mark modified from Zest rss)
 - Tabs - New indicator on a tab item draws a small error, warning or accent dot at its top right, and its label is added to the tab's accessible name
