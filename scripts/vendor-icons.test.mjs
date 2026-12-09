@@ -14,7 +14,8 @@ describe('icon source', () => {
         const svg = readFileSync(`node_modules/media-icons/raw/${file}.svg`, 'utf8');
         const raw = [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
         expect(icons[key].paths.map((p) => p.d)).toEqual(raw);
-        expect(icons[key].viewBox).toBe('0 0 32 32');
+        // Refresh is cropped to its glyph so it reads at text size.
+        expect(icons[key].viewBox).toBe(key === 'refreshIcon' ? '4.5 4.1 23 23' : '0 0 32 32');
     });
 
     it('repeatOn draws the media-icons raw/repeat-on.svg paths on a padded viewBox', () => {

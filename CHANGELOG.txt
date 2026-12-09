@@ -1,3 +1,6 @@
+Unreleased:
+- Icons - Fixed refreshIcon drawing small: its viewBox is cropped to the glyph so it fills a small icon button
+
 v0.2.3-dev.8:
 - Card - New raised surface for a row or block
 - Header - New action puts a control (an icon-only ghost Button) in the right corner of a 24px row
