@@ -1,4 +1,4 @@
-Unreleased:
+v0.2.3-dev.11:
 - Tabs - New status on a tab item draws an icon (such as dotIcon) with an error or warning tone before the label, and its label is added to the tab's accessible name
 - Tabs - Removed the indicator corner dot (a breaking change for 0.2.3-dev.7 to dev.10 users): use status for a live mark
 
