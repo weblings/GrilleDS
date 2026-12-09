@@ -486,7 +486,7 @@
 
   .ui-tab-list { display: flex; justify-content: center; gap: var(--ui-size-space-md); margin-bottom: var(--ui-size-space-2xl); }
   .ui-tab {
-    padding: var(--ui-size-space-md) var(--ui-size-tab-pad-x); border: none; border-radius: var(--ui-size-radius-pill); outline: none;
+    position: relative; padding: var(--ui-size-space-md) var(--ui-size-tab-pad-x); border: none; border-radius: var(--ui-size-radius-pill); outline: none;
     font-size: var(--ui-size-font-md); font-weight: var(--ui-font-weight-regular); cursor: pointer; font-family: inherit;
     background: var(--ui-color-control-bg); color: var(--ui-color-text-default);
   }
@@ -562,6 +562,19 @@
     left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--ui-tabs-flare) - 0.5px), var(--ui-color-surface-raised) var(--ui-tabs-flare));
   }
   .ui-tabs[data-variant="joined"] .ui-tab[data-selected]:first-child::before { display: none; }
+  /* Status dot: a real span, since the flares use both pseudo-elements. It is out of flow so tab size is unchanged. */
+  .ui-tab-dot {
+    position: absolute; top: 5px; right: 3px; width: 6px; height: 6px; border-radius: 50%; pointer-events: none;
+    background: var(--ui-color-control-accent); box-shadow: 0 0 0 1px var(--ui-tab-dot-ring, var(--ui-color-control-bg));
+  }
+  .ui-tab-dot[data-tone="error"] { background: var(--ui-color-text-error); }
+  .ui-tab-dot[data-tone="warning"] { background: var(--ui-color-text-warning); }
+  /* The ring takes the tab's own fill so the dot stays legible on the light selected tab. */
+  .ui-tab[data-selected] { --ui-tab-dot-ring: var(--ui-color-primary-bg); }
+  .ui-tabs[data-variant="segmented"] .ui-tab { --ui-tab-dot-ring: var(--ui-color-surface-page); }
+  .ui-tabs[data-variant="segmented"] .ui-tab[data-selected] { --ui-tab-dot-ring: var(--ui-color-control-bg); }
+  .ui-tabs[data-variant="joined"] .ui-tab { --ui-tab-dot-ring: var(--ui-tabs-strip); }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-selected] { --ui-tab-dot-ring: var(--ui-color-surface-raised); }
   /* Inset ring: the list clips its overflow and the selected tab meets the bar. */
   .ui-tabs[data-variant="joined"] .ui-tab[data-focus-visible] { outline-offset: calc(-1 * var(--ui-size-focus-ring-width)); }
   .ui-tabs[data-variant="joined"] .ui-tab-panel { padding: 0; }

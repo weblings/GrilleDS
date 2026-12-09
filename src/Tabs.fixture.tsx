@@ -56,6 +56,31 @@ export default {
             ]} />
         </div>
     ),
+    'joined with indicator dots': (
+        <Tabs label="Tabs" variant="joined" tabs={[
+            { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: bar },
+            { id: 'b', label: 'Calibrate', indicator: { tone: 'warning', label: 'Needs attention' }, content: bar },
+            { id: 'c', label: 'Review', indicator: { tone: 'accent', label: 'New' }, content: bar },
+        ]} />
+    ),
+    'joined indicator on unselected': (
+        <Tabs label="Tabs" variant="joined" selectedKey="b" tabs={[
+            { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: bar },
+            { id: 'b', label: 'Library', content: bar },
+        ]} />
+    ),
+    'indicator default and segmented': (
+        <>
+            <Tabs label="Tabs" tabs={[
+                { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: panel('Capture panel.') },
+                { id: 'b', label: 'Library', content: panel('Library panel.') },
+            ]} />
+            <Tabs label="Tabs" variant="segmented" tabs={[
+                { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: panel('Capture panel.') },
+                { id: 'b', label: 'Library', content: panel('Library panel.') },
+            ]} />
+        </>
+    ),
     'joined narrow': (
         <div style={{ width: 300 }}>
             <Tabs label="Tabs" variant="joined" tabs={[

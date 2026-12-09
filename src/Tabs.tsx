@@ -10,6 +10,8 @@ export interface TabItem {
     isDisabled?: boolean;
     // Shown on hover and keyboard focus, and on a touch tap of the selected or a disabled tab.
     tooltip?: ReactNode;
+    // A small status dot at the tab's top right. The label is read after the tab name, e.g. "Capture, Live".
+    indicator?: { tone: 'error' | 'warning' | 'accent'; label: string };
 }
 
 export interface TabsProps {
@@ -111,6 +113,12 @@ function TabButton({ item, isSelected }: { item: TabItem; isSelected: boolean })
             {({ isFocusVisible }) => (
                 <>
                     {item.label}
+                    {item.indicator && (
+                        <>
+                            <span className="ui-visually-hidden">, {item.indicator.label}</span>
+                            <span className="ui-tab-dot" data-tone={item.indicator.tone} aria-hidden="true" />
+                        </>
+                    )}
                     <FocusMirror visible={isFocusVisible} onChange={setFocusVisible} />
                     {item.tooltip && <Tooltip triggerRef={anchor} isOpen={open}><span id={tipId}>{item.tooltip}</span></Tooltip>}
                 </>
