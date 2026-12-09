@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import userEvent from '@testing-library/user-event';
 import { act, useState } from 'react';
 import { axe } from 'vitest-axe';
-import { Tabs } from './index';
+import { Tabs, dotIcon } from './index';
 
 afterEach(cleanup);
 
@@ -206,25 +206,26 @@ describe('Tabs joined variant', () => {
     });
 });
 
-describe('Tabs indicator', () => {
-    const withDot = [
-        { id: 'a', label: 'Capture', indicator: { tone: 'error' as const, label: 'Live' }, content: <p>a</p> },
+describe('Tabs status', () => {
+    const withStatus = [
+        { id: 'a', label: 'Capture', status: { icon: dotIcon, tone: 'error' as const, label: 'Live' }, content: <p>a</p> },
         { id: 'b', label: 'Library', content: <p>b</p> },
     ];
 
-    it('draws a dot only on the tab that has an indicator, with its tone', () => {
-        const { container } = render(<Tabs label="T" variant="joined" tabs={withDot} />);
-        const dots = container.querySelectorAll('.ui-tab-dot');
-        expect(dots).toHaveLength(1);
-        expect(dots[0].getAttribute('data-tone')).toBe('error');
-        expect(screen.getByRole('tab', { name: /Capture/ }).contains(dots[0])).toBe(true);
+    it('draws a mark before the label only on the tab that has a status, with its tone', () => {
+        const { container } = render(<Tabs label="T" variant="joined" tabs={withStatus} />);
+        const marks = container.querySelectorAll('.ui-tab-status');
+        expect(marks).toHaveLength(1);
+        expect(marks[0].getAttribute('data-tone')).toBe('error');
+        const tab = screen.getByRole('tab', { name: /Capture/ });
+        expect(tab.contains(marks[0])).toBe(true);
+        expect(tab.firstElementChild).toBe(marks[0]);
     });
 
-    it('adds the label to the tab name and hides the dot itself from assistive tech', async () => {
-        const { container } = render(<Tabs label="T" tabs={withDot} />);
+    it('names the tab with the status label and passes axe', async () => {
+        const { container } = render(<Tabs label="T" tabs={withStatus} />);
         expect(screen.getByRole('tab', { name: 'Capture, Live' })).toBeTruthy();
         expect(screen.getByRole('tab', { name: 'Library' })).toBeTruthy();
-        expect(container.querySelector('.ui-tab-dot')?.getAttribute('aria-hidden')).toBe('true');
         expect((await axe(container)).violations).toEqual([]);
     });
 });

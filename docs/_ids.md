@@ -114,5 +114,6 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-09-card-header-action-small-icon` | [log/2026-12-09-card-header-action-small-icon.md](log/2026-12-09-card-header-action-small-icon.md) | Card, Header action, small icon button |
 | `2026-12-09-refresh-icon-viewbox` | [log/2026-12-09-refresh-icon-viewbox.md](log/2026-12-09-refresh-icon-viewbox.md) | Refresh icon viewBox |
 | `2026-12-09-revert-small-icon-sizing` | [log/2026-12-09-revert-small-icon-sizing.md](log/2026-12-09-revert-small-icon-sizing.md) | Revert small icon button sizing |
+| `2026-12-09-tabs-status-replaces-indicator` | [log/2026-12-09-tabs-status-replaces-indicator.md](log/2026-12-09-tabs-status-replaces-indicator.md) | Tabs: leading status replaces the indicator |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

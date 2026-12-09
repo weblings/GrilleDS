@@ -1,4 +1,4 @@
-import { Button, Icon, TabBar, Tabs, gearIcon } from './index';
+import { Button, Icon, TabBar, Tabs, dotIcon, gearIcon } from './index';
 
 // The joined variant relies on this bar, so every joined fixture draws it under the strip.
 const bar = <TabBar>Toolbar bar</TabBar>;
@@ -56,27 +56,27 @@ export default {
             ]} />
         </div>
     ),
-    'joined with indicator dots': (
+    'joined with status dot': (
         <Tabs label="Tabs" variant="joined" tabs={[
-            { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: bar },
-            { id: 'b', label: 'Calibrate', indicator: { tone: 'warning', label: 'Needs attention' }, content: bar },
-            { id: 'c', label: 'Review', indicator: { tone: 'accent', label: 'New' }, content: bar },
+            { id: 'a', label: 'Capture', status: { icon: dotIcon, tone: 'error', label: 'Live' }, content: bar },
+            { id: 'b', label: 'Calibrate', status: { icon: dotIcon, tone: 'warning', label: 'Needs attention' }, content: bar },
+            { id: 'c', label: 'Review', content: bar },
         ]} />
     ),
-    'joined indicator on unselected': (
+    'joined status on unselected': (
         <Tabs label="Tabs" variant="joined" selectedKey="b" tabs={[
-            { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: bar },
+            { id: 'a', label: 'Capture', status: { icon: dotIcon, tone: 'error', label: 'Live' }, content: bar },
             { id: 'b', label: 'Library', content: bar },
         ]} />
     ),
-    'indicator default and segmented': (
+    'status default and segmented': (
         <>
             <Tabs label="Tabs" tabs={[
-                { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: panel('Capture panel.') },
+                { id: 'a', label: 'Capture', status: { icon: dotIcon, tone: 'error', label: 'Live' }, content: panel('Capture panel.') },
                 { id: 'b', label: 'Library', content: panel('Library panel.') },
             ]} />
             <Tabs label="Tabs" variant="segmented" tabs={[
-                { id: 'a', label: 'Capture', indicator: { tone: 'error', label: 'Live' }, content: panel('Capture panel.') },
+                { id: 'a', label: 'Capture', status: { icon: dotIcon, tone: 'error', label: 'Live' }, content: panel('Capture panel.') },
                 { id: 'b', label: 'Library', content: panel('Library panel.') },
             ]} />
         </>

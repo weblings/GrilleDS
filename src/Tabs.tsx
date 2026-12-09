@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { Icon } from './Icon';
+import type { IconData } from './icons';
 import { Tooltip } from './Tooltip';
 import { Tab, TabList, TabPanel, Tabs as AriaTabs } from 'react-aria-components';
 
@@ -10,8 +12,8 @@ export interface TabItem {
     isDisabled?: boolean;
     // Shown on hover and keyboard focus, and on a touch tap of the selected or a disabled tab.
     tooltip?: ReactNode;
-    // A small status dot at the tab's top right. The label is read after the tab name, e.g. "Capture, Live".
-    indicator?: { tone: 'error' | 'warning' | 'accent'; label: string };
+    // A status mark before the label, such as a dot while something is live. The label is read after the tab name, e.g. "Capture, Live".
+    status?: { icon: IconData; tone?: 'error' | 'warning'; label: string };
 }
 
 export interface TabsProps {
@@ -112,13 +114,9 @@ function TabButton({ item, isSelected }: { item: TabItem; isSelected: boolean })
         >
             {({ isFocusVisible }) => (
                 <>
+                    {item.status && <span className="ui-tab-status" data-tone={item.status.tone}><Icon icon={item.status.icon} size="sm" /></span>}
                     {item.label}
-                    {item.indicator && (
-                        <>
-                            <span className="ui-visually-hidden">, {item.indicator.label}</span>
-                            <span className="ui-tab-dot" data-tone={item.indicator.tone} aria-hidden="true" />
-                        </>
-                    )}
+                    {item.status && <span className="ui-visually-hidden">, {item.status.label}</span>}
                     <FocusMirror visible={isFocusVisible} onChange={setFocusVisible} />
                     {item.tooltip && <Tooltip triggerRef={anchor} isOpen={open}><span id={tipId}>{item.tooltip}</span></Tooltip>}
                 </>
