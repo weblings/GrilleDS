@@ -127,7 +127,7 @@ The managed Beads block is task-tracking guidance, not permission to override re
 A "Version X.Y.Z" commit does **not** publish anything. The `vX.Y.Z` tag makes the Release workflow (`.github/workflows/release.yml`) build the GitHub release tarball. Publishing to npm is a separate, manual step for now (Grille-4kh moves it into the workflow): the owner runs `npm publish ./weblings_things-grille-X.Y.Z.tgz` on that release asset, after `npm login` with 2FA. Agents never run `npm publish`.
 
 - Tag the version commit (`git tag vX.Y.Z <commit>`), then push the branch and the tag. The tag must match `package.json`'s version.
-- Tagging and pushing is outward-facing: ask first unless the user said to release.
+- Tagging and pushing is outward-facing: ask first unless the user said to release. A request to "version bump", "bump and push" or open a PR for a version counts as saying to release: bump, commit, tag the version commit, then push the branch and the tag. Without a tag the version is not a release. Check `git tag` for earlier versions left untagged.
 - Never re-tag or replace a release asset; consumers' lockfiles record its integrity hash. To fix a bad release, cut a new version.
 - Verify with `gh release view vX.Y.Z`, then `npm view @weblings_things/grille version --prefer-online` once published. A published npm version can never be reused, so a bad one is fixed by a new version.
 - In handoffs, say "committed, not yet tagged or released" until that is true. Don't call work shipped or published, and don't close beads as shipped, before the release exists (and, for a consumer-facing change, before it is on npm).
