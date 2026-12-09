@@ -477,6 +477,8 @@
   }
   .ui-message-row-mark { grid-column: 1; grid-row: 1; align-self: center; display: flex; }
   .ui-message-row[data-tone="error"] .ui-message-row-mark { color: var(--ui-color-text-error); }
+  .ui-message-row[data-tone="warning"] { border-color: var(--ui-color-text-warning); }
+  .ui-message-row[data-tone="warning"] .ui-message-row-mark { color: var(--ui-color-text-warning); }
   .ui-message-row-text { grid-column: 2; grid-row: 1; min-width: 0; text-wrap: pretty; }
   .ui-message-row-slot { grid-column: 2; grid-row: 2; margin-top: var(--ui-size-space-lg); }
   /* Centres the 24px ghost button on the first message line, so it never makes row 1 taller. */

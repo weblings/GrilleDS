@@ -109,3 +109,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-08 | [[2026-12-08-icons-repeat-on-and-live]] — repeatOnIcon and liveIcon, unreleased | Grille-sar.37 |
 | 2026-12-08 | [[2026-12-08-switch-row-and-description]] — Switch layout="row" and description, unreleased | Grille-sar.35 |
 | 2026-12-08 | [[2026-12-08-disclosure-title-accessory]] — Disclosure titleAccessory, unreleased | Grille-sar.36 |
+| 2026-12-08 | [[2026-12-08-message-row-warning]] — MessageRow tone="warning", unreleased | Grille-sar.34 |
