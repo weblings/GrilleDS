@@ -2,7 +2,7 @@
 
 Id: 2026-12-09-card-header-action-small-icon
 
-Grille-4lk, Grille-whf, Grille-9nz. Unreleased.
+Grille-4lk, Grille-whf, Grille-9nz. Shipped in 0.2.3-dev.8.
 
 - `Card`: div with `popup-bg-hover` fill, `radius-md`, `space-lg` padding.
 - `Header` takes `action`: a 24px flex row, title left and action right. Without it the header is unchanged.
