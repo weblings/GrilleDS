@@ -184,3 +184,16 @@ Grille-sar wave 2 (2026-11-30): two agents ran `<cmd> | tail; rc=$?` inside the 
 the command's own failure or success went unreported. One also left the lock held and released it by hand.
 
 **Fix:** put `set -o pipefail` in the brief's lock rule, or redirect output to a file and tail it afterwards.
+
+---
+
+## A Python text-mode rewrite turns a CRLF file into LF
+Tags: subagents, line-endings, crlf, python, windows
+Applies-when: an agent or script rewrites a tracked file with Python or another tool that normalises newlines
+
+Grille-sar wave 4 (2026-12-08): `Switch.tsx`, `Disclosure.fixture.tsx` and `CHANGELOG.txt` came back from agents as LF in
+a CRLF working tree, and the Button agent caught the same on `Button.tsx` from a Python text-mode write. autocrlf
+hides it in `git diff`, so only `file` or `git ls-files --eol` showed it.
+
+**Fix:** in briefs, have agents edit with the Edit tool, or read and write bytes (`newline=''`). Check `git ls-files --eol`
+on touched files before staging.

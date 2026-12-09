@@ -4,6 +4,7 @@ Unreleased:
 - MessageRow - New tone="warning" draws the warning icon and a warning border without app CSS
 - Disclosure - New titleAccessory puts a control (such as an info button) after the title, outside the toggle
 - Switch - New layout="row" fills its container with the switch at the end, and description adds a muted line under the label
+- Button - New isSoftDisabled looks disabled but stays focusable and takes onPress and a Tooltip on hover
 
 v0.2.3-dev.6:
 - Tabs - New fillWidth on variant="joined" shares the strip equally between the tabs, up to the actions

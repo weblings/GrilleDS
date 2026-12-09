@@ -8,6 +8,8 @@ interface BaseProps extends Omit<AriaButtonProps, 'className' | 'style'> {
     size?: 'sm' | 'md' | 'action' | 'touch';
     /** Grows to share a flex row with its siblings (flex: 1), not width: 100%. */
     fill?: boolean;
+    /** Looks disabled and reports aria-disabled, but stays focusable and still takes onPress and hover (for a Tooltip saying why). isDisabled wins if both are set. */
+    isSoftDisabled?: boolean;
     // The button element, for a Popover triggerRef or focus. Passed on as a plain prop (React 19).
     ref?: Ref<HTMLButtonElement>;
 }
@@ -15,6 +17,7 @@ interface BaseProps extends Omit<AriaButtonProps, 'className' | 'style'> {
 // An icon button has no text, so it must be named.
 export type ButtonProps = (BaseProps & { icon?: false }) | (BaseProps & { icon: true; 'aria-label': string });
 
-export function Button({ variant = 'secondary', size = 'md', icon = false, fill = false, ...rest }: ButtonProps) {
-    return <AriaButton {...rest} className="ui-button" data-variant={variant} data-size={size} data-icon={icon || undefined} data-fill={fill || undefined} />;
+export function Button({ variant = 'secondary', size = 'md', icon = false, fill = false, isSoftDisabled = false, ...rest }: ButtonProps) {
+    const soft = isSoftDisabled && !rest.isDisabled;
+    return <AriaButton {...rest} aria-disabled={soft ? true : rest['aria-disabled']} data-soft-disabled={soft || undefined} className="ui-button" data-variant={variant} data-size={size} data-icon={icon || undefined} data-fill={fill || undefined} />;
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button, Icon } from './index';
+import { Button, Icon, Tooltip, TooltipTrigger } from './index';
 import { menuHorizontalIcon } from './icons';
 
 const variants = ['secondary', 'primary', 'strong'] as const;
@@ -81,12 +81,30 @@ function Touch() {
     );
 }
 
+// Soft-disabled looks like the hard-disabled one but stays focusable and takes press and hover. Hover or focus the soft one for its tooltip.
+function SoftDisabled() {
+    return (
+        <>
+            {variants.map((variant) => (
+                <Row key={variant}>
+                    <Button variant={variant} isDisabled>{variant} hard</Button>
+                    <TooltipTrigger>
+                        <Button variant={variant} isSoftDisabled>{variant} soft</Button>
+                        <Tooltip>Needs the live tools</Tooltip>
+                    </TooltipTrigger>
+                </Row>
+            ))}
+        </>
+    );
+}
+
 export default {
     default: <Button>Default</Button>,
     primary: <Button variant="primary">Primary</Button>,
     disabled: <Button isDisabled>Disabled</Button>,
     'disabled variants': <DisabledVariants />,
     'long label': <div style={{ maxWidth: 200 }}><Button>A button label long enough that it has to wrap</Button></div>,
+    'soft disabled': <SoftDisabled />,
     ghost: <Ghost />,
     matrix: <Matrix />,
     'touch and fill': <Touch />,

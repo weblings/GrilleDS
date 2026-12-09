@@ -111,3 +111,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-08 | [[2026-12-08-disclosure-title-accessory]] — Disclosure titleAccessory, unreleased | Grille-sar.36 |
 | 2026-12-08 | [[2026-12-08-message-row-warning]] — MessageRow tone="warning", unreleased | Grille-sar.34 |
 | 2026-12-08 | [[2026-12-08-tabs-indicator]] — TabItem indicator dot, unreleased | Grille-sar.32 |
+| 2026-12-08 | [[2026-12-08-button-soft-disabled]] — Button isSoftDisabled, unreleased | Grille-sar.31 |
