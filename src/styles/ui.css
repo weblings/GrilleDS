@@ -54,8 +54,6 @@
   .ui-button[data-variant="ghost"][data-icon][data-size="sm"] {
     width: var(--ui-size-button-icon-size-sm); height: var(--ui-size-button-icon-size-sm); padding: 0;
   }
-  /* A small icon button is tight: the glyph takes the text-size box, no overhang, so stock icons read at text weight. */
-  .ui-button[data-icon][data-size="sm"] .ui-icon[data-size="md"] { width: var(--ui-size-icon); height: var(--ui-size-icon); margin: 0; }
   /* Disabled keeps the variant's own colours, dimmed. React Aria sets no hover or pressed state while disabled. */
   .ui-button[data-disabled],
   .ui-button[data-soft-disabled] { opacity: 0.4; cursor: not-allowed; }
@@ -297,6 +295,10 @@
   .ui-section-header[data-action] { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-size-space-lg); height: var(--ui-size-button-icon-size-sm); padding-block: 0; box-sizing: content-box; }
   .ui-section-header-title { min-width: 0; }
   .ui-card { padding: var(--ui-size-space-lg); border-radius: var(--ui-size-radius-md); background: var(--ui-color-popup-bg-hover); }
+  /* The default button is nearly the card colour, so it takes the hover fill, and a ghost button keeps readable text. */
+  .ui-card .ui-button[data-variant="secondary"] { background: var(--ui-color-control-bg-hover); }
+  .ui-card .ui-button[data-variant="secondary"][data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-control-bg-active); }
+  .ui-card .ui-button[data-variant="ghost"] { color: var(--ui-color-text-secondary); }
   .ui-listbox-empty { padding: var(--ui-size-space-sm) var(--ui-size-control-pad-x); color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-sm); }
 
   .ui-slider { --ui-slider-bar: 4px; }
@@ -344,7 +346,7 @@
 
   .ui-disclosure { margin-top: var(--ui-size-disclosure-margin-top); }
   .ui-disclosure-header { display: flex; align-items: center; gap: var(--ui-size-space-md); }
-  .ui-disclosure-heading { margin: 0; font-size: inherit; font-weight: inherit; }
+  .ui-disclosure-heading { display: flex; margin: 0; font-size: inherit; font-weight: inherit; }
   .ui-disclosure-accessory { display: inline-flex; align-items: center; flex: none; }
   .ui-disclosure-trigger {
     padding: 0; border: none; background: none; cursor: pointer; font-family: inherit;
@@ -432,6 +434,8 @@
     flex: none; align-self: center; display: inline-block; box-sizing: border-box; width: 14px; height: 14px;
     border: 2px solid var(--ui-color-border-default); border-top-color: var(--ui-color-text-default); border-radius: 50%;
   }
+  /* Matches the glyph of a default icon button, so a spinner can replace one in place. */
+  .ui-spinner[data-size="icon"] { width: 15px; height: 15px; border-width: 2.5px; }
   @media (prefers-reduced-motion: no-preference) { .ui-spinner { animation: ui-spin 1s linear infinite; } }
   @keyframes ui-spin { to { transform: rotate(360deg); } }
 
@@ -518,6 +522,9 @@
     display: flex; width: fit-content; gap: 2px; padding: 2px;
     background: var(--ui-color-surface-page); border-radius: var(--ui-size-radius-md);
   }
+  /* fill: the control spans its container and the items share it, with less side padding so long labels fit. */
+  .ui-segmented[data-fill] { width: 100%; box-sizing: border-box; }
+  .ui-segmented[data-fill] .ui-segmented-item { flex: 1 1 0; min-width: 0; padding-inline: var(--ui-size-space-md); }
   .ui-tabs[data-variant="segmented"] .ui-tab-list { margin-inline: auto; justify-content: flex-start; }
   .ui-segmented-item, .ui-tabs[data-variant="segmented"] .ui-tab {
     padding: var(--ui-size-space-sm) var(--ui-size-space-xl); border: 0; border-radius: var(--ui-size-radius-sm); outline: none;

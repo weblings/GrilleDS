@@ -8,13 +8,11 @@ const names = ['arrow-left', 'add', 'chevron-down', 'chevron-right', 'chevron-up
     'play', 'pause', 'stop', 'search', 'menu-horizontal', 'arrow-up', 'arrow-down', 'replay', 'download', 'settings', 'menu-vertical'];
 // Names that differ from the media-icons file name.
 const renames = { replay: 'refresh', settings: 'gear' };
-// Cropped viewBoxes, so a glyph that fills little of the 32 grid still reads at text size.
-const viewBoxes = { replay: '4.5 4.1 23 23' };
 const camel = (n) => (renames[n] ?? n).replace(/-(\w)/g, (_, c) => c.toUpperCase());
 
 for (const name of names) {
     const svg = readFileSync(join('node_modules/media-icons/raw', `${name}.svg`), 'utf8');
-    const viewBox = viewBoxes[name] ?? svg.match(/viewBox="([^"]+)"/)[1];
+    const viewBox = svg.match(/viewBox="([^"]+)"/)[1];
     const paths = [...svg.matchAll(/<path\s([^>]*?)\/>/g)].map((m) => {
         const attr = (a) => m[1].match(new RegExp(`(?:^|\\s)${a}="([^"]+)"`))?.[1];
         const d = attr('d');
