@@ -323,6 +323,9 @@
   }
   .ui-switch[data-selected] .ui-switch-knob { transform: translateX(15px); }
   .ui-switch[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+  .ui-switch[data-layout="row"] { display: flex; width: 100%; box-sizing: border-box; }
+  .ui-switch-text { display: flex; flex-direction: column; min-width: 0; }
+  .ui-switch-description { color: var(--ui-color-text-muted); font-size: var(--ui-size-font-xs); line-height: 1.5; }
   @media (prefers-reduced-motion: no-preference) {
     .ui-switch-track { transition: background-color 0.2s; }
     .ui-switch-knob { transition: transform 0.2s; }

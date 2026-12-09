@@ -1,5 +1,6 @@
 Unreleased:
 - Icons - New repeatOnIcon (Vidstack) and liveIcon (a broadcast mark modified from Zest rss)
+- Switch - New layout="row" fills its container with the switch at the end, and description adds a muted line under the label
 
 v0.2.3-dev.6:
 - Tabs - New fillWidth on variant="joined" shares the strip equally between the tabs, up to the actions

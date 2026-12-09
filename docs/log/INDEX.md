@@ -107,3 +107,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-07 | [[2026-12-07-tabs-fill-width-and-bar]] — joined Tabs fillWidth, TabBar | Grille-sar.30 |
 | 2026-12-07 | [[2026-12-07-release-0-2-3-dev-6]] — v0.2.3-dev.6 released from the feature branch | Grille-sar.30 |
 | 2026-12-08 | [[2026-12-08-icons-repeat-on-and-live]] — repeatOnIcon and liveIcon, unreleased | Grille-sar.37 |
+| 2026-12-08 | [[2026-12-08-switch-row-and-description]] — Switch layout="row" and description, unreleased | Grille-sar.35 |
