@@ -1,4 +1,4 @@
-Unreleased:
+v0.2.3-dev.9:
 - Icons - Fixed refreshIcon drawing small: its viewBox is cropped to the glyph so it fills a small icon button
 
 v0.2.3-dev.8:
