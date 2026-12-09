@@ -17,7 +17,13 @@ describe('icon source', () => {
         expect(icons[key].viewBox).toBe('0 0 32 32');
     });
 
-    it('exports all 33 icons', () => {
-        expect(Object.keys(icons)).toHaveLength(33);
+    it('repeatOn draws the media-icons raw/repeat-on.svg paths on a padded viewBox', () => {
+        const svg = readFileSync('node_modules/media-icons/raw/repeat-on.svg', 'utf8');
+        const raw = [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
+        expect(icons.repeatOnIcon.paths.map((p) => p.d)).toEqual(raw);
+    });
+
+    it('exports all 35 icons', () => {
+        expect(Object.keys(icons)).toHaveLength(35);
     });
 });

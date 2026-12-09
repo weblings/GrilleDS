@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Switch } from './index';
+import { Switch, type SwitchProps } from './index';
 
-function Controlled({ initial, isDisabled }: { initial: boolean; isDisabled?: boolean }) {
+function Controlled({ initial, isDisabled, ...rest }: { initial: boolean; isDisabled?: boolean } & Partial<SwitchProps>) {
     const [on, setOn] = useState(initial);
-    return <Switch label="Active" isSelected={on} onChange={setOn} isDisabled={isDisabled} />;
+    return <Switch label="Active" {...rest} isSelected={on} onChange={setOn} isDisabled={isDisabled} />;
 }
 
 export default {
@@ -18,4 +18,14 @@ export default {
             <Controlled initial={false} />
         </div>
     ),
+    'camera rows': (
+        <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <Controlled layout="row" label="Front camera" initial />
+            <Controlled layout="row" label="Rear camera" initial={false} />
+            <Controlled layout="row" label="Left camera" description="Not calibrated" initial isDisabled />
+            <Controlled layout="row" label="Right camera" description="Disconnected" initial={false} isDisabled />
+            <Controlled layout="row" label="Top camera" description="Streaming at 30 fps" initial />
+        </div>
+    ),
+    'inline with description': <Controlled description="Shown under the label" initial />,
 };

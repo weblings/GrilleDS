@@ -11,9 +11,11 @@ export interface DisclosureProps {
     isExpanded?: boolean;
     defaultExpanded?: boolean;
     onExpandedChange?: (isExpanded: boolean) => void;
+    /** An optional control after the title (for example an info Button). It sits outside the toggle, so pressing it does not expand the panel. */
+    titleAccessory?: ReactNode;
 }
 
-export function Disclosure({ title, children, variant = 'link', isExpanded, defaultExpanded, onExpandedChange }: DisclosureProps) {
+export function Disclosure({ title, children, variant = 'link', isExpanded, defaultExpanded, onExpandedChange, titleAccessory }: DisclosureProps) {
     const accordion = variant === 'accordion';
     const chevron = <Icon icon={accordion ? chevronDownIcon : chevronRightIcon} size="sm" />;
     return (
@@ -24,11 +26,14 @@ export function Disclosure({ title, children, variant = 'link', isExpanded, defa
             defaultExpanded={defaultExpanded}
             onExpandedChange={onExpandedChange}
         >
-            <Heading className="ui-disclosure-heading">
-                <Button slot="trigger" className="ui-disclosure-trigger">
-                    {accordion ? <>{title}{chevron}</> : <>{chevron}{title}</>}
-                </Button>
-            </Heading>
+            <div className="ui-disclosure-header" data-has-accessory={titleAccessory ? '' : undefined}>
+                <Heading className="ui-disclosure-heading">
+                    <Button slot="trigger" className="ui-disclosure-trigger">
+                        {accordion ? <>{title}{chevron}</> : <>{chevron}{title}</>}
+                    </Button>
+                </Heading>
+                {titleAccessory ? <span className="ui-disclosure-accessory">{titleAccessory}</span> : null}
+            </div>
             <DisclosurePanel className="ui-disclosure-panel">{children}</DisclosurePanel>
         </AriaDisclosure>
     );

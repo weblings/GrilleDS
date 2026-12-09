@@ -23,17 +23,17 @@
     /* Flex so an Icon (display: block) sits beside the label instead of under it. */
     display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-size-space-sm);
   }
-  .ui-button[data-hovered] { background: var(--ui-color-control-bg-hover); }
-  .ui-button[data-pressed] { background: var(--ui-color-control-bg-active); }
+  .ui-button[data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-control-bg-hover); }
+  .ui-button[data-pressed]:not([data-soft-disabled]) { background: var(--ui-color-control-bg-active); }
   .ui-button[data-pointer-opened] { outline: none; }
   .ui-button[data-variant="primary"] { background: var(--ui-color-primary-bg); color: var(--ui-color-text-on-primary); }
-  .ui-button[data-variant="primary"][data-hovered] { background: var(--ui-color-primary-bg-hover); }
-  .ui-button[data-variant="primary"][data-pressed] { background: var(--ui-color-primary-bg-active); }
+  .ui-button[data-variant="primary"][data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-primary-bg-hover); }
+  .ui-button[data-variant="primary"][data-pressed]:not([data-soft-disabled]) { background: var(--ui-color-primary-bg-active); }
   .ui-button[data-variant="strong"] {
     background: var(--ui-color-strong-bg); color: var(--ui-color-text-on-primary); font-weight: var(--ui-font-weight-bold);
   }
-  .ui-button[data-variant="strong"][data-hovered] { background: var(--ui-color-strong-bg-hover); }
-  .ui-button[data-variant="strong"][data-pressed] { background: var(--ui-color-strong-bg-active); }
+  .ui-button[data-variant="strong"][data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-strong-bg-hover); }
+  .ui-button[data-variant="strong"][data-pressed]:not([data-soft-disabled]) { background: var(--ui-color-strong-bg-active); }
   .ui-button[data-size="sm"] { padding: var(--ui-size-space-sm) var(--ui-size-space-lg); }
   .ui-button[data-size="action"] {
     width: var(--ui-size-button-action-width); height: var(--ui-size-button-action-height); padding: 0; font-size: var(--ui-size-font-sm);
@@ -48,14 +48,18 @@
   .ui-button[data-fill] { flex: 1; min-width: 0; }
   /* Borderless icon button for row and head menus: fills on hover or while its menu is open. */
   .ui-button[data-variant="ghost"] { background: transparent; color: var(--ui-color-text-muted); }
-  .ui-button[data-variant="ghost"][data-hovered],
+  .ui-button[data-variant="ghost"][data-hovered]:not([data-soft-disabled]),
   .ui-button[data-variant="ghost"][aria-expanded="true"] { background: var(--ui-color-control-bg); color: var(--ui-color-text-default); }
-  .ui-button[data-variant="ghost"][data-pressed] { background: var(--ui-color-control-bg-hover); color: var(--ui-color-text-default); }
+  .ui-button[data-variant="ghost"][data-pressed]:not([data-soft-disabled]) { background: var(--ui-color-control-bg-hover); color: var(--ui-color-text-default); }
   .ui-button[data-variant="ghost"][data-icon][data-size="sm"] {
     width: var(--ui-size-button-icon-size-sm); height: var(--ui-size-button-icon-size-sm); padding: 0;
   }
   /* Disabled keeps the variant's own colours, dimmed. React Aria sets no hover or pressed state while disabled. */
-  .ui-button[data-disabled] { opacity: 0.4; cursor: not-allowed; }
+  .ui-button[data-disabled],
+  .ui-button[data-soft-disabled] { opacity: 0.4; cursor: not-allowed; }
+  /* Soft-disabled stays focusable and takes press and hover, so only the look is disabled (hover and pressed fills are skipped above). */
+  /* Warning outline is an inset shadow so the size does not change. Primary and strong ignore it. */
+  .ui-button[data-tone="warning"]:is([data-variant="secondary"], [data-variant="ghost"]) { box-shadow: inset 0 0 0 1px var(--ui-color-text-warning); }
 
   /* The glyph is drawn larger than its layout box: the margin pulls the overhang back in, so Vidstack's 32 grid
      and Zest's 24 grid (both padded) read at the same weight as text. Layout size is --ui-size-icon; glyph is that plus 2x overhang. */
@@ -323,6 +327,9 @@
   }
   .ui-switch[data-selected] .ui-switch-knob { transform: translateX(15px); }
   .ui-switch[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+  .ui-switch[data-layout="row"] { display: flex; width: 100%; box-sizing: border-box; }
+  .ui-switch-text { display: flex; flex-direction: column; min-width: 0; }
+  .ui-switch-description { color: var(--ui-color-text-muted); font-size: var(--ui-size-font-xs); line-height: 1.5; }
   @media (prefers-reduced-motion: no-preference) {
     .ui-switch-track { transition: background-color 0.2s; }
     .ui-switch-knob { transition: transform 0.2s; }
@@ -330,7 +337,9 @@
   .ui-slider-output { font-size: var(--ui-size-font-xs); color: var(--ui-color-text-secondary); }
 
   .ui-disclosure { margin-top: var(--ui-size-disclosure-margin-top); }
+  .ui-disclosure-header { display: flex; align-items: center; gap: var(--ui-size-space-md); }
   .ui-disclosure-heading { margin: 0; font-size: inherit; font-weight: inherit; }
+  .ui-disclosure-accessory { display: inline-flex; align-items: center; flex: none; }
   .ui-disclosure-trigger {
     padding: 0; border: none; background: none; cursor: pointer; font-family: inherit;
     font-size: var(--ui-size-font-sm); color: var(--ui-color-text-muted);
@@ -340,12 +349,20 @@
     .ui-disclosure-trigger .ui-icon { transition: rotate var(--ui-motion-duration-fast) var(--ui-motion-easing-fast); }
   }
   .ui-disclosure-trigger[aria-expanded="true"] .ui-icon { rotate: 90deg; }
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-header {
+    margin-inline: calc(-1 * var(--ui-disclosure-overhang, 21px)); border-radius: var(--ui-size-radius-md);
+    background: var(--ui-color-surface-raised);
+  }
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-heading { flex: 1; min-width: 0; }
   .ui-disclosure[data-variant="accordion"] .ui-disclosure-trigger {
-    display: flex; justify-content: space-between; width: calc(100% + 2 * var(--ui-disclosure-overhang, 21px)); margin-inline: calc(-1 * var(--ui-disclosure-overhang, 21px));
+    display: flex; justify-content: space-between; width: 100%;
     padding-inline: var(--ui-disclosure-overhang, 21px); box-sizing: border-box; text-align: left;
     padding-block: 12px; border-radius: var(--ui-size-radius-md);
-    background: var(--ui-color-surface-raised); color: var(--ui-color-text-default); font-size: var(--ui-size-font-md);
+    background: none; color: var(--ui-color-text-default); font-size: var(--ui-size-font-md);
   }
+  /* The accessory trails the chevron, inside the same pill. */
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-header[data-has-accessory] .ui-disclosure-trigger { padding-inline-end: 0; }
+  .ui-disclosure[data-variant="accordion"] .ui-disclosure-accessory { margin-inline-end: calc(var(--ui-disclosure-overhang, 21px) - 8px); }
   .ui-disclosure[data-variant="accordion"] .ui-disclosure-trigger[aria-expanded="true"] .ui-icon { rotate: 180deg; }
 
   .ui-tree { display: flex; flex-direction: column; outline: none; }
@@ -464,6 +481,8 @@
   }
   .ui-message-row-mark { grid-column: 1; grid-row: 1; align-self: center; display: flex; }
   .ui-message-row[data-tone="error"] .ui-message-row-mark { color: var(--ui-color-text-error); }
+  .ui-message-row[data-tone="warning"] { border-color: var(--ui-color-text-warning); }
+  .ui-message-row[data-tone="warning"] .ui-message-row-mark { color: var(--ui-color-text-warning); }
   .ui-message-row-text { grid-column: 2; grid-row: 1; min-width: 0; text-wrap: pretty; }
   .ui-message-row-slot { grid-column: 2; grid-row: 2; margin-top: var(--ui-size-space-lg); }
   /* Centres the 24px ghost button on the first message line, so it never makes row 1 taller. */
@@ -471,7 +490,7 @@
 
   .ui-tab-list { display: flex; justify-content: center; gap: var(--ui-size-space-md); margin-bottom: var(--ui-size-space-2xl); }
   .ui-tab {
-    padding: var(--ui-size-space-md) var(--ui-size-tab-pad-x); border: none; border-radius: var(--ui-size-radius-pill); outline: none;
+    position: relative; padding: var(--ui-size-space-md) var(--ui-size-tab-pad-x); border: none; border-radius: var(--ui-size-radius-pill); outline: none;
     font-size: var(--ui-size-font-md); font-weight: var(--ui-font-weight-regular); cursor: pointer; font-family: inherit;
     background: var(--ui-color-control-bg); color: var(--ui-color-text-default);
   }
@@ -547,6 +566,19 @@
     left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--ui-tabs-flare) - 0.5px), var(--ui-color-surface-raised) var(--ui-tabs-flare));
   }
   .ui-tabs[data-variant="joined"] .ui-tab[data-selected]:first-child::before { display: none; }
+  /* Status dot: a real span, since the flares use both pseudo-elements. It is out of flow so tab size is unchanged. */
+  .ui-tab-dot {
+    position: absolute; top: 5px; right: 3px; width: 6px; height: 6px; border-radius: 50%; pointer-events: none;
+    background: var(--ui-color-control-accent); box-shadow: 0 0 0 1px var(--ui-tab-dot-ring, var(--ui-color-control-bg));
+  }
+  .ui-tab-dot[data-tone="error"] { background: var(--ui-color-text-error); }
+  .ui-tab-dot[data-tone="warning"] { background: var(--ui-color-text-warning); }
+  /* The ring takes the tab's own fill so the dot stays legible on the light selected tab. */
+  .ui-tab[data-selected] { --ui-tab-dot-ring: var(--ui-color-primary-bg); }
+  .ui-tabs[data-variant="segmented"] .ui-tab { --ui-tab-dot-ring: var(--ui-color-surface-page); }
+  .ui-tabs[data-variant="segmented"] .ui-tab[data-selected] { --ui-tab-dot-ring: var(--ui-color-control-bg); }
+  .ui-tabs[data-variant="joined"] .ui-tab { --ui-tab-dot-ring: var(--ui-tabs-strip); }
+  .ui-tabs[data-variant="joined"] .ui-tab[data-selected] { --ui-tab-dot-ring: var(--ui-color-surface-raised); }
   /* Inset ring: the list clips its overflow and the selected tab meets the bar. */
   .ui-tabs[data-variant="joined"] .ui-tab[data-focus-visible] { outline-offset: calc(-1 * var(--ui-size-focus-ring-width)); }
   .ui-tabs[data-variant="joined"] .ui-tab-panel { padding: 0; }

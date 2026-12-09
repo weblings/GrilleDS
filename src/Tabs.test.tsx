@@ -205,3 +205,26 @@ describe('Tabs joined variant', () => {
         expect((await axe(container)).violations).toEqual([]);
     });
 });
+
+describe('Tabs indicator', () => {
+    const withDot = [
+        { id: 'a', label: 'Capture', indicator: { tone: 'error' as const, label: 'Live' }, content: <p>a</p> },
+        { id: 'b', label: 'Library', content: <p>b</p> },
+    ];
+
+    it('draws a dot only on the tab that has an indicator, with its tone', () => {
+        const { container } = render(<Tabs label="T" variant="joined" tabs={withDot} />);
+        const dots = container.querySelectorAll('.ui-tab-dot');
+        expect(dots).toHaveLength(1);
+        expect(dots[0].getAttribute('data-tone')).toBe('error');
+        expect(screen.getByRole('tab', { name: /Capture/ }).contains(dots[0])).toBe(true);
+    });
+
+    it('adds the label to the tab name and hides the dot itself from assistive tech', async () => {
+        const { container } = render(<Tabs label="T" tabs={withDot} />);
+        expect(screen.getByRole('tab', { name: 'Capture, Live' })).toBeTruthy();
+        expect(screen.getByRole('tab', { name: 'Library' })).toBeTruthy();
+        expect(container.querySelector('.ui-tab-dot')?.getAttribute('aria-hidden')).toBe('true');
+        expect((await axe(container)).violations).toEqual([]);
+    });
+});
