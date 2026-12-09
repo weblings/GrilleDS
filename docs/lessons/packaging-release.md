@@ -49,3 +49,15 @@ so npm and GitHub carry the same bytes. For CI use npm trusted publishing (OIDC)
 publish and expire if unused for 2 days (Grille-4kh).
 
 Origin: Grille-4ve, first npm publish of @weblings_things/grille 0.2.1.
+
+---
+
+## Adding an icon means updating three icon-count tests that a name grep misses
+Tags: icons, tests, svg-export, counts
+Applies-when: adding or removing an icon in src/icons
+
+Grille-sar.37 (2026-12-08): the agent grepped for an existing icon's name to find every place an icon is listed. The
+count is also asserted in `src/ui.test.tsx` (Icon describe), `scripts/icon-svg.test.mjs` and
+`scripts/vendor-icons.test.mjs`, which count rather than list, so the grep missed them and the full run failed.
+
+**Fix:** bump the count in all three, and check `npm run build` reports the new svg file count.

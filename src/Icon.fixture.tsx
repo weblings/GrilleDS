@@ -76,7 +76,7 @@ function ArrowPair() {
     );
 }
 
-// Tight Zest icons against add, search and the padded copy and qrCode, beside text at three sizes, in buttons and as a MessageRow mark.
+// Tight Zest icons against add, search and the padded copy, qrCode, repeatOn and live, beside text at three sizes, in buttons and as a MessageRow mark.
 const sized = [
     ['add', icons.addIcon],
     ['search', icons.searchIcon],
@@ -86,6 +86,8 @@ const sized = [
     ['circledExclamation', icons.circledExclamationIcon],
     ['warning', icons.warningIcon],
     ['squareChat', icons.squareChatIcon],
+    ['repeatOn', icons.repeatOnIcon],
+    ['live', icons.liveIcon],
 ] as const;
 
 function BesideText() {
