@@ -1505,8 +1505,11 @@ describe('Drawer', () => {
 describe('Icon', () => {
     const all = Object.entries(icons).filter((entry): entry is [string, IconData] => 'viewBox' in entry[1]);
 
-    it('exports every vendored icon', () => {
-        expect(all.length).toBe(35);
+    it('exports every icon file from the index', () => {
+        const files = import.meta.glob<Record<string, unknown>>(['./icons/*.ts', '!./icons/index.ts', '!./icons/types.ts'], { eager: true });
+        const missing = Object.values(files).flatMap((mod) => Object.keys(mod)).filter((name) => !(name in icons));
+        expect(Object.keys(files).length).toBeGreaterThan(0);
+        expect(missing).toEqual([]);
     });
 
     it('near edge-to-edge Zest icons are tight', () => {
