@@ -117,3 +117,4 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-09-tabs-status-replaces-indicator` | [log/2026-12-09-tabs-status-replaces-indicator.md](log/2026-12-09-tabs-status-replaces-indicator.md) | Tabs: leading status replaces the indicator |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
+| `2026-12-10-mic-icons` | [log/2026-12-10-mic-icons.md](log/2026-12-10-mic-icons.md) | micIcon and micOffIcon |

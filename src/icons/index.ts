@@ -20,6 +20,8 @@ export { gripIcon } from './grip';
 export { liveIcon } from './live';
 export { menuHorizontalIcon } from './menuHorizontal';
 export { menuVerticalIcon } from './menuVertical';
+export { micIcon } from './mic';
+export { micOffIcon } from './micOff';
 export { minusIcon } from './minus';
 export { pauseIcon } from './pause';
 export { playIcon } from './play';

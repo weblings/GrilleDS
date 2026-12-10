@@ -30,6 +30,34 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Eva Icons (MIT)
+
+Source: <https://github.com/akveo/eva-icons>. Used for: mic (`outline/svg/mic-outline.svg`), mic-off (`outline/svg/mic-off-outline.svg`). The paths are unchanged, only the invisible background rectangle is dropped.
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2018 Akveo.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Zest Free icons (Zest Free License)
 
 Source: <https://github.com/32pixelsCo/zest-icons>, taken via SVG Repo. Used for: minus, warning, circled-info, circled-exclamation (built from two Zest symbols), square-chat (from `packages/zest-free/images/messaging/square-chat.svg`, taken from that repository), copy (from `packages/zest-free/images/wysiwyg/copy.svg`, taken from that repository), web-link (from `packages/zest-free/images/wysiwyg/web-link.svg`), undo (modified from `packages/zest-free/images/messaging/reply.svg`), qr-code (modified from `packages/zest-free/images/file-system/tile.svg` and `misc/rss.svg`), live (modified from `misc/rss.svg`).
