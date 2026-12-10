@@ -43,6 +43,12 @@ function FileTriggerChosen({ layout }: { layout?: 'inline' }) {
     return <FieldList><FileTrigger label="FileTrigger" layout={layout} accept={['.ogg']} fileName={file} onSelect={(f) => setFile(f?.name ?? null)} /></FieldList>;
 }
 
+function SliderFormatted({ fullWidth }: { fullWidth?: boolean }) {
+    const [gain, setGain] = useState(2);
+    const slider = <Slider fullWidth={fullWidth} label="Gain" min={1} max={4} step={0.5} value={gain} onChange={setGain} formatValue={(v) => `${v}×`} />;
+    return fullWidth ? <div style={{ width: 320 }}>{slider}</div> : <FieldList>{slider}</FieldList>;
+}
+
 function SliderAt({ value }: { value: number }) {
     const [level, setLevel] = useState(value);
     return <FieldList><Slider label="Slider" min={0} max={5} step={0.5} value={level} onChange={setLevel} /></FieldList>;
@@ -96,6 +102,8 @@ export default {
     Slider: <SliderDemo />,
     'Slider, full width': <SliderFull />,
     'Slider, full width, header gap': <div style={{ '--ui-slider-header-gap': '11.5px' } as CSSProperties}><SliderFull /></div>,
+    'Slider, formatted value': <SliderFormatted />,
+    'Slider, full width, formatted value': <SliderFormatted fullWidth />,
     'Slider, at minimum': <SliderAt value={0} />,
     'Slider, at maximum': <SliderAt value={5} />,
     'Standalone, toolbar row': <Toolbar />,

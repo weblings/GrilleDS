@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Label, Slider as AriaSlider, SliderOutput, SliderThumb, SliderTrack } from 'react-aria-components';
 
 export interface SliderProps {
@@ -12,9 +12,11 @@ export interface SliderProps {
     onChangeEnd?: (value: number) => void;
     /** Header row (label left, value right) above a full-width track. */
     fullWidth?: boolean;
+    /** Formats the shown value and the one read out, e.g. (v) => `${v}×`. */
+    formatValue?: (value: number) => string;
 }
 
-export function Slider({ label, value, min, max, step = 1, onChange, onChangeEnd, fullWidth }: SliderProps) {
+export function Slider({ label, value, min, max, step = 1, onChange, onChangeEnd, fullWidth, formatValue }: SliderProps) {
     const keyHeld = useRef(false);
     const pending = useRef<number | null>(null);
     const root = useRef<HTMLDivElement>(null);
@@ -46,6 +48,16 @@ export function Slider({ label, value, min, max, step = 1, onChange, onChangeEnd
         if (keyHeld.current) pending.current = v;
         else onChangeEnd?.(v);
     };
+    // React Aria sets aria-valuetext last and offers no override, so write it after each commit.
+    const input = useRef<HTMLInputElement>(null);
+    useLayoutEffect(() => {
+        if (formatValue) input.current?.setAttribute('aria-valuetext', formatValue(value));
+    });
+    const output = (
+        <SliderOutput className="ui-slider-output">
+            {formatValue ? ({ state }) => formatValue(state.values[0]) : undefined}
+        </SliderOutput>
+    );
     return (
         <AriaSlider
             ref={root}
@@ -61,7 +73,7 @@ export function Slider({ label, value, min, max, step = 1, onChange, onChangeEnd
             {fullWidth ? (
                 <div className="ui-slider-header">
                     <Label className="ui-field-label">{label}</Label>
-                    <SliderOutput className="ui-slider-output" />
+                    {output}
                 </div>
             ) : <Label className="ui-field-label">{label}</Label>}
             <div className="ui-slider-control">
@@ -69,11 +81,11 @@ export function Slider({ label, value, min, max, step = 1, onChange, onChangeEnd
                     {({ state }) => (
                         <>
                             <div className="ui-slider-fill" style={{ width: `${state.getThumbPercent(0) * 100}%` }} />
-                            <SliderThumb className="ui-slider-thumb" />
+                            <SliderThumb className="ui-slider-thumb" inputRef={input} />
                         </>
                     )}
                 </SliderTrack>
-                {!fullWidth && <SliderOutput className="ui-slider-output" />}
+                {!fullWidth && output}
             </div>
         </AriaSlider>
     );

@@ -110,7 +110,12 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-08-release-0-2-3-dev-7` | [log/2026-12-08-release-0-2-3-dev-7.md](log/2026-12-08-release-0-2-3-dev-7.md) | Release v0.2.3-dev.7: Splat32 wave 4 components |
 | `2026-12-08-switch-row-and-description` | [log/2026-12-08-switch-row-and-description.md](log/2026-12-08-switch-row-and-description.md) | Switch: row layout and description line |
 | `2026-12-08-tabs-indicator` | [log/2026-12-08-tabs-indicator.md](log/2026-12-08-tabs-indicator.md) | Tabs: indicator dot |
+| `2026-12-09-card-buttons-and-small-fixes` | [log/2026-12-09-card-buttons-and-small-fixes.md](log/2026-12-09-card-buttons-and-small-fixes.md) | Card buttons, SegmentedControl fill, Disclosure heading, Spinner icon size |
 | `2026-12-09-card-header-action-small-icon` | [log/2026-12-09-card-header-action-small-icon.md](log/2026-12-09-card-header-action-small-icon.md) | Card, Header action, small icon button |
 | `2026-12-09-refresh-icon-viewbox` | [log/2026-12-09-refresh-icon-viewbox.md](log/2026-12-09-refresh-icon-viewbox.md) | Refresh icon viewBox |
+| `2026-12-09-revert-small-icon-sizing` | [log/2026-12-09-revert-small-icon-sizing.md](log/2026-12-09-revert-small-icon-sizing.md) | Revert small icon button sizing |
+| `2026-12-09-tabs-status-replaces-indicator` | [log/2026-12-09-tabs-status-replaces-indicator.md](log/2026-12-09-tabs-status-replaces-indicator.md) | Tabs: leading status replaces the indicator |
+| `2026-12-10-mic-icons` | [log/2026-12-10-mic-icons.md](log/2026-12-10-mic-icons.md) | micIcon and micOffIcon |
+| `2026-12-10-slider-format-value` | [log/2026-12-10-slider-format-value.md](log/2026-12-10-slider-format-value.md) | Slider: formatValue |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

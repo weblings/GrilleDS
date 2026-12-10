@@ -13,12 +13,14 @@ export interface SegmentedControlProps {
     // Controlled single selection; one item is always selected.
     selectedKey: string;
     onChange: (id: string) => void;
+    /** Spans its container's width and shares it between the items, instead of fitting their labels. */
+    fill?: boolean;
 }
 
-export function SegmentedControl({ label, items, selectedKey, onChange }: SegmentedControlProps) {
+export function SegmentedControl({ label, items, selectedKey, onChange, fill = false }: SegmentedControlProps) {
     return (
         <ToggleButtonGroup
-            className="ui-segmented" aria-label={label}
+            className="ui-segmented" data-fill={fill || undefined} aria-label={label}
             selectionMode="single" disallowEmptySelection
             selectedKeys={[selectedKey]}
             onSelectionChange={(keys) => { const k = [...keys][0]; if (k !== undefined && String(k) !== selectedKey) onChange(String(k)); }}

@@ -193,6 +193,12 @@ describe('Select', () => {
 });
 
 describe('Slider', () => {
+    it.each([false, true])('formats the shown and announced value (fullWidth %s)', (fullWidth) => {
+        const { container } = render(<Slider fullWidth={fullWidth} label="Gain" min={0} max={4} value={2} onChange={() => {}} formatValue={(v) => `${v}×`} />);
+        expect(container.querySelector('.ui-slider-output')?.textContent).toBe('2×');
+        expect(screen.getByRole('slider').getAttribute('aria-valuetext')).toBe('2×');
+    });
+
     it('steps with arrow keys and reports numeric values', async () => {
         const onChange = vi.fn();
         render(<Slider label="Difficulty" min={0} max={5} step={0.5} value={1} onChange={onChange} />);
@@ -1499,8 +1505,11 @@ describe('Drawer', () => {
 describe('Icon', () => {
     const all = Object.entries(icons).filter((entry): entry is [string, IconData] => 'viewBox' in entry[1]);
 
-    it('exports every vendored icon', () => {
-        expect(all.length).toBe(35);
+    it('exports every icon file from the index', () => {
+        const files = import.meta.glob<Record<string, unknown>>(['./icons/*.ts', '!./icons/index.ts', '!./icons/types.ts'], { eager: true });
+        const missing = Object.values(files).flatMap((mod) => Object.keys(mod)).filter((name) => !(name in icons));
+        expect(Object.keys(files).length).toBeGreaterThan(0);
+        expect(missing).toEqual([]);
     });
 
     it('near edge-to-edge Zest icons are tight', () => {
