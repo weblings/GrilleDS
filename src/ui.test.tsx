@@ -193,6 +193,12 @@ describe('Select', () => {
 });
 
 describe('Slider', () => {
+    it.each([false, true])('formats the shown and announced value (fullWidth %s)', (fullWidth) => {
+        const { container } = render(<Slider fullWidth={fullWidth} label="Gain" min={0} max={4} value={2} onChange={() => {}} formatValue={(v) => `${v}×`} />);
+        expect(container.querySelector('.ui-slider-output')?.textContent).toBe('2×');
+        expect(screen.getByRole('slider').getAttribute('aria-valuetext')).toBe('2×');
+    });
+
     it('steps with arrow keys and reports numeric values', async () => {
         const onChange = vi.fn();
         render(<Slider label="Difficulty" min={0} max={5} step={0.5} value={1} onChange={onChange} />);

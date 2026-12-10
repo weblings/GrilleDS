@@ -1,3 +1,6 @@
+v0.2.3-dev.12:
+- Slider - New formatValue formats the shown value and the one read to a screen reader, for a unit like 2×
+
 v0.2.3-dev.11:
 - Tabs - New status on a tab item draws an icon (such as dotIcon) with an error or warning tone before the label, and its label is added to the tab's accessible name
 - Tabs - Removed the indicator corner dot (a breaking change for 0.2.3-dev.7 to dev.10 users): use status for a live mark

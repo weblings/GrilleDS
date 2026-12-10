@@ -115,6 +115,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-09-refresh-icon-viewbox` | [log/2026-12-09-refresh-icon-viewbox.md](log/2026-12-09-refresh-icon-viewbox.md) | Refresh icon viewBox |
 | `2026-12-09-revert-small-icon-sizing` | [log/2026-12-09-revert-small-icon-sizing.md](log/2026-12-09-revert-small-icon-sizing.md) | Revert small icon button sizing |
 | `2026-12-09-tabs-status-replaces-indicator` | [log/2026-12-09-tabs-status-replaces-indicator.md](log/2026-12-09-tabs-status-replaces-indicator.md) | Tabs: leading status replaces the indicator |
+| `2026-12-10-mic-icons` | [log/2026-12-10-mic-icons.md](log/2026-12-10-mic-icons.md) | micIcon and micOffIcon |
+| `2026-12-10-slider-format-value` | [log/2026-12-10-slider-format-value.md](log/2026-12-10-slider-format-value.md) | Slider: formatValue |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
-| `2026-12-10-mic-icons` | [log/2026-12-10-mic-icons.md](log/2026-12-10-mic-icons.md) | micIcon and micOffIcon |
