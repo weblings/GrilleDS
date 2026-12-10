@@ -2,7 +2,7 @@
 import type { IconData } from './types';
 
 export const micOffIcon: IconData = {
-    viewBox: '0 0 24 24',
+    viewBox: '-4 -4 32 32',
     paths: [
         { d: 'M10,6a2,2,0,0,1,4,0v5a1,1,0,0,1,0,.16l1.6,1.59A4,4,0,0,0,16,11V6a4,4,0,0,0-7.92-.75L10,7.17Z' },
         { d: 'M19,11a1,1,0,0,0-2,0,4.86,4.86,0,0,1-.69,2.48L17.78,15A7,7,0,0,0,19,11Z' },

@@ -1,3 +1,6 @@
+v0.2.3-dev.13:
+- Icons - micIcon and micOffIcon now sit in a 32 box like the other icons, so they no longer look too big in a button (drop any viewBox override)
+
 v0.2.3-dev.12:
 - Slider - New formatValue formats the shown value and the one read to a screen reader, for a unit like 2×
 

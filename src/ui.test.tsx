@@ -1512,6 +1512,11 @@ describe('Icon', () => {
         expect(missing).toEqual([]);
     });
 
+    it('mic icons centre their 24 grid in a 32 box, like the other icons', () => {
+        expect(icons.micIcon.viewBox).toBe('-4 -4 32 32');
+        expect(icons.micOffIcon.viewBox).toBe('-4 -4 32 32');
+    });
+
     it('near edge-to-edge Zest icons are tight', () => {
         for (const icon of [icons.circledInfoIcon, icons.circledExclamationIcon, icons.warningIcon, icons.squareChatIcon]) {
             expect(icon.tight).toBe(true);
