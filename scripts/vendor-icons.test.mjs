@@ -1,5 +1,5 @@
 // Checks the vendored Vidstack paths in src/icons equal media-icons raw/ exactly (it reads files, so it lives outside src).
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as icons from '../src/icons/index';
 
@@ -23,7 +23,8 @@ describe('icon source', () => {
         expect(icons.repeatOnIcon.paths.map((p) => p.d)).toEqual(raw);
     });
 
-    it('exports all 35 icons', () => {
-        expect(Object.keys(icons)).toHaveLength(35);
+    it('exports an icon for every icon file', () => {
+        const files = readdirSync('src/icons').filter((f) => f.endsWith('.ts') && !['index.ts', 'types.ts'].includes(f));
+        expect(Object.keys(icons)).toHaveLength(files.length);
     });
 });
