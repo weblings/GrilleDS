@@ -64,6 +64,10 @@ dolt-pprof/
 # Backup data (auto-exported JSONL, local-only)
 backup/
 
+# Backup destination/state (machine-local paths, written by bd backup init)
+dolt-backup.json
+dolt-backup-state.json
+
 # Per-project environment file (Dolt connection config, GH#2520)
 .env
 
