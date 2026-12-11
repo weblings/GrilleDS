@@ -118,6 +118,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-10-mic-icons` | [log/2026-12-10-mic-icons.md](log/2026-12-10-mic-icons.md) | micIcon and micOffIcon |
 | `2026-12-10-slider-format-value` | [log/2026-12-10-slider-format-value.md](log/2026-12-10-slider-format-value.md) | Slider: formatValue |
 | `2026-12-11-eye-no-eye-picture-in-picture-exit-icons` | [log/2026-12-11-eye-no-eye-picture-in-picture-exit-icons.md](log/2026-12-11-eye-no-eye-picture-in-picture-exit-icons.md) | eyeIcon, noEyeIcon and pictureInPictureExitIcon |
+| `2026-12-11-mute-volume-icons` | [log/2026-12-11-mute-volume-icons.md](log/2026-12-11-mute-volume-icons.md) | muteIcon, volumeLowIcon and volumeHighIcon |
 | `2026-12-11-slider-compact-hidden-label-output` | [log/2026-12-11-slider-compact-hidden-label-output.md](log/2026-12-11-slider-compact-hidden-label-output.md) | Slider hideLabel, hideOutput and compact |
 | `2026-12-11-tooltip-classname-quiet` | [log/2026-12-11-tooltip-classname-quiet.md](log/2026-12-11-tooltip-classname-quiet.md) | Tooltip className and isQuiet fade |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
