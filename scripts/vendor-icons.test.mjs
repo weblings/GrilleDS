@@ -6,7 +6,7 @@ import * as icons from '../src/icons/index';
 const vidstack = {
     arrowLeftIcon: 'arrow-left', addIcon: 'add', chevronDownIcon: 'chevron-down', chevronUpIcon: 'chevron-up', xMarkIcon: 'x-mark',
     fullscreenArrowIcon: 'fullscreen-arrow', fullscreenArrowExitIcon: 'fullscreen-arrow-exit', playIcon: 'play', pauseIcon: 'pause',
-    stopIcon: 'stop', searchIcon: 'search', menuHorizontalIcon: 'menu-horizontal', arrowUpIcon: 'arrow-up', arrowDownIcon: 'arrow-down', refreshIcon: 'replay', downloadIcon: 'download', gearIcon: 'settings', menuVerticalIcon: 'menu-vertical',
+    stopIcon: 'stop', searchIcon: 'search', menuHorizontalIcon: 'menu-horizontal', arrowUpIcon: 'arrow-up', arrowDownIcon: 'arrow-down', refreshIcon: 'replay', downloadIcon: 'download', gearIcon: 'settings', menuVerticalIcon: 'menu-vertical', eyeIcon: 'eye', pictureInPictureExitIcon: 'picture-in-picture-exit', muteIcon: 'mute', volumeLowIcon: 'volume-low', volumeHighIcon: 'volume-high',
 };
 
 describe('icon source', () => {

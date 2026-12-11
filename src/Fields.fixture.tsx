@@ -79,6 +79,15 @@ function Address() {
     );
 }
 
+function SliderCompact() {
+    const [volume, setVolume] = useState(4);
+    return (
+        <div style={{ ...row, width: 110 }}>
+            <Slider hideLabel hideOutput compact label="Volume" min={0} max={10} value={volume} onChange={setVolume} />
+        </div>
+    );
+}
+
 function HiddenLabels() {
     const [rate, setRate] = useState('60');
     return (
@@ -109,4 +118,5 @@ export default {
     'Standalone, toolbar row': <Toolbar />,
     'Standalone, TextField beside a Button': <Address />,
     'Standalone, Select label hidden': <HiddenLabels />,
+    'Slider, compact with hidden label and value': <SliderCompact />,
 };

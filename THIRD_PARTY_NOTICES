@@ -4,7 +4,7 @@ Grille ships the icon artwork below in `src/icons`. Each icon file carries an or
 
 ## Vidstack media-icons 0.10.0 (MIT)
 
-Source: <https://github.com/vidstack/media-icons> (npm `media-icons`). Used for: arrow-left, add, chevron-down, chevron-right, chevron-up, x-mark, fullscreen-arrow, fullscreen-arrow-exit, play, pause, stop, search, menu-horizontal, arrow-up, arrow-down, download, gear (`raw/settings.svg`), menu-vertical, refresh (`raw/replay.svg`), repeat-on (`raw/repeat-on.svg`), and arrow-right (`raw/arrow-left.svg`, mirrored as path data; the mirrored `src/icons/arrowRight.ts` and its SVG export are shared under the same MIT licence).
+Source: <https://github.com/vidstack/media-icons> (npm `media-icons`). Used for: arrow-left, add, chevron-down, chevron-right, chevron-up, x-mark, fullscreen-arrow, fullscreen-arrow-exit, play, pause, stop, search, menu-horizontal, arrow-up, arrow-down, download, gear (`raw/settings.svg`), menu-vertical, refresh (`raw/replay.svg`), repeat-on (`raw/repeat-on.svg`), eye, picture-in-picture-exit, mute, volume-low, volume-high, no-eye (the outline is the filled outline from `raw/eye.svg`; the original draws it as a stroke), and arrow-right (`raw/arrow-left.svg`, mirrored as path data; the mirrored `src/icons/arrowRight.ts` and its SVG export are shared under the same MIT licence).
 
 ```
 MIT License

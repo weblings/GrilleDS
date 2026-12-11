@@ -239,6 +239,13 @@ describe('Slider', () => {
         expect(onChangeEnd).toHaveBeenCalledTimes(1);
     });
 
+    it('hides the label and value visually and keeps them accessible', () => {
+        const { container } = render(<Slider hideLabel hideOutput compact label="Volume" min={0} max={10} value={4} onChange={() => {}} />);
+        expect(screen.getByRole('slider', { name: 'Volume' })).toBeTruthy();
+        expect(container.querySelector('.ui-slider[data-label-hidden][data-output-hidden][data-compact]')).not.toBeNull();
+        expect(container.querySelector('.ui-slider-output')).not.toBeNull();
+    });
+
     it('lays out a full-width slider with the value in the header', () => {
         const { container } = render(<Slider fullWidth label="Difficulty" min={0} max={5} value={1} onChange={() => {}} />);
         expect(container.querySelector('.ui-slider[data-full-width] .ui-slider-header output')).not.toBeNull();
@@ -1526,6 +1533,12 @@ describe('Icon', () => {
         expect(icons.dotIcon.tight).toBeUndefined();
     });
 
+    it('no-eye reuses the eye outline as a fill, with a pupil and slash', () => {
+        expect(icons.noEyeIcon.viewBox).toBe(icons.eyeIcon.viewBox);
+        expect(icons.noEyeIcon.paths[0].d).toBe(icons.eyeIcon.paths[1].d);
+        expect(icons.noEyeIcon.paths).toHaveLength(3);
+    });
+
     it('arrow right is arrow left mirrored as path data, with no transform', () => {
         const [lx, ly] = icons.arrowLeftIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
         const [rx, ry] = icons.arrowRightIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
@@ -1602,6 +1615,40 @@ describe('Tooltip', () => {
         await userEvent.click(document.body);
         await userEvent.hover(screen.getByRole('button', { name: 'Effect' }));
         expect(await screen.findByRole('tooltip')).toBeTruthy();
+    });
+
+    it('appends a consumer className and fades with isQuiet', async () => {
+        render(
+            <TooltipTrigger delay={0} closeDelay={0}>
+                <Button>Effect</Button>
+                <Tooltip className="tip-custom" isQuiet><b>Reverb</b></Tooltip>
+            </TooltipTrigger>,
+        );
+        await userEvent.tab();
+        const tip = await screen.findByRole('tooltip');
+        expect(tip.classList.contains('ui-tooltip')).toBe(true);
+        expect(tip.classList.contains('tip-custom')).toBe(true);
+        expect(tip.hasAttribute('data-quiet')).toBe(true);
+    });
+
+    it('shows a trigger-aligned arrow and applies maxWidth when asked', async () => {
+        render(
+            <TooltipTrigger delay={0} closeDelay={0}>
+                <Button>Effect</Button>
+                <Tooltip showArrow maxWidth={150}>Reverb</Tooltip>
+            </TooltipTrigger>,
+        );
+        await userEvent.tab();
+        const tip = await screen.findByRole('tooltip');
+        expect(tip.querySelector('.ui-tooltip-arrow svg')).not.toBeNull();
+        expect((tip as HTMLElement).style.maxWidth).toBe('150px');
+    });
+
+    it('has no arrow by default', async () => {
+        render(<Example />);
+        await userEvent.tab();
+        const tip = await screen.findByRole('tooltip');
+        expect(tip.querySelector('.ui-tooltip-arrow')).toBeNull();
     });
 
     it('opens on a non-focusable element through triggerRef and isOpen, and closes when isOpen is false', async () => {

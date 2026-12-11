@@ -159,6 +159,16 @@
     color: var(--ui-color-text-default); font-size: var(--ui-size-font-xs); line-height: 1.5;
     pointer-events: none;
   }
+  .ui-tooltip[data-quiet] { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-tooltip { transition: opacity var(--ui-motion-duration-move) var(--ui-motion-easing-move); }
+  }
+  /* The triangle points down by default (tooltip above the trigger); placement rotates it to face the trigger. */
+  .ui-tooltip-arrow { display: block; width: 12px; height: 6px; }
+  .ui-tooltip-arrow svg { display: block; width: 12px; height: 6px; fill: var(--ui-color-popup-bg); stroke: var(--ui-color-popup-border); }
+  .ui-tooltip-arrow[data-placement="bottom"] svg { rotate: 180deg; }
+  .ui-tooltip-arrow[data-placement="left"] svg { rotate: -90deg; }
+  .ui-tooltip-arrow[data-placement="right"] svg { rotate: 90deg; }
   .ui-tooltip ul { margin: var(--ui-size-space-xs) 0 0; padding-left: var(--ui-size-space-xl); }
   .ui-tooltip p { margin: 0; }
   .ui-modal-overlay {
@@ -309,6 +319,13 @@
   .ui-slider-control { display: flex; align-items: center; gap: var(--ui-size-space-xl); }
   .ui-slider-track { position: relative; width: var(--ui-size-slider-track-width); height: 20px; }
   .ui-slider[data-full-width] .ui-slider-track { width: 100%; }
+  /* Visually hidden label and value stay in the accessibility tree, as on Select. */
+  .ui-slider[data-label-hidden] .ui-field-label,
+  .ui-slider[data-output-hidden] .ui-slider-output {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  /* Fixed narrow track for tight rows like a player volume bar. */
+  .ui-slider[data-compact] .ui-slider-track { width: 80px; }
   .ui-slider-track::before {
     content: ''; position: absolute; top: calc(10px - var(--ui-slider-bar) / 2); left: 0; right: 0; height: var(--ui-slider-bar);
     border-radius: calc(var(--ui-slider-bar) / 2); background: var(--ui-color-control-bg);
