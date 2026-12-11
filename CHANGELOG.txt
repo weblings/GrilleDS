@@ -1,3 +1,9 @@
+v0.2.3-dev.14:
+- Icons - New eyeIcon, noEyeIcon and pictureInPictureExitIcon (Vidstack) for the Splat32 player
+- Icons - New muteIcon, volumeLowIcon and volumeHighIcon (Vidstack) for the Splat32 player
+- Slider - New hideLabel, hideOutput and compact (80px track) for tight rows like a player volume bar
+- Tooltip - New className and isQuiet fade; new showArrow (follows the trigger when shifted) and maxWidth
+
 v0.2.3-dev.13:
 - Icons - micIcon and micOffIcon now sit in a 32 box like the other icons, so they no longer look too big in a button (drop any viewBox override)
 

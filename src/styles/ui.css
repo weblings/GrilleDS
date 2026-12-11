@@ -163,6 +163,12 @@
   @media (prefers-reduced-motion: no-preference) {
     .ui-tooltip { transition: opacity var(--ui-motion-duration-move) var(--ui-motion-easing-move); }
   }
+  /* The triangle points down by default (tooltip above the trigger); placement rotates it to face the trigger. */
+  .ui-tooltip-arrow { display: block; width: 12px; height: 6px; }
+  .ui-tooltip-arrow svg { display: block; width: 12px; height: 6px; fill: var(--ui-color-popup-bg); stroke: var(--ui-color-popup-border); }
+  .ui-tooltip-arrow[data-placement="bottom"] svg { rotate: 180deg; }
+  .ui-tooltip-arrow[data-placement="left"] svg { rotate: -90deg; }
+  .ui-tooltip-arrow[data-placement="right"] svg { rotate: 90deg; }
   .ui-tooltip ul { margin: var(--ui-size-space-xs) 0 0; padding-left: var(--ui-size-space-xl); }
   .ui-tooltip p { margin: 0; }
   .ui-modal-overlay {

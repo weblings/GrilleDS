@@ -222,3 +222,17 @@ moves focus out.
 
 **Fix:** bridge with zero-size tab stops at both ends of each region, rendered only while both exist, that move
 focus to the other region when focus arrives from inside their own. See `src/topLayer.tsx`.
+
+---
+
+## React Aria's OverlayArrow anchors to the overlay edge; the overlay supplies the along-axis offset
+Tags: react-aria, tooltip, popover, arrow, overlay
+Applies-when: adding an arrow to a Tooltip or Popover that must follow the trigger when the overlay shifts
+
+Grille-sar.53: `OverlayArrow` (react-aria-components) only sets `position: absolute`, the placement
+side at `100%` and a `-50%` translate on the placement axis. The along-axis `left`/`top` come from
+the `arrowProps` context that `useOverlayPosition` fills (`arrowOffsetLeft`/`Top`, respecting
+`arrowBoundaryOffset`), and RAC measures the arrow element itself for its size.
+
+**Fix:** render `<OverlayArrow>` as a child of the RAC Tooltip/Popover and style placement rotation
+from its `data-placement`; do not hand-measure trigger and overlay rects.

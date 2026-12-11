@@ -48,4 +48,12 @@ export default {
     ),
     'standalone (isOpen)': <StandaloneFixture />,
     'quiet (fade)': <QuietFixture />,
+    'arrow and max-width': (
+        <div style={{ padding: 48 }}>
+            <TooltipTrigger delay={0}>
+                <Button>Hover or focus me</Button>
+                <Tooltip showArrow maxWidth={150}>Kept short enough to stay centred on its button near a pane edge.</Tooltip>
+            </TooltipTrigger>
+        </div>
+    ),
 };

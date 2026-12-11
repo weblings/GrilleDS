@@ -1631,6 +1631,26 @@ describe('Tooltip', () => {
         expect(tip.hasAttribute('data-quiet')).toBe(true);
     });
 
+    it('shows a trigger-aligned arrow and applies maxWidth when asked', async () => {
+        render(
+            <TooltipTrigger delay={0} closeDelay={0}>
+                <Button>Effect</Button>
+                <Tooltip showArrow maxWidth={150}>Reverb</Tooltip>
+            </TooltipTrigger>,
+        );
+        await userEvent.tab();
+        const tip = await screen.findByRole('tooltip');
+        expect(tip.querySelector('.ui-tooltip-arrow svg')).not.toBeNull();
+        expect((tip as HTMLElement).style.maxWidth).toBe('150px');
+    });
+
+    it('has no arrow by default', async () => {
+        render(<Example />);
+        await userEvent.tab();
+        const tip = await screen.findByRole('tooltip');
+        expect(tip.querySelector('.ui-tooltip-arrow')).toBeNull();
+    });
+
     it('opens on a non-focusable element through triggerRef and isOpen, and closes when isOpen is false', async () => {
         function Standalone({ open }: { open: boolean }) {
             const ref = useRef<HTMLDivElement>(null);
