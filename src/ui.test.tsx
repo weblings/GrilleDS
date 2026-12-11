@@ -1526,6 +1526,12 @@ describe('Icon', () => {
         expect(icons.dotIcon.tight).toBeUndefined();
     });
 
+    it('no-eye reuses the eye outline as a fill, with a pupil and slash', () => {
+        expect(icons.noEyeIcon.viewBox).toBe(icons.eyeIcon.viewBox);
+        expect(icons.noEyeIcon.paths[0].d).toBe(icons.eyeIcon.paths[1].d);
+        expect(icons.noEyeIcon.paths).toHaveLength(3);
+    });
+
     it('arrow right is arrow left mirrored as path data, with no transform', () => {
         const [lx, ly] = icons.arrowLeftIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
         const [rx, ry] = icons.arrowRightIcon.paths[0].d.match(/^M([\d.]+) ([\d.]+)/)!.slice(1).map(Number);
