@@ -197,3 +197,31 @@ hides it in `git diff`, so only `file` or `git ls-files --eol` showed it.
 
 **Fix:** in briefs, have agents edit with the Edit tool, or read and write bytes (`newline=''`). Check `git ls-files --eol`
 on touched files before staging.
+
+---
+
+## bd dolt push on Windows ignores shell credentials; push the embeddeddolt dir with standalone dolt
+Tags: beads, dolt, sync, windows, credentials, git-remotes
+Applies-when: seeding or pushing refs/dolt/data from a Windows clone where `git push` works but `bd dolt push` fails
+
+Grille-ecp seed (2026-12-11): `bd140 dolt push` failed Error 1105 on every route — HTTPS with GCM-cached credentials,
+HTTPS with `DOLT_REMOTE_USER`/`DOLT_REMOTE_PASSWORD` filled from `git credential fill`, SSH with no ssh-agent, and with
+standalone Dolt 2.6.0 on PATH. The embedded-engine push does not use shell or git credential helpers. Standalone
+`dolt push origin main` inside `.beads\embeddeddolt\<Db>` shells out to `git` and succeeded from the owner terminal.
+
+**Fix:** check `bd dolt status` for embedded mode, stage standalone Dolt 2.6.0 side-by-side, and push from the data
+directory in a terminal whose `git` auth works. Verify with `git ls-remote origin refs/dolt/data`.
+
+---
+
+## Verify the fetched SHA before importing or seeding, not just fetch success
+Tags: beads, dolt, git, fetch, sandbox, ssh, credentials
+Applies-when: pulling a remote bead or branch into a clone whose local remote-tracking ref may be stale
+
+Grille-ecp (2026-12-11) was invisible locally for two rounds: the local `origin/muse/beads-dolt-remote-trial` ref was
+stale at the dev tip, and a sandboxed fetch failed on SSH port 22 while pipelines hid the failure. Escalated fetches
+moved the ref each time, and only an exact `rev-parse` match against the expected SHA cleared the merge/import/seed
+gate. The sandbox shell also has a different git credential profile than the owner terminal.
+
+**Fix:** fetch (escalate when SSH is denied), `rev-parse` the remote ref, and stop unless it equals the expected SHA.
+Treat sandbox auth failures as environment facts and retry from the owner terminal, not as repo failures.

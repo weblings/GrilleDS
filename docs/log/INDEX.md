@@ -127,3 +127,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-11 | [[2026-12-11-mute-volume-icons]] — muteIcon, volumeLowIcon and volumeHighIcon (Vidstack), unreleased | Grille-sar.52 |
 | 2026-12-11 | [[2026-12-11-tooltip-arrow-max-width]] — Tooltip showArrow and maxWidth | Grille-sar.53 |
 | 2026-12-11 | [[2026-12-11-release-0-2-3-dev-14]] — v0.2.3-dev.14 GitHub prerelease with the Splat32 player wave | Grille-sar.49 to Grille-sar.53 |
+| 2026-12-11 | [[2026-12-11-beads-dolt-seed]] — refs/dolt/data seeded from the Ember clone via standalone dolt | Grille-ecp |
