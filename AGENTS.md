@@ -23,17 +23,26 @@ Live Cosmos diffs only tokens. Component changes show on the `npm run review` pa
 ## Where things go
 
 - Tasks (open, blocked, deferred): `bd` (`bd ready`, `bd list`), not markdown TODOs or checkboxes.
-  Sync rides git, not the Dolt remote (unused; `sync.remote` stays as-is): `export.auto` is on but
-  debounced, so run `bd export -o .beads/issues.jsonl` immediately before `git add`ing task state
-  (`git-add` is off — staging is yours). After `git pull`, run `bd import` to upsert the tracked
-  export into your live DB — never `--reinit-local`. On a fresh machine/clone with no local DB, run
-  `bd bootstrap` first (`bd import` fails with no DB); if a failed import left an empty DB, delete
-  `.beads/embeddeddolt/` and retry. Don't use `bd dolt push/pull` outside the Grille-ecp trial.
-  Beads are a public record: the tracked export is public today, and a public Dolt remote
-  (`refs/dolt/data`, Grille-ecp) would publish full history permanently, including edited/deleted
-  values. Treat every bead field, note, and comment as publishable forever. Never put secrets,
-  tokens, personal data, or unreleased private context in beads; reference secrets by env var
-  name only.
+  Sync is the Dolt remote (`sync.remote` git+https, `refs/dolt/data` on this public repo;
+  Grille-ecp trial proved propagation both ways). Fresh clone: `bd bootstrap` clones the DB
+  from the remote, credential-free for reads; writes need GitHub write access. Pin bd 1.4.0
+  everywhere (schema v74; 1.3.x must not touch the store). Per machine/agent: distinct
+  `BEADS_ACTOR` + per-machine `node_id`, never committed. Claim protocol (load-bearing —
+  cross-replica claims settle last-write-wins): `bd sync` exit 0 → `bd ready` → claim →
+  `bd sync` immediately → verify assignee is still you → only then work. Sync at session
+  start/end and after claim/close. `bd sync` exit 2 = merge conflict halt: stop, alert a
+  human, never auto-resolve; resolution is `bd vc merge origin/main --strategy ours|theirs`
+  by an operator, and queued work blocks behind it. Never `--sandbox` for sync (disables
+  push), never `--reinit-local`, never `--force` push. Windows clone caveat: embedded
+  `bd sync` fails Error 1105 both directions; standalone dolt pull/push is the transport
+  there until the wrapper/upstream fix lands (Grille-jwq). `.beads/issues.jsonl` is now a
+  passive export for PR visibility, not the sync channel: still run
+  `bd export -o .beads/issues.jsonl` before staging task state in a commit.
+  Beads are a public record: the public Dolt remote publishes full history permanently,
+  including edited/deleted values and `bd remember` memories (verified syncing). Treat
+  every bead field, note, comment, and memory as publishable forever. Never put secrets,
+  tokens, personal data, or unreleased private context in beads; reference secrets by env
+  var name only.
 - Hooks: `core.hooksPath` must point at `.beads/hooks`; activate per clone with
   `git config core.hooksPath .beads/hooks` (check: `git rev-parse --git-path hooks`). Doc-lint checks
   join the pre-commit hook in Grille-x08.7; `--no-verify` bypasses.
@@ -68,11 +77,10 @@ Live Cosmos diffs only tokens. Component changes show on the `npm run review` pa
 
 - AGENTS.md / `docs/` — anything every clone, collaborator, or agent needs; tracked in git.
 - `docs/lessons/` — code/tooling gotchas (all clones).
-- `bd remember` — memory specific to this clone (debugging habits, environment quirks), readable via
-  `bd prime` / `bd memories`. Never export with `--include-memories` or `--all`; that would push
-  clone-local memory to other clones via `issues.jsonl`. Note Dolt remote sync (Grille-ecp) would
-  sync memories with the DB despite the export exclusion, so memories must also meet the
-  publishable-forever rule above, or be forgotten before any Dolt push.
+- `bd remember` — shared agent memory, readable via `bd prime` / `bd memories`. Memories sync
+  via the Dolt remote (verified 2026-12-11) despite exclusion from `issues.jsonl` export, so
+  they must meet the publishable-forever rule above. Never export with `--include-memories`
+  or `--all` for staging.
 - Claude memory files (`~/.claude/projects/<launch-dir>/memory/`) and MEMORY.md — not used here.
 
 ## Non-Interactive Shell Commands
@@ -119,13 +127,13 @@ bd close <id>         # Complete work
 - Run `bd prime` for detailed command reference and session close protocol
 - Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
 
-**Architecture in one line:** issues live in a local Dolt DB; sync rides git via the tracked `.beads/issues.jsonl` export (see "Where things go"); the Dolt remote (`bd dolt push/pull`, `refs/dolt/data`) is not used here.
+**Architecture in one line:** issues live in a local Dolt DB replica; sync is the Dolt remote (`refs/dolt/data`, see "Where things go"); `.beads/issues.jsonl` is a passive export.
 
 ## Agent Context Profiles
 
 The managed Beads block is task-tracking guidance, not permission to override repository, user, or orchestrator instructions.
 
-- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits or git pushes unless explicitly asked; Dolt remote sync is not used here. At handoff, report changed files, validation, and suggested next commands.
+- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits or git pushes unless explicitly asked; `bd sync` for task state is expected per the claim protocol. At handoff, report changed files, validation, and suggested next commands.
 - **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
 - **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
 
@@ -187,5 +195,5 @@ bd prime                # Refresh Beads context
 - Run `bd prime` when Beads context is missing or stale. Codex 0.129.0+ can load Beads context automatically through native hooks; use `/hooks` to inspect or toggle them.
 - Keep persistent project memory in Beads via `bd remember`; do not create ad hoc memory files.
 
-**Architecture in one line:** issues live in a local Dolt DB; sync rides git via the tracked `.beads/issues.jsonl` export (see "Where things go"); the Dolt remote (`bd dolt push/pull`, `refs/dolt/data`) is not used here.
+**Architecture in one line:** issues live in a local Dolt DB replica; sync is the Dolt remote (`refs/dolt/data`, see "Where things go"); `.beads/issues.jsonl` is a passive export.
 <!-- END BEADS CODEX SETUP -->
