@@ -30,7 +30,9 @@ secrets, tokens, or personal data in a bead. Never run `bd import --reinit-local
 export with `--include-memories`/`--all` for staging, never `bd sync --sandbox` or force
 push. If `bd sync` exits 2 (merge conflict), stop and ask a maintainer — conflicts are
 resolved by an operator, never auto-resolved. Windows: embedded `bd sync` currently
-fails (Error 1105); use `scripts/bd-sync.ps1` there. Full protocol: [AGENTS.md](AGENTS.md).
+fails (Error 1105); use `scripts/bd-sync.ps1` there (needs bd 1.4.0 + standalone dolt
+2.6.0+; point it at them with `-BdBin`/`-DoltBin` or `BD_BIN`/`DOLT_BIN` env vars).
+Full protocol: [AGENTS.md](AGENTS.md).
 
 ## Version + changelog
 

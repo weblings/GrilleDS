@@ -36,9 +36,13 @@ param(
 
 $ErrorActionPreference = 'Continue'
 if (-not $RepoRoot) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
+# Binary resolution: -BdBin/-DoltBin params, then BD_BIN/DOLT_BIN env vars,
+# then the side-by-side layout next to the repo (beads-v1.4.0/, dolt-v2.6.0/).
+if (-not $BdBin) { $BdBin = $env:BD_BIN }
 if (-not $BdBin) {
   $BdBin = Join-Path (Split-Path -Parent $RepoRoot) 'beads-v1.4.0\extracted\bd.exe'
 }
+if (-not $DoltBin) { $DoltBin = $env:DOLT_BIN }
 if (-not $DoltBin) {
   $DoltBin = Join-Path (Split-Path -Parent $RepoRoot) 'dolt-v2.6.0\extracted\dolt-windows-amd64\bin\dolt.exe'
 }
@@ -84,7 +88,9 @@ if ($InstallTimer) {
 }
 
 foreach ($bin in @($BdBin, $DoltBin)) {
-  if (-not (Test-Path $bin)) { Exit-WithAlert 1 "missing binary: $bin" }
+  if (-not (Test-Path $bin)) {
+    Exit-WithAlert 1 "missing binary: $bin (set -BdBin/-DoltBin or BD_BIN/DOLT_BIN; bd must be 1.4.0, dolt 2.6.0+)"
+  }
 }
 if (-not (Test-Path (Join-Path $DataDir '.dolt'))) {
   Exit-WithAlert 1 "embedded Dolt data dir not found: $DataDir"
