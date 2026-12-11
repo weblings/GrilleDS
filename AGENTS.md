@@ -28,7 +28,12 @@ Live Cosmos diffs only tokens. Component changes show on the `npm run review` pa
   (`git-add` is off — staging is yours). After `git pull`, run `bd import` to upsert the tracked
   export into your live DB — never `--reinit-local`. On a fresh machine/clone with no local DB, run
   `bd bootstrap` first (`bd import` fails with no DB); if a failed import left an empty DB, delete
-  `.beads/embeddeddolt/` and retry. Don't use `bd dolt push/pull`.
+  `.beads/embeddeddolt/` and retry. Don't use `bd dolt push/pull` outside the Grille-ecp trial.
+  Beads are a public record: the tracked export is public today, and a public Dolt remote
+  (`refs/dolt/data`, Grille-ecp) would publish full history permanently, including edited/deleted
+  values. Treat every bead field, note, and comment as publishable forever. Never put secrets,
+  tokens, personal data, or unreleased private context in beads; reference secrets by env var
+  name only.
 - Hooks: `core.hooksPath` must point at `.beads/hooks`; activate per clone with
   `git config core.hooksPath .beads/hooks` (check: `git rev-parse --git-path hooks`). Doc-lint checks
   join the pre-commit hook in Grille-x08.7; `--no-verify` bypasses.
@@ -65,7 +70,9 @@ Live Cosmos diffs only tokens. Component changes show on the `npm run review` pa
 - `docs/lessons/` — code/tooling gotchas (all clones).
 - `bd remember` — memory specific to this clone (debugging habits, environment quirks), readable via
   `bd prime` / `bd memories`. Never export with `--include-memories` or `--all`; that would push
-  clone-local memory to other clones via `issues.jsonl`.
+  clone-local memory to other clones via `issues.jsonl`. Note Dolt remote sync (Grille-ecp) would
+  sync memories with the DB despite the export exclusion, so memories must also meet the
+  publishable-forever rule above, or be forgotten before any Dolt push.
 - Claude memory files (`~/.claude/projects/<launch-dir>/memory/`) and MEMORY.md — not used here.
 
 ## Non-Interactive Shell Commands
