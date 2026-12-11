@@ -15,6 +15,9 @@ their closes into git for the first time.
   IN_PROGRESS on Ember after pull, noted and closed by Ember (plain close
   refused on assignee muse-vm; closed with bd's suggested `--force`
   override, assignee unchanged).
+- `Grille-8w2` (jwq wrapper round-trip canary): created and pushed by the
+  Ember wrapper, confirmed and closed on Muse VM. Its close reached this
+  clone's export via the Dolt pull merged with the trial branch tip.
 
 The same commit adds `scripts/bd-sync.ps1`, the Ember-side sync wrapper for
 `Grille-jwq` (standalone Dolt pull/push with surfaced exit codes).
