@@ -1617,6 +1617,20 @@ describe('Tooltip', () => {
         expect(await screen.findByRole('tooltip')).toBeTruthy();
     });
 
+    it('appends a consumer className and fades with isQuiet', async () => {
+        render(
+            <TooltipTrigger delay={0} closeDelay={0}>
+                <Button>Effect</Button>
+                <Tooltip className="tip-custom" isQuiet><b>Reverb</b></Tooltip>
+            </TooltipTrigger>,
+        );
+        await userEvent.tab();
+        const tip = await screen.findByRole('tooltip');
+        expect(tip.classList.contains('ui-tooltip')).toBe(true);
+        expect(tip.classList.contains('tip-custom')).toBe(true);
+        expect(tip.hasAttribute('data-quiet')).toBe(true);
+    });
+
     it('opens on a non-focusable element through triggerRef and isOpen, and closes when isOpen is false', async () => {
         function Standalone({ open }: { open: boolean }) {
             const ref = useRef<HTMLDivElement>(null);

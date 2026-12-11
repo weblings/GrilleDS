@@ -19,14 +19,18 @@ export interface TooltipProps {
     isOpen?: boolean;
     // Called when the tooltip asks to close, such as on Esc or when the anchor scrolls away.
     onOpenChange?: (open: boolean) => void;
+    // Extra class on the tooltip element, after ui-tooltip, for consumer styling.
+    className?: string;
+    // Fades the tooltip out (opacity 0) without unmounting it, e.g. alongside a fading control bar.
+    isQuiet?: boolean;
 }
 
 export function TooltipTrigger({ delay = 400, closeDelay = 100, ...rest }: TooltipTriggerProps) {
     return <AriaTooltipTrigger delay={delay} closeDelay={closeDelay} {...rest} />;
 }
 
-export function Tooltip({ children, placement = 'top', triggerRef, isOpen, onOpenChange }: TooltipProps) {
-    const tip = <AriaTooltip className="ui-tooltip" placement={placement} offset={6} triggerRef={triggerRef} isOpen={isOpen}>{children}</AriaTooltip>;
+export function Tooltip({ children, placement = 'top', triggerRef, isOpen, onOpenChange, className, isQuiet }: TooltipProps) {
+    const tip = <AriaTooltip className={`ui-tooltip${className ? ` ${className}` : ''}`} data-quiet={isQuiet || undefined} placement={placement} offset={6} triggerRef={triggerRef} isOpen={isOpen}>{children}</AriaTooltip>;
     if (isOpen === undefined) return tip;
     // React Aria's standalone Tooltip reads only this context, so a minimal state is supplied.
     const state = { isOpen, shouldSkipAnimation: false, open: () => onOpenChange?.(true), close: () => onOpenChange?.(false) };

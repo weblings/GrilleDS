@@ -123,3 +123,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-10 | [[2026-12-10-mic-icons]] — micIcon and micOffIcon from Eva Icons | Grille-sar.48 |
 | 2026-12-11 | [[2026-12-11-eye-no-eye-picture-in-picture-exit-icons]] — eyeIcon, noEyeIcon and pictureInPictureExitIcon (Vidstack), unreleased | Grille-sar.49 |
 | 2026-12-11 | [[2026-12-11-slider-compact-hidden-label-output]] — Slider hideLabel, hideOutput and compact track, unreleased | Grille-sar.50 |
+| 2026-12-11 | [[2026-12-11-tooltip-classname-quiet]] — Tooltip className and isQuiet fade, unreleased | Grille-sar.51 |

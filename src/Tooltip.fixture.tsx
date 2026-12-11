@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Button, Tooltip, TooltipTrigger } from './index';
 
 // The box is not focusable and has no trigger: the owner opens the tooltip.
@@ -8,6 +8,20 @@ function StandaloneFixture() {
         <div style={{ padding: 48 }}>
             <div ref={ref} style={{ display: 'inline-block', padding: 16, border: '1px dashed currentColor' }}>A plain box</div>
             <Tooltip triggerRef={ref} isOpen>Opened by its owner, not by a trigger.</Tooltip>
+        </div>
+    );
+}
+
+// Fades with the toggle, as a player tooltip fades with its control bar.
+function QuietFixture() {
+    const [quiet, setQuiet] = useState(false);
+    return (
+        <div style={{ padding: 48, display: 'grid', gap: 12, justifyItems: 'start' }}>
+            <Button onPress={() => setQuiet((q) => !q)}>{quiet ? 'Show tooltip' : 'Fade tooltip'}</Button>
+            <TooltipTrigger delay={0}>
+                <Button>Hover or focus me</Button>
+                <Tooltip className="tip-custom" isQuiet={quiet}>Fades with the bar.</Tooltip>
+            </TooltipTrigger>
         </div>
     );
 }
@@ -33,4 +47,5 @@ export default {
         </div>
     ),
     'standalone (isOpen)': <StandaloneFixture />,
+    'quiet (fade)': <QuietFixture />,
 };

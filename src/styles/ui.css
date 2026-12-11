@@ -159,6 +159,10 @@
     color: var(--ui-color-text-default); font-size: var(--ui-size-font-xs); line-height: 1.5;
     pointer-events: none;
   }
+  .ui-tooltip[data-quiet] { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-tooltip { transition: opacity var(--ui-motion-duration-move) var(--ui-motion-easing-move); }
+  }
   .ui-tooltip ul { margin: var(--ui-size-space-xs) 0 0; padding-left: var(--ui-size-space-xl); }
   .ui-tooltip p { margin: 0; }
   .ui-modal-overlay {
