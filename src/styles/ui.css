@@ -309,6 +309,13 @@
   .ui-slider-control { display: flex; align-items: center; gap: var(--ui-size-space-xl); }
   .ui-slider-track { position: relative; width: var(--ui-size-slider-track-width); height: 20px; }
   .ui-slider[data-full-width] .ui-slider-track { width: 100%; }
+  /* Visually hidden label and value stay in the accessibility tree, as on Select. */
+  .ui-slider[data-label-hidden] .ui-field-label,
+  .ui-slider[data-output-hidden] .ui-slider-output {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  /* Fixed narrow track for tight rows like a player volume bar. */
+  .ui-slider[data-compact] .ui-slider-track { width: 80px; }
   .ui-slider-track::before {
     content: ''; position: absolute; top: calc(10px - var(--ui-slider-bar) / 2); left: 0; right: 0; height: var(--ui-slider-bar);
     border-radius: calc(var(--ui-slider-bar) / 2); background: var(--ui-color-control-bg);

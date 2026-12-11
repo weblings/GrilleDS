@@ -239,6 +239,13 @@ describe('Slider', () => {
         expect(onChangeEnd).toHaveBeenCalledTimes(1);
     });
 
+    it('hides the label and value visually and keeps them accessible', () => {
+        const { container } = render(<Slider hideLabel hideOutput compact label="Volume" min={0} max={10} value={4} onChange={() => {}} />);
+        expect(screen.getByRole('slider', { name: 'Volume' })).toBeTruthy();
+        expect(container.querySelector('.ui-slider[data-label-hidden][data-output-hidden][data-compact]')).not.toBeNull();
+        expect(container.querySelector('.ui-slider-output')).not.toBeNull();
+    });
+
     it('lays out a full-width slider with the value in the header', () => {
         const { container } = render(<Slider fullWidth label="Difficulty" min={0} max={5} value={1} onChange={() => {}} />);
         expect(container.querySelector('.ui-slider[data-full-width] .ui-slider-header output')).not.toBeNull();
