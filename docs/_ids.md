@@ -118,6 +118,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-10-mic-icons` | [log/2026-12-10-mic-icons.md](log/2026-12-10-mic-icons.md) | micIcon and micOffIcon |
 | `2026-12-10-slider-format-value` | [log/2026-12-10-slider-format-value.md](log/2026-12-10-slider-format-value.md) | Slider: formatValue |
 | `2026-12-11-beads-canary-closes` | [log/2026-12-11-beads-canary-closes.md](log/2026-12-11-beads-canary-closes.md) | Canary closes recorded: claim race, conflict, offline queue, sync propagation |
+| `2026-12-11-beads-dolt-locked` | [log/2026-12-11-beads-dolt-locked.md](log/2026-12-11-beads-dolt-locked.md) | Beads Dolt sync locked on dev; trial beads closed |
 | `2026-12-11-beads-dolt-seed` | [log/2026-12-11-beads-dolt-seed.md](log/2026-12-11-beads-dolt-seed.md) | Beads Dolt remote seeded from Ember clone |
 | `2026-12-11-eye-no-eye-picture-in-picture-exit-icons` | [log/2026-12-11-eye-no-eye-picture-in-picture-exit-icons.md](log/2026-12-11-eye-no-eye-picture-in-picture-exit-icons.md) | eyeIcon, noEyeIcon and pictureInPictureExitIcon |
 | `2026-12-11-mute-volume-icons` | [log/2026-12-11-mute-volume-icons.md](log/2026-12-11-mute-volume-icons.md) | muteIcon, volumeLowIcon and volumeHighIcon |
