@@ -1,3 +1,7 @@
+v0.2.3:
+- Stable release of the 0.2.3-dev.1 to dev.14 line: SegmentedControl, MenuTrigger, DialogTrigger, MessageArea, Spinner, Toast, ActionList, TabBar and joined Tabs, ProgressBar, player icons (eye, volume, picture-in-picture), compact Slider, Tooltip arrow and maxWidth
+- Breaking for dev-line users: Tabs indicator corner dot removed in dev.11, use tab status instead
+
 v0.2.3-dev.14:
 - Icons - New eyeIcon, noEyeIcon and pictureInPictureExitIcon (Vidstack) for the Splat32 player
 - Icons - New muteIcon, volumeLowIcon and volumeHighIcon (Vidstack) for the Splat32 player
