@@ -14,7 +14,7 @@ LessonsLearned elsewhere; if unsure whether one already exists, `find . -iname "
 | [css-tokens.md](css-tokens.md) | Cascade, specificity, shared tokens, focus rings | 10 | a style is overridden, ignored or inconsistent across controls |
 | [packaging-release.md](packaging-release.md) | Licenses, fonts, npm publishing, consumer contract of the release tarball | 5 | changing what the build ships or what consumers must do |
 | [engineering-hygiene.md](engineering-hygiene.md) | Verification and workflow habits, library-vs-consumer boundaries | 9 | the lesson is about how to verify or hand off work, not one component |
-| [agent-coordination.md](agent-coordination.md) | Running several agents at once: worktrees, node_modules, verifying their work | 15 | fanning out agents or verifying their work in the main checkout |
+| [agent-coordination.md](agent-coordination.md) | Running several agents at once: worktrees, node_modules, verifying their work | 17 | fanning out agents or verifying their work in the main checkout |
 
 Counts as of 2026-12-11. Bump the count when adding entries (`grep -c '^## '` per file).
 

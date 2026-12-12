@@ -225,3 +225,29 @@ gate. The sandbox shell also has a different git credential profile than the own
 
 **Fix:** fetch (escalate when SSH is denied), `rev-parse` the remote ref, and stop unless it equals the expected SHA.
 Treat sandbox auth failures as environment facts and retry from the owner terminal, not as repo failures.
+
+---
+
+## Cross-replica bead claims settle last-write-wins; verify assignee after sync
+Tags: beads, dolt, sync, claims, multi-agent
+Applies-when: two clones/agents may claim the same bead inside one sync interval
+
+Grille-h05 race (2026-12-11): both replicas claimed before either synced; both local claims succeeded.
+Sync auto-merged with a Notice that assignee/updated_at/started_at settled last-write-wins — the later
+claim won, no conflict halt. The loser only learned on its next sync, when the assignee had flipped.
+
+**Fix:** claim protocol is load-bearing: `bd sync` exit 0, claim, `bd sync` immediately, verify the
+assignee is still you, only then work.
+
+---
+
+## A same-bead conflict halts all sync behind it until an operator resolves
+Tags: beads, dolt, sync, conflicts, multi-agent
+Applies-when: two replicas divergently edit the same bead between syncs
+
+Grille-g4c (2026-12-11): divergent title/notes edits made `bd sync` exit 2, nothing pushed, working
+set restored, no local work lost — but an unrelated offline-queued bead could not sync until the
+conflict was resolved with `bd vc merge origin/main --strategy theirs` (row-level, one side lost).
+
+**Fix:** claim before editing and sync often to avoid divergent edits; on exit 2 stop and alert a
+human, never auto-resolve or force.
