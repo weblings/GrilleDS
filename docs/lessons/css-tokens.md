@@ -91,8 +91,8 @@ That equals the visual weight of padded grids (Vidstack 32, Zest 24). Aurora's o
 padding, since replaced by Zest's) came out 24px wide beside about 13px text and looked huge.
 
 **Fix:** set `tight: true` on the `IconData`. `Icon` emits `data-tight` and `.ui-icon[data-tight]` takes the
-layout box with no overhang or margin. No shipped icon uses it today; the flag stays for the next unpadded
-artwork. Check any new icon by rendering it beside text at both sizes.
+layout box with no overhang or margin. Zest's near edge-to-edge icons use it (circledInfo, circledExclamation,
+warning, squareChat; Grille-sar.10), as does grip. Check any new icon by rendering it beside text at both sizes.
 
 Origin: Grille-ky2.4, found in review of the Callout.
 

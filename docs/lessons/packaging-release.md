@@ -49,3 +49,30 @@ so npm and GitHub carry the same bytes. For CI use npm trusted publishing (OIDC)
 publish and expire if unused for 2 days (Grille-4kh).
 
 Origin: Grille-4ve, first npm publish of @weblings_things/grille 0.2.1.
+
+---
+
+## Adding an icon means updating three icon-count tests that a name grep misses
+Tags: icons, tests, svg-export, counts
+Applies-when: adding or removing an icon in src/icons
+
+Grille-sar.37 (2026-12-08): the agent grepped for an existing icon's name to find every place an icon is listed. The
+count is also asserted in `src/ui.test.tsx` (Icon describe), `scripts/icon-svg.test.mjs` and
+`scripts/vendor-icons.test.mjs`, which count rather than list, so the grep missed them and the full run failed.
+
+**Fix:** bump the count in all three, and check `npm run build` reports the new svg file count.
+
+---
+
+## A bead's raw/ filename may not exist in the pinned icon package, so list the tree before writing the origin comment
+Tags: icons, licenses, notices
+Applies-when: vendoring an icon someone else handed over, or writing its origin comment and notice
+
+Grille-sar.49 cited Vidstack `raw/no-eye.svg`, but the pinned media-icons 0.10.0 tree has no such
+file (only `raw/eye.svg`), so a comment claiming it would point nowhere. The outline in
+`src/icons/noEye.ts` is the filled outline from `raw/eye.svg`, and the comment says exactly that.
+
+**Fix:** `ls node_modules/<pkg>/raw` for the exact filename before writing the origin comment and
+notice; when the named file is absent, cite the file actually used.
+
+Origin: Grille-sar.49.

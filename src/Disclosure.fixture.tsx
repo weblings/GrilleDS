@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Button, Disclosure } from './index';
+import { Button, Disclosure, Icon, Tooltip, TooltipTrigger, circledInfoIcon } from './index';
+
+const info = (
+    <TooltipTrigger delay={0}>
+        <Button variant="ghost" size="sm" icon aria-label="More info"><Icon icon={circledInfoIcon} /></Button>
+        <Tooltip>Extra detail about this section.</Tooltip>
+    </TooltipTrigger>
+);
 
 function Driven() {
     const [open, setOpen] = useState(false);
@@ -20,5 +27,7 @@ export default {
     ),
     'accordion closed': <div style={{ maxWidth: 320, padding: '0 21px' }}><Disclosure variant="accordion" title="Tuning"><p>Panel content.</p></Disclosure></div>,
     'accordion open': <div style={{ maxWidth: 320, padding: '0 21px' }}><Disclosure variant="accordion" title="Tuning" defaultExpanded><p>Panel content.</p></Disclosure></div>,
+    'title accessory': <Disclosure title="Live" titleAccessory={info}><p>Panel content.</p></Disclosure>,
+    'accordion title accessory': <div style={{ maxWidth: 320, padding: '0 21px' }}><Disclosure variant="accordion" title="Live" titleAccessory={info}><p>Panel content.</p></Disclosure></div>,
     'accordion driven from outside': <Driven />,
 };

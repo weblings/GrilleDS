@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEventHandler, ReactNode, RefObject } from 'react';
 import { Icon } from './Icon';
 import { checkIcon, chevronRightIcon } from './icons';
-import { Header as AriaHeader, Menu as AriaMenu, MenuItem as AriaMenuItem, MenuSection as AriaMenuSection, Popover as AriaPopover, Separator, SubmenuTrigger, Text, Tooltip as AriaTooltip, TooltipTriggerStateContext } from 'react-aria-components';
+import { Header as AriaHeader, Menu as AriaMenu, MenuContext, MenuItem as AriaMenuItem, MenuSection as AriaMenuSection, Popover as AriaPopover, Separator, SubmenuTrigger, Text, Tooltip as AriaTooltip, TooltipTriggerStateContext } from 'react-aria-components';
 
 interface MenuBaseProps {
     onAction?: (id: string) => void;
@@ -25,11 +25,13 @@ export type MenuProps = MenuBaseProps & (
     | { 'aria-labelledby': string; 'aria-label'?: string }
 );
 
-export function Menu({ onAction, autoFocus = true, selectedKey, onSelectionChange, ...rest }: MenuProps) {
+export function Menu({ onAction, autoFocus, selectedKey, onSelectionChange, ...rest }: MenuProps) {
+    // Inside a MenuTrigger the context carries the first/last strategy of a keyboard open, so only default when there is none.
+    const fromTrigger = useContext(MenuContext) !== null;
     return (
         <AriaMenu
             {...rest}
-            autoFocus={autoFocus}
+            autoFocus={autoFocus ?? (fromTrigger ? undefined : true)}
             className="ui-menu"
             onAction={onAction ? (k) => onAction(String(k)) : undefined}
             selectedKeys={selectedKey === undefined ? undefined : [selectedKey]}

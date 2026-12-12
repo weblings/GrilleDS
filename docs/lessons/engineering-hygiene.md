@@ -114,3 +114,15 @@ component's classes, once from `git show HEAD:src/styles/ui.css` and once from t
 computed values and boxes for the unset case, each way of opting in, and any consumer override.
 
 Origin: Grille-rga.
+
+---
+
+## Judge a new icon's size inside a real `Button` beside other icons, not from a standalone render
+Tags: icons, viewbox, sizing, verification
+Applies-when: adding or redrawing an icon, or choosing its viewBox
+
+Grille-sar.26: a QR icon approved from standalone SVGs filled 92% of its `viewBox` against 54 to 70%
+for most others, so in `Button` it drew 22px beside the arrow's 15px.
+
+**Fix:** measure art span over `viewBox` size, then screenshot it in an icon button next to existing
+icons at both sizes. Padding the `viewBox` also thins its lines, so recheck the small size.

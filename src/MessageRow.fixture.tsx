@@ -30,4 +30,9 @@ for (const tone of ['error', 'notice'] as const) {
     fixtures[`${tone} custom icon`] = box(420, <MessageRow tone={tone} icon={squareChatIcon} message={one} />);
 }
 
+const warnWidth = { '1 line': 420, '6 lines': 280 };
+for (const name of ['1 line', '6 lines'] as const) {
+    fixtures[`warning ${name} with buttons and dismiss`] = box(warnWidth[name], <MessageRow tone="warning" message={lines[name]} onDismiss={() => {}}>{buttons}</MessageRow>);
+}
+
 export default fixtures;

@@ -1,3 +1,88 @@
+v0.2.3:
+- Stable release of the 0.2.3-dev.1 to dev.14 line: SegmentedControl, MenuTrigger, DialogTrigger, MessageArea, Spinner, Toast, ActionList, TabBar and joined Tabs, ProgressBar, player icons (eye, volume, picture-in-picture), compact Slider, Tooltip arrow and maxWidth
+- Breaking for dev-line users: Tabs indicator corner dot removed in dev.11, use tab status instead
+
+v0.2.3-dev.14:
+- Icons - New eyeIcon, noEyeIcon and pictureInPictureExitIcon (Vidstack) for the Splat32 player
+- Icons - New muteIcon, volumeLowIcon and volumeHighIcon (Vidstack) for the Splat32 player
+- Slider - New hideLabel, hideOutput and compact (80px track) for tight rows like a player volume bar
+- Tooltip - New className and isQuiet fade; new showArrow (follows the trigger when shifted) and maxWidth
+
+v0.2.3-dev.13:
+- Icons - micIcon and micOffIcon now sit in a 32 box like the other icons, so they no longer look too big in a button (drop any viewBox override)
+
+v0.2.3-dev.12:
+- Slider - New formatValue formats the shown value and the one read to a screen reader, for a unit like 2×
+
+v0.2.3-dev.11:
+- Tabs - New status on a tab item draws an icon (such as dotIcon) with an error or warning tone before the label, and its label is added to the tab's accessible name
+- Tabs - Removed the indicator corner dot (a breaking change for 0.2.3-dev.7 to dev.10 users): use status for a live mark
+
+v0.2.3-dev.10:
+- Card - Buttons on a card are styled: secondary takes the hover fill so it stands out, and ghost uses secondary text colour
+- SegmentedControl - New fill spans the container and shares the width between the items
+- Disclosure - Fixed the heading being taller than its trigger, which put the title above centre
+- Spinner - New size="icon" matches the glyph of a default icon button
+- Button - Reverted the dev.8 sizing: icons in size="sm" icon buttons draw at the default icon box again
+- Icons - Reverted the dev.9 refreshIcon crop: its viewBox is the full 32 grid again
+
+v0.2.3-dev.9:
+- Icons - Fixed refreshIcon drawing small: its viewBox is cropped to the glyph so it fills a small icon button
+
+v0.2.3-dev.8:
+- Card - New raised surface for a row or block
+- Header - New action puts a control (an icon-only ghost Button) in the right corner of a 24px row
+- Button - Fixed icons in size="sm" icon buttons drawing too large: they now take the text-size box
+
+v0.2.3-dev.7:
+- Icons - New repeatOnIcon (Vidstack) and liveIcon (a broadcast mark modified from Zest rss)
+- Tabs - New indicator on a tab item draws a small error, warning or accent dot at its top right, and its label is added to the tab's accessible name
+- MessageRow - New tone="warning" draws the warning icon and a warning border without app CSS
+- Disclosure - New titleAccessory puts a control (such as an info button) after the title, outside the toggle
+- Switch - New layout="row" fills its container with the switch at the end, and description adds a muted line under the label
+- Button - New isSoftDisabled looks disabled but stays focusable and takes onPress and a Tooltip on hover
+- Button - New tone="warning" draws a warning outline on secondary and ghost without a wrapper
+
+v0.2.3-dev.6:
+- Tabs - New fillWidth on variant="joined" shares the strip equally between the tabs, up to the actions
+- New - TabBar, the bar joined tabs attach to, with a line under it. Empty it is a 4px foot
+- Visual - In variant="joined" the selected tab is as short as the others
+
+v0.2.3-dev.5:
+- ProgressBar - value is optional. Without it a block sweeps the track, 2s a pass, and under reduced motion the track stays empty
+- Tokens - New motion.duration.fast (0.15s) and move (0.4s), and motion.easing.fast (ease-out) and move (steep ease-out)
+- Icons - New webLinkIcon (Zest Free)
+- Visual - Chevrons on expand buttons, Disclosure and Tree sections turn over 0.15s (was 0.1s), and at once under reduced motion
+- Visual - A Dialog's close button shares a row with its title
+- Visual - A neutral StatusMessage in an empty ActionList is muted
+
+v0.2.3-dev.4:
+- New - ProgressBar, a determinate bar that fills the width it is given
+- Tabs - New isDisabled on a tab (looks unavailable, stays focusable, cannot be selected) and tooltip on a tab (hover, keyboard focus, touch tap of the selected or a disabled tab). Tabs now holds its own selection when uncontrolled
+- Tabs - New variant="joined" (tabs attached to a surface-raised bar, flared foot) and actions (controls at the right end of the strip)
+- Icons - New qrCodeIcon (Zest Free tile.svg and rss.svg, modified)
+- Icons - New gearIcon (Vidstack settings.svg) and menuVerticalIcon (Vidstack)
+
+v0.2.3-dev.3:
+- Icons - New downloadIcon (Vidstack)
+
+v0.2.3-dev.2:
+- Icons - New copyIcon (Zest Free)
+
+v0.2.3-dev.1:
+- New - SegmentedControl, MenuTrigger, DialogTrigger, MessageArea (stays usable and in the Tab cycle above an open Modal), Spinner, Toast and ActionList
+- New - refreshIcon, undoIcon (Zest Free reply.svg, modified) and arrowRightIcon
+- Tabs - New mountOnlySelected, variant="segmented" and fillHeight. The root now has class ui-tabs instead of react-aria-Tabs
+- Button - Accepts ref. New size="touch" (44px, a 44x44 square with icon) and fill (shares a flex row)
+- Select - New hideLabel keeps the label as the accessible name. TextField - New isDisabled
+- Dialog - New hasCloseButton. Modal - New size="sm" (340px)
+- StatusMessage - New flush drops the top margin
+- Menu - Opening a MenuTrigger with ArrowDown or ArrowUp focuses the first or last item
+- Tokens - New color.surface.media, size.font.display-sm (40), size.font.display-lg (64), size.control.touch (44), size.modal.width-sm (340)
+- Visual - A Select, TextField or FileTrigger outside a FieldList sits inline with no row padding, so a TextField directly in a Dialog is about 20px shorter. FieldList layouts are unchanged
+- Visual - A paragraph directly in a Dialog is 13px with an 8px gap, and a Dialog in a Popover gets its own padding and a 260px max width. Dialogs holding a Menu are unchanged
+- Visual - circledInfoIcon, circledExclamationIcon, warningIcon and squareChatIcon draw at their layout box (tight), so they are smaller beside text, in buttons and as MessageRow marks
+
 v0.2.2:
 - Stable release of the 0.2.2-dev line, same code as v0.2.2-dev.5. The entries below list the details
 - Breaking - undoIcon and redoIcon are removed (they were Zest Pro artwork)

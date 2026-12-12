@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { Button, Icon } from './index';
+import { Button, Icon, Tooltip, TooltipTrigger } from './index';
 import { menuHorizontalIcon } from './icons';
 
 const variants = ['secondary', 'primary', 'strong'] as const;
 const ghostSizes = ['sm', 'md'] as const;
-const sizes = ['md', 'sm', 'action'] as const;
+const sizes = ['md', 'sm', 'action', 'touch'] as const;
 
 function Row({ children }: { children: ReactNode }) {
     return <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}>{children}</div>;
@@ -64,12 +64,65 @@ function Ghost() {
     );
 }
 
+// A 360px phone box: two touch buttons share a row, then a 44px icon button beside a filling one.
+function Touch() {
+    return (
+        <div style={{ width: 360, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 8 }}>
+                <Button size="touch" fill>Cancel</Button>
+                <Button size="touch" fill variant="primary">Save changes</Button>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+                <Button size="touch" icon aria-label="More"><Icon icon={menuHorizontalIcon} /></Button>
+                <Button size="touch" variant="ghost" icon aria-label="More ghost"><Icon icon={menuHorizontalIcon} /></Button>
+                <Button size="touch" fill variant="strong">Fill beside icons</Button>
+            </div>
+        </div>
+    );
+}
+
+// Soft-disabled looks like the hard-disabled one but stays focusable and takes press and hover. Hover or focus the soft one for its tooltip.
+function SoftDisabled() {
+    return (
+        <>
+            {variants.map((variant) => (
+                <Row key={variant}>
+                    <Button variant={variant} isDisabled>{variant} hard</Button>
+                    <TooltipTrigger>
+                        <Button variant={variant} isSoftDisabled>{variant} soft</Button>
+                        <Tooltip>Needs the live tools</Tooltip>
+                    </TooltipTrigger>
+                </Row>
+            ))}
+        </>
+    );
+}
+
+// Warning outline keeps the button size. Hover and focus-visible are seen live (hover, then Tab). Primary and strong ignore it.
+function Warning() {
+    return (
+        <>
+            {(['secondary', 'ghost', 'primary'] as const).map((variant) => (
+                <Row key={variant}>
+                    <Button variant={variant} tone="warning">{variant} warning</Button>
+                    <Button variant={variant} tone="warning" isDisabled>Disabled</Button>
+                    <Button variant={variant} tone="warning" isSoftDisabled>Soft disabled</Button>
+                    <Button variant={variant}>No tone</Button>
+                </Row>
+            ))}
+        </>
+    );
+}
+
 export default {
     default: <Button>Default</Button>,
     primary: <Button variant="primary">Primary</Button>,
     disabled: <Button isDisabled>Disabled</Button>,
     'disabled variants': <DisabledVariants />,
     'long label': <div style={{ maxWidth: 200 }}><Button>A button label long enough that it has to wrap</Button></div>,
+    'soft disabled': <SoftDisabled />,
+    'warning tone': <Warning />,
     ghost: <Ghost />,
     matrix: <Matrix />,
+    'touch and fill': <Touch />,
 };

@@ -10,6 +10,7 @@ export default {
         </div>
     ),
     empty: <StatusMessage />,
+    flush: <StatusMessage flush>Flush status message.</StatusMessage>,
     // Modal text is 16px by default, so this must match the sizes above.
     'in a modal': (
         <Modal isOpen onOpenChange={() => {}}>

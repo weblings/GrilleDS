@@ -66,5 +66,65 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-11-25-square-chat-icon` | [log/2026-11-25-square-chat-icon.md](log/2026-11-25-square-chat-icon.md) | squareChatIcon |
 | `2026-11-25-square-chat-icon-padding` | [log/2026-11-25-square-chat-icon-padding.md](log/2026-11-25-square-chat-icon-padding.md) | squareChatIcon viewBox padding |
 | `2026-11-25-switch-motion` | [log/2026-11-25-switch-motion.md](log/2026-11-25-switch-motion.md) | Switch motion |
+| `2026-11-30-action-list` | [log/2026-11-30-action-list.md](log/2026-11-30-action-list.md) | ActionList |
+| `2026-11-30-button-ref` | [log/2026-11-30-button-ref.md](log/2026-11-30-button-ref.md) | Button ref |
+| `2026-11-30-button-touch-fill` | [log/2026-11-30-button-touch-fill.md](log/2026-11-30-button-touch-fill.md) | Button touch size and fill |
+| `2026-11-30-capture-tool-tokens` | [log/2026-11-30-capture-tool-tokens.md](log/2026-11-30-capture-tool-tokens.md) | Capture tool tokens |
+| `2026-11-30-dialog-close-button` | [log/2026-11-30-dialog-close-button.md](log/2026-11-30-dialog-close-button.md) | Dialog close button |
+| `2026-11-30-dialog-text-popover-padding` | [log/2026-11-30-dialog-text-popover-padding.md](log/2026-11-30-dialog-text-popover-padding.md) | Dialog body text and popover dialog padding |
+| `2026-11-30-menu-dialog-trigger` | [log/2026-11-30-menu-dialog-trigger.md](log/2026-11-30-menu-dialog-trigger.md) | MenuTrigger and DialogTrigger |
+| `2026-11-30-menu-keyboard-open` | [log/2026-11-30-menu-keyboard-open.md](log/2026-11-30-menu-keyboard-open.md) | Menu keyboard open from a trigger |
+| `2026-11-30-message-area` | [log/2026-11-30-message-area.md](log/2026-11-30-message-area.md) | MessageArea above a Modal |
+| `2026-11-30-modal-size` | [log/2026-11-30-modal-size.md](log/2026-11-30-modal-size.md) | Modal size |
+| `2026-11-30-refresh-undo-arrow-right-icons` | [log/2026-11-30-refresh-undo-arrow-right-icons.md](log/2026-11-30-refresh-undo-arrow-right-icons.md) | Refresh, undo and arrow-right icons |
+| `2026-11-30-segmented-control` | [log/2026-11-30-segmented-control.md](log/2026-11-30-segmented-control.md) | SegmentedControl |
+| `2026-11-30-select-hide-label` | [log/2026-11-30-select-hide-label.md](log/2026-11-30-select-hide-label.md) | Select hideLabel |
+| `2026-11-30-spinner` | [log/2026-11-30-spinner.md](log/2026-11-30-spinner.md) | Spinner |
+| `2026-11-30-standalone-fields` | [log/2026-11-30-standalone-fields.md](log/2026-11-30-standalone-fields.md) | Standalone fields |
+| `2026-11-30-status-message-flush` | [log/2026-11-30-status-message-flush.md](log/2026-11-30-status-message-flush.md) | StatusMessage flush |
+| `2026-11-30-tabs-mount-only-selected` | [log/2026-11-30-tabs-mount-only-selected.md](log/2026-11-30-tabs-mount-only-selected.md) | Tabs mountOnlySelected |
+| `2026-11-30-tabs-segmented-fill` | [log/2026-11-30-tabs-segmented-fill.md](log/2026-11-30-tabs-segmented-fill.md) | Tabs segmented variant and fill-height |
+| `2026-11-30-textfield-disabled` | [log/2026-11-30-textfield-disabled.md](log/2026-11-30-textfield-disabled.md) | TextField isDisabled |
+| `2026-11-30-toast` | [log/2026-11-30-toast.md](log/2026-11-30-toast.md) | Toast |
+| `2026-12-01-copy-icon` | [log/2026-12-01-copy-icon.md](log/2026-12-01-copy-icon.md) | copyIcon |
+| `2026-12-01-release-0-2-3-dev-1` | [log/2026-12-01-release-0-2-3-dev-1.md](log/2026-12-01-release-0-2-3-dev-1.md) | Release v0.2.3-dev.1: Splat32 capture tool components |
+| `2026-12-01-release-0-2-3-dev-2` | [log/2026-12-01-release-0-2-3-dev-2.md](log/2026-12-01-release-0-2-3-dev-2.md) | Release v0.2.3-dev.2: copyIcon |
+| `2026-12-01-zest-icons-tight` | [log/2026-12-01-zest-icons-tight.md](log/2026-12-01-zest-icons-tight.md) | Zest icons drawn at their layout box |
+| `2026-12-03-download-icon` | [log/2026-12-03-download-icon.md](log/2026-12-03-download-icon.md) | downloadIcon |
+| `2026-12-03-release-0-2-3-dev-3` | [log/2026-12-03-release-0-2-3-dev-3.md](log/2026-12-03-release-0-2-3-dev-3.md) | Release v0.2.3-dev.3: downloadIcon |
+| `2026-12-04-gear-menu-vertical-icons` | [log/2026-12-04-gear-menu-vertical-icons.md](log/2026-12-04-gear-menu-vertical-icons.md) | gearIcon and menuVerticalIcon |
+| `2026-12-04-progress-bar` | [log/2026-12-04-progress-bar.md](log/2026-12-04-progress-bar.md) | ProgressBar |
+| `2026-12-04-qr-code-icon` | [log/2026-12-04-qr-code-icon.md](log/2026-12-04-qr-code-icon.md) | qrCodeIcon |
+| `2026-12-04-release-0-2-3-dev-4` | [log/2026-12-04-release-0-2-3-dev-4.md](log/2026-12-04-release-0-2-3-dev-4.md) | Release v0.2.3-dev.4: Tabs, ProgressBar and three icons for Splat32 |
+| `2026-12-04-tabs-disabled-tooltip` | [log/2026-12-04-tabs-disabled-tooltip.md](log/2026-12-04-tabs-disabled-tooltip.md) | Tabs: disabled tab and tooltip per tab |
+| `2026-12-04-tabs-joined` | [log/2026-12-04-tabs-joined.md](log/2026-12-04-tabs-joined.md) | Tabs: joined look |
+| `2026-12-07-motion-and-splat32-tweaks` | [log/2026-12-07-motion-and-splat32-tweaks.md](log/2026-12-07-motion-and-splat32-tweaks.md) | Motion tokens and Splat32 tweaks |
+| `2026-12-07-release-0-2-3-dev-5` | [log/2026-12-07-release-0-2-3-dev-5.md](log/2026-12-07-release-0-2-3-dev-5.md) | Release v0.2.3-dev.5: motion tokens and Splat32 tweaks |
+| `2026-12-07-release-0-2-3-dev-6` | [log/2026-12-07-release-0-2-3-dev-6.md](log/2026-12-07-release-0-2-3-dev-6.md) | Release v0.2.3-dev.6: Tabs fill width and TabBar |
+| `2026-12-07-tabs-fill-width-and-bar` | [log/2026-12-07-tabs-fill-width-and-bar.md](log/2026-12-07-tabs-fill-width-and-bar.md) | Tabs: fill width and a bar with a dividing line |
+| `2026-12-08-button-soft-disabled` | [log/2026-12-08-button-soft-disabled.md](log/2026-12-08-button-soft-disabled.md) | Button: soft-disabled |
+| `2026-12-08-button-warning-tone` | [log/2026-12-08-button-warning-tone.md](log/2026-12-08-button-warning-tone.md) | Button: warning outline |
+| `2026-12-08-disclosure-title-accessory` | [log/2026-12-08-disclosure-title-accessory.md](log/2026-12-08-disclosure-title-accessory.md) | Disclosure: a control beside the title |
+| `2026-12-08-icons-repeat-on-and-live` | [log/2026-12-08-icons-repeat-on-and-live.md](log/2026-12-08-icons-repeat-on-and-live.md) | Icons: repeat-on and live |
+| `2026-12-08-message-row-warning` | [log/2026-12-08-message-row-warning.md](log/2026-12-08-message-row-warning.md) | MessageRow: warning tone |
+| `2026-12-08-release-0-2-3-dev-7` | [log/2026-12-08-release-0-2-3-dev-7.md](log/2026-12-08-release-0-2-3-dev-7.md) | Release v0.2.3-dev.7: Splat32 wave 4 components |
+| `2026-12-08-switch-row-and-description` | [log/2026-12-08-switch-row-and-description.md](log/2026-12-08-switch-row-and-description.md) | Switch: row layout and description line |
+| `2026-12-08-tabs-indicator` | [log/2026-12-08-tabs-indicator.md](log/2026-12-08-tabs-indicator.md) | Tabs: indicator dot |
+| `2026-12-09-card-buttons-and-small-fixes` | [log/2026-12-09-card-buttons-and-small-fixes.md](log/2026-12-09-card-buttons-and-small-fixes.md) | Card buttons, SegmentedControl fill, Disclosure heading, Spinner icon size |
+| `2026-12-09-card-header-action-small-icon` | [log/2026-12-09-card-header-action-small-icon.md](log/2026-12-09-card-header-action-small-icon.md) | Card, Header action, small icon button |
+| `2026-12-09-refresh-icon-viewbox` | [log/2026-12-09-refresh-icon-viewbox.md](log/2026-12-09-refresh-icon-viewbox.md) | Refresh icon viewBox |
+| `2026-12-09-revert-small-icon-sizing` | [log/2026-12-09-revert-small-icon-sizing.md](log/2026-12-09-revert-small-icon-sizing.md) | Revert small icon button sizing |
+| `2026-12-09-tabs-status-replaces-indicator` | [log/2026-12-09-tabs-status-replaces-indicator.md](log/2026-12-09-tabs-status-replaces-indicator.md) | Tabs: leading status replaces the indicator |
+| `2026-12-10-mic-icons` | [log/2026-12-10-mic-icons.md](log/2026-12-10-mic-icons.md) | micIcon and micOffIcon |
+| `2026-12-10-slider-format-value` | [log/2026-12-10-slider-format-value.md](log/2026-12-10-slider-format-value.md) | Slider: formatValue |
+| `2026-12-11-beads-canary-closes` | [log/2026-12-11-beads-canary-closes.md](log/2026-12-11-beads-canary-closes.md) | Canary closes recorded: claim race, conflict, offline queue, sync propagation |
+| `2026-12-11-beads-dolt-locked` | [log/2026-12-11-beads-dolt-locked.md](log/2026-12-11-beads-dolt-locked.md) | Beads Dolt sync locked on dev; trial beads closed |
+| `2026-12-11-beads-dolt-seed` | [log/2026-12-11-beads-dolt-seed.md](log/2026-12-11-beads-dolt-seed.md) | Beads Dolt remote seeded from Ember clone |
+| `2026-12-11-eye-no-eye-picture-in-picture-exit-icons` | [log/2026-12-11-eye-no-eye-picture-in-picture-exit-icons.md](log/2026-12-11-eye-no-eye-picture-in-picture-exit-icons.md) | eyeIcon, noEyeIcon and pictureInPictureExitIcon |
+| `2026-12-11-mute-volume-icons` | [log/2026-12-11-mute-volume-icons.md](log/2026-12-11-mute-volume-icons.md) | muteIcon, volumeLowIcon and volumeHighIcon |
+| `2026-12-11-release-0-2-3-dev-14` | [log/2026-12-11-release-0-2-3-dev-14.md](log/2026-12-11-release-0-2-3-dev-14.md) | Release v0.2.3-dev.14: Splat32 player wave |
+| `2026-12-11-slider-compact-hidden-label-output` | [log/2026-12-11-slider-compact-hidden-label-output.md](log/2026-12-11-slider-compact-hidden-label-output.md) | Slider hideLabel, hideOutput and compact |
+| `2026-12-11-tooltip-arrow-max-width` | [log/2026-12-11-tooltip-arrow-max-width.md](log/2026-12-11-tooltip-arrow-max-width.md) | Tooltip arrow and maxWidth |
+| `2026-12-11-tooltip-classname-quiet` | [log/2026-12-11-tooltip-classname-quiet.md](log/2026-12-11-tooltip-classname-quiet.md) | Tooltip className and isQuiet fade |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |

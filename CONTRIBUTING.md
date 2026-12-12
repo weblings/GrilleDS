@@ -7,27 +7,36 @@ around the code. Coding agents: the full rules are in [AGENTS.md](AGENTS.md).
 ## Tasks: beads, not TODO lists
 
 All task tracking goes through [`bd` (beads)](https://github.com/gastownhall/beads) — no
-markdown TODOs or checkboxes. Issues live in a local DB; `.beads/issues.jsonl` is the tracked
-export that carries them between clones over git.
+markdown TODOs or checkboxes. Issues live in a local Dolt DB replica and sync through the
+public Dolt remote (`refs/dolt/data` on this repo). Pin bd **1.4.0**; other versions must
+not touch the store. Reading needs no credential: a fresh clone bootstraps the full task
+graph from the public remote. Writing (claim/close/sync push) needs GitHub write access
+to this repo — contributors without it can still read everything, and propose task changes
+in a PR or issue for a maintainer to apply.
 
 ```sh
-bd bootstrap                # fresh clone with no local DB, before the first import
-bd import                   # after every git pull
+bd bootstrap                # fresh clone: clone the DB from the Dolt remote
+bd sync                     # pull + push task state (session start/end, after claim/close)
 bd ready                    # find available work
 bd show <id>                # details + dependencies before editing
-bd update <id> --claim      # claim work when starting
+bd update <id> --claim      # claim work, then bd sync and verify assignee is still you
 bd create --title="..." --description="..." --type=task|bug|feature --priority=2
 bd close <id> --reason="..."  # only when the work is actually complete
-bd export -o .beads/issues.jsonl   # immediately before git add-ing task state
+bd export -o .beads/issues.jsonl   # passive export, before git add-ing task state
 ```
 
-If a failed import left an empty DB, delete `.beads/embeddeddolt/` and retry. Never run
-`bd import --reinit-local`, never export with `--include-memories`/`--all` (`bd remember`
-notes are clone-local), and don't use `bd dolt push/pull`.
+Beads are a public record, including history and `bd remember` memories: never put
+secrets, tokens, or personal data in a bead. Never run `bd import --reinit-local`, never
+export with `--include-memories`/`--all` for staging, never `bd sync --sandbox` or force
+push. If `bd sync` exits 2 (merge conflict), stop and ask a maintainer — conflicts are
+resolved by an operator, never auto-resolved. Windows: embedded `bd sync` currently
+fails (Error 1105); use `scripts/bd-sync.ps1` there (needs bd 1.4.0 + standalone dolt
+2.6.0+; point it at them with `-BdBin`/`-DoltBin` or `BD_BIN`/`DOLT_BIN` env vars).
+Full protocol: [AGENTS.md](AGENTS.md).
 
 ## Version + changelog
 
-The version's single truth is `version` in `package.json` (currently `0.2.2`).
+The version's single truth is `version` in `package.json` (currently `0.2.3`).
 `CHANGELOG.txt` is hand-written, newest first, one `vX.Y.Z:` header per release with `- `
 bullets in consumer terms (what Aurora sees, not how it was built; prefix internal items
 with `Dev -`). Bump both together in a "Version X.Y.Z; ..." commit, only when asked.

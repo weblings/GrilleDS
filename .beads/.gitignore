@@ -64,6 +64,10 @@ dolt-pprof/
 # Backup data (auto-exported JSONL, local-only)
 backup/
 
+# Backup destination/state (machine-local paths, written by bd backup init)
+dolt-backup.json
+dolt-backup-state.json
+
 # Per-project environment file (Dolt connection config, GH#2520)
 .env
 
@@ -79,3 +83,8 @@ bd.db
 # They would override fork protection in .git/info/exclude.
 # Config files (metadata.json, config.yaml) are tracked by git by default
 # since no pattern above ignores them.
+
+# Added by bd (missing required patterns)
+dolt-server-config.yaml
+http_target.json
+http_local_metadata.json
