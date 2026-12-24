@@ -98,6 +98,20 @@ export default {
             ]} actions={<Button icon size="sm" variant="ghost" aria-label="Settings"><Icon icon={gearIcon} size="sm" /></Button>} />
         </div>
     ),
+    'live dot and badges': (
+        <Tabs label="Tabs" tabs={[
+            { id: 'a', label: 'Capture', live: true, content: panel('Capture panel.') },
+            { id: 'b', label: 'Library', badge: { count: 12, label: '12 exports' }, content: panel('Library panel.') },
+            { id: 'c', label: 'Activity', badge: { dot: true, label: 'Unread' }, content: panel('Activity panel.') },
+            { id: 'd', label: 'Settings', badge: { count: 0 }, content: panel('Settings panel.') },
+        ]} />
+    ),
+    'joined live dot and badge': (
+        <Tabs label="Tabs" variant="joined" tabs={[
+            { id: 'a', label: 'Capture', live: true, content: bar },
+            { id: 'b', label: 'Library', badge: { count: 3 }, content: bar },
+        ]} />
+    ),
     'mount only selected': (
         <Tabs label="Tabs" mountOnlySelected tabs={[
             { id: 'a', label: 'First', content: panel('First panel.') },

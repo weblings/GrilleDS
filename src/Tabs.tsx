@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 import type { IconData } from './icons';
 import { Tooltip } from './Tooltip';
+import { Badge, badgeLabel, badgeVisible, type BadgeSpec } from './Badge';
 import { Tab, TabList, TabPanel, Tabs as AriaTabs } from 'react-aria-components';
 
 export interface TabItem {
@@ -14,6 +15,10 @@ export interface TabItem {
     tooltip?: ReactNode;
     // A status mark before the label, such as a dot while something is live. The label is read after the tab name, e.g. "Capture, Live".
     status?: { icon: IconData; tone?: 'error' | 'warning'; label: string };
+    // Sugar for a leading red live dot, read as ", Live" after the tab name. A status mark wins if both are set.
+    live?: boolean;
+    // A count pill or dot after the label. A count of zero draws nothing.
+    badge?: BadgeSpec;
 }
 
 export interface TabsProps {
@@ -114,9 +119,14 @@ function TabButton({ item, isSelected }: { item: TabItem; isSelected: boolean })
         >
             {({ isFocusVisible }) => (
                 <>
-                    {item.status && <span className="ui-tab-status" data-tone={item.status.tone}><Icon icon={item.status.icon} size="sm" /></span>}
+                    {item.status
+                        ? <span className="ui-tab-status" data-tone={item.status.tone}><Icon icon={item.status.icon} size="sm" /></span>
+                        : item.live && <span className="ui-tab-live" aria-hidden="true" />}
                     {item.label}
-                    {item.status && <span className="ui-visually-hidden">, {item.status.label}</span>}
+                    {item.status
+                        ? <span className="ui-visually-hidden">, {item.status.label}</span>
+                        : item.live && <span className="ui-visually-hidden">, Live</span>}
+                    {badgeVisible(item.badge) && <><span className="ui-visually-hidden">, {badgeLabel(item.badge)}</span><Badge {...item.badge} className="ui-tab-badge" aria-hidden /></>}
                     <FocusMirror visible={isFocusVisible} onChange={setFocusVisible} />
                     {item.tooltip && <Tooltip triggerRef={anchor} isOpen={open}><span id={tipId}>{item.tooltip}</span></Tooltip>}
                 </>

@@ -58,3 +58,34 @@ describe('Button tone', () => {
         expect(screen.getByRole('button', { name: 'Plain' }).hasAttribute('data-tone')).toBe(false);
     });
 });
+
+describe('Button badge', () => {
+    it('overlays a count pill and joins its label to the accessible name', () => {
+        const { container } = render(<Button badge={{ count: 3, label: '3 unread' }}>Activity</Button>);
+        const b = screen.getByRole('button', { name: 'Activity, 3 unread' });
+        expect(b.hasAttribute('data-badge')).toBe(true);
+        const badge = container.querySelector('.ui-badge.ui-button-badge')!;
+        expect(badge.textContent).toContain('3');
+        expect(badge.getAttribute('data-tone')).toBe('error');
+    });
+
+    it('appends the badge words after an aria-label on an icon button', () => {
+        render(<Button icon aria-label="More" badge={{ dot: true, label: 'Unread' }}>+</Button>);
+        const b = screen.getByRole('button', { name: 'More, Unread' });
+        expect(b.querySelector('.ui-badge[data-dot]')).not.toBeNull();
+    });
+
+    it('caps the count, tones the badge, and draws nothing for zero', () => {
+        const { container, rerender } = render(<Button badge={{ count: 128, tone: 'warning' }}>Exports</Button>);
+        expect(container.querySelector('.ui-badge')!.textContent).toBe('99+');
+        expect(container.querySelector('.ui-badge')!.getAttribute('data-tone')).toBe('warning');
+        rerender(<Button badge={{ count: 0 }}>Exports</Button>);
+        expect(container.querySelector('.ui-badge')).toBeNull();
+        expect(screen.getByRole('button', { name: 'Exports' }).hasAttribute('data-badge')).toBe(false);
+    });
+
+    it('keeps render-prop children working with a badge', () => {
+        render(<Button badge={{ count: 2 }}>{({ isPressed }) => (isPressed ? 'Pressed' : 'Press')}</Button>);
+        expect(screen.getByRole('button', { name: /Press/ }).querySelector('.ui-badge')!.textContent).toBe('2');
+    });
+});

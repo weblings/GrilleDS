@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, Dialog, DialogTrigger, Icon, Menu, MenuTrigger, MenuItem, MenuSection, MenuSeparator, Popover, SubmenuItem } from './index';
-import { chevronDownIcon, dotIcon } from './icons';
+import { chevronDownIcon, dotIcon, downloadIcon, refreshIcon, xMarkIcon } from './icons';
 
 const noop = () => {};
 
@@ -205,6 +205,46 @@ function DialogTextFixture() {
     );
 }
 
+// A job menu nested inside a popover: the outer popover holds the job's details and a MenuTrigger for its
+// actions. Picking an action closes only the inner menu; the popover stays until Escape or an outside press.
+function NestedMenuFixture() {
+    const [status, setStatus] = useState('Queued');
+    const ref = useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(true);
+    return (
+        <div style={{ minHeight: 220 }}>
+            <Button ref={ref} aria-expanded={open} onPress={() => setOpen((o) => !o)}>Export job</Button>
+            <Popover isOpen={open} onOpenChange={setOpen} triggerRef={ref}>
+                <Dialog aria-label="Export job">
+                    <p>Status: {status}</p>
+                    <MenuTrigger trigger={<Button>Job actions <Icon icon={chevronDownIcon} size="sm" /></Button>}>
+                        <Menu aria-label="Job actions" onAction={(id) => setStatus(id === 'retry' ? 'Retrying' : id === 'download' ? 'Downloaded' : 'Deleted')}>
+                            <MenuItem id="retry" icon={refreshIcon}>Retry</MenuItem>
+                            <MenuItem id="download" icon={downloadIcon}>Download</MenuItem>
+                            <MenuSeparator />
+                            <MenuItem id="delete" icon={xMarkIcon} tone="danger">Delete job</MenuItem>
+                        </Menu>
+                    </MenuTrigger>
+                </Dialog>
+            </Popover>
+        </div>
+    );
+}
+
+// Icon and danger slots on plain rows, open from the start for the screenshot.
+function IconDangerFixture() {
+    return (
+        <div className="ui-popover" style={{ position: 'static', display: 'inline-block', minWidth: 180 }}>
+            <Menu aria-label="Job actions" autoFocus={false}>
+                <MenuItem id="retry" icon={refreshIcon}>Retry</MenuItem>
+                <MenuItem id="download" icon={downloadIcon} isDisabled>Download</MenuItem>
+                <MenuSeparator />
+                <MenuItem id="delete" icon={xMarkIcon} tone="danger">Delete job</MenuItem>
+            </Menu>
+        </div>
+    );
+}
+
 function DialogTriggerFixture() {
     return (
         <div style={{ minHeight: 160 }}>
@@ -230,4 +270,6 @@ export default {
     'Trigger toggles open popover': <TriggerToggleFixture />,
     MenuTrigger: <MenuTriggerFixture />,
     DialogTrigger: <DialogTriggerFixture />,
+    'Menu nested in popover': <NestedMenuFixture />,
+    'Menu icon and danger rows': <IconDangerFixture />,
 };

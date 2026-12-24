@@ -229,3 +229,39 @@ describe('Tabs status', () => {
         expect((await axe(container)).violations).toEqual([]);
     });
 });
+
+describe('Tabs live dot and badge', () => {
+    const withMarks = [
+        { id: 'a', label: 'Capture', live: true, content: <p>a</p> },
+        { id: 'b', label: 'Library', badge: { count: 12, label: '12 exports' }, content: <p>b</p> },
+        { id: 'c', label: 'Activity', badge: { dot: true, label: 'Unread' } as const, content: <p>c</p> },
+        { id: 'd', label: 'Settings', badge: { count: 0 }, content: <p>d</p> },
+    ];
+
+    it('draws a leading live dot and names the tab with it', () => {
+        const { container } = render(<Tabs label="T" tabs={withMarks} />);
+        const tab = screen.getByRole('tab', { name: 'Capture, Live' });
+        expect(tab.firstElementChild?.className).toBe('ui-tab-live');
+        expect(container.querySelectorAll('.ui-tab-live')).toHaveLength(1);
+    });
+
+    it('draws count and dot badges after the label and names the tab with them', async () => {
+        const { container } = render(<Tabs label="T" variant="joined" tabs={withMarks} />);
+        const library = screen.getByRole('tab', { name: 'Library, 12 exports' });
+        expect(library.querySelector('.ui-badge.ui-tab-badge')!.textContent).toContain('12');
+        const activity = screen.getByRole('tab', { name: 'Activity, Unread' });
+        expect(activity.querySelector('.ui-badge[data-dot]')).not.toBeNull();
+        // A zero count is no badge, and the tab keeps its plain name.
+        expect(screen.getByRole('tab', { name: 'Settings' }).querySelector('.ui-badge')).toBeNull();
+        expect(container.querySelectorAll('.ui-badge')).toHaveLength(2);
+        expect((await axe(container)).violations).toEqual([]);
+    });
+
+    it('lets a status mark win over the live dot', () => {
+        const tabs = [{ id: 'a', label: 'Capture', live: true, status: { icon: dotIcon, tone: 'warning' as const, label: 'Needs attention' }, content: <p>a</p> }];
+        const { container } = render(<Tabs label="T" tabs={tabs} />);
+        expect(screen.getByRole('tab', { name: 'Capture, Needs attention' })).toBeTruthy();
+        expect(container.querySelector('.ui-tab-live')).toBeNull();
+        expect(container.querySelector('.ui-tab-status')).not.toBeNull();
+    });
+});

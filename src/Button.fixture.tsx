@@ -125,4 +125,13 @@ export default {
     ghost: <Ghost />,
     matrix: <Matrix />,
     'touch and fill': <Touch />,
+    badge: (
+        <Row>
+            <Button badge={{ count: 3, label: '3 unread' }}>Activity</Button>
+            <Button variant="ghost" icon aria-label="More" badge={{ dot: true, label: 'Unread' }}>
+                <Icon icon={menuHorizontalIcon} />
+            </Button>
+            <Button badge={{ count: 128 }}>Exports</Button>
+        </Row>
+    ),
 };
