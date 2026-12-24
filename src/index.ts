@@ -33,5 +33,8 @@ export { RadioGroup, Radio, type RadioGroupProps, type RadioProps } from './Radi
 export { Toast, type ToastProps, type ToastTone, type ToastAutoHidePolicy } from './Toast';
 export { ActionList, ActionListItem, type ActionListProps, type ActionListItemProps } from './ActionList';
 export { FieldList, FieldNote } from './FieldList';
+export { Badge, LiveMark, StatePill, KindTag, UnseenDot, type BadgeProps, type LiveMarkProps, type StatePillProps, type StatePillState, type KindTagProps, type UnseenDotProps } from './Badge';
+export { MediaCard, type MediaCardProps } from './MediaCard';
+export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { mountIsland } from './mountIsland';
 import './styles/ui.css';

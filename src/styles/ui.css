@@ -61,6 +61,21 @@
   /* Soft-disabled stays focusable and takes press and hover, so only the look is disabled (hover and pressed fills are skipped above). */
   /* Warning outline is an inset shadow so the size does not change. Primary and strong ignore it. */
   .ui-button[data-tone="warning"]:is([data-variant="secondary"], [data-variant="ghost"]) { box-shadow: inset 0 0 0 1px var(--ui-color-text-warning); }
+  /* Pill shape: fully rounded action/state pills. Fixed heights at lg/xl; icon pills are circles. */
+  .ui-button[data-shape="pill"] { border-radius: var(--ui-size-radius-pill); padding-inline: var(--ui-size-space-xl); }
+  .ui-button[data-size="lg"] { height: var(--ui-size-button-height-lg); padding-block: 0; font-size: var(--ui-size-font-sm); }
+  .ui-button[data-size="xl"] { height: var(--ui-size-button-height-xl); padding-block: 0; font-size: var(--ui-size-font-sm); }
+  /* Square toggles: lg icon is the 32px square, xl icon matches its 38px height. */
+  .ui-button[data-icon][data-size="lg"] { width: var(--ui-size-button-icon-size-lg); height: var(--ui-size-button-icon-size-lg); padding: 0; }
+  .ui-button[data-icon][data-size="xl"] { width: var(--ui-size-button-height-xl); height: var(--ui-size-button-height-xl); padding: 0; }
+  /* Toggle on (aria-pressed): filled, so on reads at a glance next to off. Momentary press darkens further. */
+  .ui-button[aria-pressed="true"] { background: var(--ui-color-primary-bg); color: var(--ui-color-text-on-primary); }
+  .ui-button[aria-pressed="true"][data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-primary-bg-hover); }
+  .ui-button[aria-pressed="true"][data-pressed]:not([data-soft-disabled]) { background: var(--ui-color-primary-bg-active); }
+  .ui-button[data-variant="primary"][aria-pressed="true"] { background: var(--ui-color-primary-bg-active); }
+  .ui-button[data-variant="strong"][aria-pressed="true"] { background: var(--ui-color-strong-bg-active); color: var(--ui-color-text-on-primary); }
+  .ui-button[data-variant="ghost"][aria-pressed="true"] { background: var(--ui-color-control-bg); color: var(--ui-color-text-default); }
+  .ui-button[data-variant="ghost"][aria-pressed="true"][data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-control-bg-hover); }
 
   /* The glyph is drawn larger than its layout box: the margin pulls the overhang back in, so Vidstack's 32 grid
      and Zest's 24 grid (both padded) read at the same weight as text. Layout size is --ui-size-icon; glyph is that plus 2x overhang. */
@@ -677,4 +692,96 @@
     content: ""; position: absolute; top: 0; height: 3px; background: var(--ui-color-surface-raised);
     left: calc(-1 * var(--ui-tab-panel-bleed, 0px)); right: calc(-1 * var(--ui-tab-panel-bleed, 0px));
   }
+
+  /* Badge family: non-interactive pills. Scrim sits on media, outline is a state on a plain surface. */
+  .ui-badge {
+    display: inline-flex; align-items: center; gap: var(--ui-size-space-sm); flex: none;
+    padding: var(--ui-size-space-xs) var(--ui-size-space-lg); border-radius: var(--ui-size-radius-pill);
+    font-size: var(--ui-size-font-xs); line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .ui-badge[data-variant="scrim"], .ui-badge[data-variant="live"] { background: var(--ui-color-scrim-bg); color: var(--ui-color-text-default); }
+  .ui-badge[data-variant="outline"] {
+    background: transparent; color: var(--ui-color-text-secondary);
+    box-shadow: inset 0 0 0 1px var(--ui-color-border-default);
+  }
+  .ui-live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ui-color-text-error); }
+  .ui-live-mark[data-variant="bare"] { display: inline-flex; align-items: center; gap: var(--ui-size-space-sm); }
+  .ui-state-pill .ui-spinner { width: 12px; height: 12px; border-width: 2px; }
+  .ui-state-pill-ring {
+    flex: none; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--ui-color-border-default);
+  }
+  .ui-kind-tag {
+    display: inline-flex; align-items: center; flex: none; padding: 2px var(--ui-size-space-sm);
+    border-radius: var(--ui-size-radius-xs); font-size: var(--ui-size-font-xs); line-height: 1.35; white-space: nowrap;
+  }
+  .ui-kind-tag[data-variant="outline"] { color: var(--ui-color-text-muted); box-shadow: inset 0 0 0 1px var(--ui-color-border-default); }
+  .ui-kind-tag[data-variant="scrim"] { background: var(--ui-color-scrim-bg); color: var(--ui-color-text-secondary); }
+  .ui-unseen-dot {
+    display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ui-color-primary-bg); vertical-align: middle;
+  }
+
+  /* Media card: cover, overlay badges, title/date/meta, overflow at the right of the text. */
+  .ui-media-card { display: flex; flex-direction: column; gap: var(--ui-size-space-md); min-width: 0; }
+  .ui-media-card-cover {
+    position: relative; overflow: hidden; border-radius: var(--ui-size-radius-md);
+    background: var(--ui-color-surface-media);
+  }
+  /* Inset ring as a pseudo-element: an outline on the cover paints under the media and action. */
+  .ui-media-card[data-selected] .ui-media-card-cover::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 var(--ui-size-focus-ring-width) var(--ui-color-primary-bg);
+  }
+  .ui-media-card-media { position: absolute; inset: 0; }
+  .ui-media-card-media > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ui-media-card-action {
+    position: absolute; inset: 0; padding: 0; border: none; background: transparent; cursor: pointer;
+  }
+  .ui-media-card-action[data-hovered] { background: color-mix(in srgb, var(--ui-color-scrim-bg) 35%, transparent); }
+  .ui-media-card-action[data-pressed] { background: color-mix(in srgb, var(--ui-color-scrim-bg) 60%, transparent); }
+  .ui-media-card-action[data-disabled] { cursor: not-allowed; }
+  /* Inset ring: the cover clips its overflow. */
+  .ui-media-card-action[data-focus-visible] {
+    outline: var(--ui-size-focus-ring-width) solid var(--ui-color-focus-ring);
+    outline-offset: calc(-1 * var(--ui-size-focus-ring-width));
+  }
+  .ui-media-card-overlay {
+    position: absolute; display: flex; align-items: center; gap: var(--ui-size-space-sm); pointer-events: none;
+  }
+  .ui-media-card-overlay[data-position="top"] { top: var(--ui-size-space-md); left: var(--ui-size-space-md); }
+  .ui-media-card-overlay[data-position="bottom"] { right: var(--ui-size-space-md); bottom: var(--ui-size-space-md); }
+  .ui-media-card-body { display: flex; align-items: flex-start; gap: var(--ui-size-space-sm); min-width: 0; }
+  .ui-media-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ui-media-card-title {
+    font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-semibold); line-height: 1.35;
+    color: var(--ui-color-text-default); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ui-media-card-date, .ui-media-card-meta {
+    font-size: var(--ui-size-font-xs); line-height: 1.35; color: var(--ui-color-text-muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ui-media-card-meta { color: var(--ui-color-text-secondary); }
+  /* Centres a 24px overflow button on the title line instead of growing the text block. */
+  .ui-media-card-overflow { flex: none; display: flex; margin-top: -3px; margin-right: calc(-1 * var(--ui-size-space-xs)); }
+
+  /* Split pane: the separator is an 8px hit area with a hairline through its centre. */
+  .ui-split-pane { display: flex; height: 100%; min-height: 0; min-width: 0; }
+  .ui-split-pane[data-orientation="vertical"] { flex-direction: column; }
+  .ui-split-pane-pane { flex: 1 1 0; min-width: 0; min-height: 0; overflow: auto; }
+  .ui-split-pane-separator {
+    position: relative; flex: none; width: 8px; cursor: col-resize; touch-action: none; outline: none;
+  }
+  .ui-split-pane-separator::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; translate: -50% 0;
+    background: var(--ui-color-border-default);
+  }
+  .ui-split-pane[data-orientation="vertical"] .ui-split-pane-separator { width: auto; height: 8px; cursor: row-resize; }
+  .ui-split-pane[data-orientation="vertical"] .ui-split-pane-separator::before {
+    top: 50%; right: 0; bottom: auto; left: 0; width: auto; height: 1px; translate: 0 -50%;
+  }
+  .ui-split-pane-separator:hover::before, .ui-split-pane-separator[data-dragging]::before { background: var(--ui-color-control-bg-active); }
+  .ui-split-pane-separator[data-dragging]::before { width: 2px; }
+  .ui-split-pane[data-orientation="vertical"] .ui-split-pane-separator[data-dragging]::before { width: auto; height: 2px; }
+  .ui-split-pane-separator:focus-visible { outline: var(--ui-size-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: calc(-1 * var(--ui-size-focus-ring-width)); }
 }

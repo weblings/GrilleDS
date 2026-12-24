@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Button, Icon, Tooltip, TooltipTrigger } from './index';
-import { menuHorizontalIcon } from './icons';
+import { menuHorizontalIcon, pauseIcon, playIcon, repeatOnIcon } from './icons';
 
 const variants = ['secondary', 'primary', 'strong'] as const;
 const ghostSizes = ['sm', 'md'] as const;
@@ -114,6 +114,36 @@ function Warning() {
     );
 }
 
+// Pill actions at the desktop (lg, 36px) and xl (38px) heights, beside the 32px square toggle.
+// Filled primary pills are actions; the toggle flips its pressed fill when clicked.
+function Pills() {
+    const [loop, setLoop] = useState(true);
+    const [muted, setMuted] = useState(false);
+    return (
+        <>
+            <Row>
+                <Button shape="pill" size="lg" variant="primary"><Icon icon={playIcon} />Play</Button>
+                <Button shape="pill" size="lg">Render &amp; play</Button>
+                <Button shape="pill" size="lg" icon aria-label="Loop" isPressed={loop} onPressedChange={setLoop}><Icon icon={repeatOnIcon} /></Button>
+                <Button shape="pill" size="lg" icon aria-label="Pause" isPressed={muted} onPressedChange={setMuted}><Icon icon={pauseIcon} /></Button>
+            </Row>
+            <Row>
+                <Button shape="pill" size="xl" variant="primary">Play</Button>
+                <Button shape="pill" size="xl" isPressed>Pressed</Button>
+                <Button shape="pill" size="xl" aria-pressed="false">Not pressed</Button>
+                <Button shape="pill" size="xl" variant="ghost" isPressed>Ghost pressed</Button>
+                <Button shape="pill" size="xl" isDisabled>Disabled</Button>
+            </Row>
+            <Row>
+                <Button shape="pill" size="md">md pill</Button>
+                <Button shape="pill" size="sm">sm pill</Button>
+                <Button size="lg">lg square corners</Button>
+                <Button size="xl" icon aria-label="More"><Icon icon={menuHorizontalIcon} /></Button>
+            </Row>
+        </>
+    );
+}
+
 export default {
     default: <Button>Default</Button>,
     primary: <Button variant="primary">Primary</Button>,
@@ -125,4 +155,5 @@ export default {
     ghost: <Ghost />,
     matrix: <Matrix />,
     'touch and fill': <Touch />,
+    'pill and toggle': <Pills />,
 };
