@@ -44,6 +44,10 @@ stable API.
 | `./ui.css` | Component skin |
 | `./fonts.css` | Inter 400, 600 and 700 |
 | `./icons/<name>.svg` | Each icon as a plain SVG, for pages without React |
+| `./xr` | XR tokens and filled icons together, no React |
+| `./xr/tokens` / `./xr/tokens.json` | Tokens as plain values: dimensions as px numbers, durations as ms |
+| `./xr/icons` / `./xr/icons.json` | Every icon's filled paths and viewBox, keyed by kebab name |
+| `./xr/icons/<name>-filled.svg` | Each icon as a filled-path SVG, for renderers without stroke support |
 
 ### CSS layers
 
@@ -70,6 +74,25 @@ A menu row takes `tooltip` instead: `<MenuItem id="x" tooltip={title} tooltipOnl
 opens on hover and when the row is reached with the arrow keys, adds no focusable element, and with
 `tooltipOnlyWhenTruncated` shows only when the label is cut off. A submenu row hides it while its
 flyout is open. `description` is screen-reader text only and never shows a tooltip by itself.
+
+An explanation that touch users must reach takes `InfoTooltip` instead: an info button that shows its
+content on hover and keyboard focus, and pins it open on tap or click until a second press, an outside
+press, or Escape. `<InfoTooltip label="About export quality">Detailed renders every frame.</InfoTooltip>`
+
+### Badges and live dots
+
+`Button` and a tab take a `badge`: `{ count: 3, label: '3 unread' }` for a count pill (capped at
+`99+`, zero draws nothing) or `{ dot: true, label: 'Unread' }` for a dot. On a button it overlays the
+top-end corner; on a tab it sits after the label. The label (or count) joins the accessible name. A
+tab also takes `live` for a leading red dot, read as ", Live". `Badge` renders the same pill or dot
+standalone.
+
+### Menus in popovers
+
+A `MenuTrigger` may nest inside a `Popover` or `DialogTrigger` — a job-actions menu inside a details
+popover. Picking an action closes only the inner menu; the outer popover stays until Escape or an
+outside press, and Escape closes one level at a time. `MenuItem` and `SubmenuItem` take an `icon`
+(leading slot; give every row one or none) and `tone="danger"` for destructive rows.
 
 ### Long submenus
 
@@ -107,6 +130,15 @@ the `<svg>` inline:
 
 The files draw at the glyph's own box. `Icon` draws 4px past the layout box on each side
 (`--ui-size-icon-overhang`); a page that wants the same optical size should do likewise.
+
+### XR (spatial) consumers
+
+`./xr/tokens` gives every token as a plain value — dimensions as px numbers, durations as
+milliseconds, references resolved — so a spatial panel never parses CSS. `./xr/icons` gives every
+icon as filled paths (stroked artwork converted at build time; `fillOnly: false` marks one that still
+needs stroke support), and `./xr/icons/<name>-filled.svg` the same as files. Icons are enumerated
+from the package exports, so new icons appear on the next build. Geometry and state rules for
+porting components to a ray-driven panel are in `docs/xr-reference.md`.
 
 ## Develop
 

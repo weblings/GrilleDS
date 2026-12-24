@@ -128,3 +128,4 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-11-tooltip-classname-quiet` | [log/2026-12-11-tooltip-classname-quiet.md](log/2026-12-11-tooltip-classname-quiet.md) | Tooltip className and isQuiet fade |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
+| `xr-reference` | [xr-reference.md](xr-reference.md) | XR reference: geometry and states |

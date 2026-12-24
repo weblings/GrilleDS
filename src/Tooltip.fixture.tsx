@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Button, Tooltip, TooltipTrigger } from './index';
+import { Button, InfoTooltip, Tooltip, TooltipTrigger } from './index';
 
 // The box is not focusable and has no trigger: the owner opens the tooltip.
 function StandaloneFixture() {
@@ -26,6 +26,27 @@ function QuietFixture() {
     );
 }
 
+// Hover, Tab to it, or tap/click to pin the explanation open; a second press, an outside press or Escape closes it.
+function InfoFixture() {
+    return (
+        <div style={{ padding: 48, display: 'grid', gap: 16, justifyItems: 'start' }}>
+            <span>
+                Export quality{' '}
+                <InfoTooltip label="About export quality">
+                    Detailed renders every frame. Balanced and Fast trade detail for speed.
+                </InfoTooltip>
+            </span>
+            <span>
+                Live recording{' '}
+                <InfoTooltip label="About live recording" placement="right" size="md" showArrow>
+                    <p>Records while you capture.</p>
+                    <p>Tap the info button again to close this.</p>
+                </InfoTooltip>
+            </span>
+        </div>
+    );
+}
+
 export default {
     default: (
         <div style={{ padding: 48 }}>
@@ -48,6 +69,7 @@ export default {
     ),
     'standalone (isOpen)': <StandaloneFixture />,
     'quiet (fade)': <QuietFixture />,
+    'info (hover, focus, tap)': <InfoFixture />,
     'arrow and max-width': (
         <div style={{ padding: 48 }}>
             <TooltipTrigger delay={0}>

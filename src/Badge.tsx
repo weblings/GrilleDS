@@ -3,22 +3,83 @@ import { Icon } from './Icon';
 import { pauseIcon, type IconData } from './icons';
 import { Spinner } from './Spinner';
 
-export interface BadgeProps {
+export type BadgeTone = 'error' | 'warning' | 'neutral';
+
+// A count pill, or a plain dot. A dot carries no number, so it must be named for screen readers;
+// a count is read as the number unless label says what it counts (e.g. "3 unread").
+export type BadgeSpec =
+    | { count: number; dot?: false; tone?: BadgeTone; label?: string; max?: number }
+    | { dot: true; count?: undefined; tone?: BadgeTone; label: string; max?: undefined };
+
+interface LabelBadgeProps {
     /**
      * 'scrim' sits on media (a duration over a cover): dark scrim fill, light text.
      * 'outline' is a thin-outline pill on a plain surface, for states rather than actions.
-     * 'live' is the scrim pill carrying a LiveMark, for a live cover.
+     * 'live' is the scrim pill carrying a red live dot, for a live cover.
      */
     variant?: 'scrim' | 'outline' | 'live';
     /** Optional leading glyph, drawn at the small icon size. */
     icon?: IconData;
     children: ReactNode;
+    count?: undefined;
+    dot?: undefined;
 }
 
-/** Small non-interactive pill label. A duration is just children: `<Badge>0:42</Badge>`. */
-export function Badge({ variant = 'scrim', icon, children }: BadgeProps) {
+type CountBadgeProps = BadgeSpec & {
+    children?: undefined;
+    variant?: undefined;
+    icon?: undefined;
+};
+
+export type BadgeProps = (LabelBadgeProps | CountBadgeProps) & {
+    // Extra class after ui-badge, for placement by the owning component (Button overlays it, Tabs inlines it).
+    className?: string;
+    // The owner already put the badge's words in its own accessible name (Button and Tabs do), so the badge
+    // itself is decorative. Without it, the label is read where the badge sits.
+    'aria-hidden'?: boolean;
+};
+
+// Whether a badge spec draws anything: a count of zero (or less) is no badge at all.
+export function badgeVisible(badge: BadgeSpec | undefined): badge is BadgeSpec {
+    return !!badge && (badge.dot === true || badge.count > 0);
+}
+
+// The words a badge adds to its owner's accessible name.
+export function badgeLabel(badge: BadgeSpec): string {
+    return badge.label ?? String(badge.count);
+}
+
+/**
+ * Small non-interactive pill. With children it is a label (a duration is just children:
+ * `<Badge>0:42</Badge>`); with count/dot it is the count pill or dot a Button or Tab carries.
+ */
+export function Badge(props: BadgeProps) {
+    const { className, 'aria-hidden': ariaHidden } = props;
+    const cls = `ui-badge${className ? ` ${className}` : ''}`;
+    if (props.count !== undefined || props.dot) {
+        const badge = props as BadgeSpec;
+        if (!badgeVisible(badge)) return null;
+        const tone = badge.tone ?? 'error';
+        if (badge.dot) {
+            return (
+                <span className={cls} data-dot="" data-tone={tone} aria-hidden={ariaHidden || undefined}>
+                    <span className="ui-visually-hidden">{badge.label}</span>
+                </span>
+            );
+        }
+        const max = badge.max ?? 99;
+        const text = badge.count > max ? `${max}+` : String(badge.count);
+        return (
+            <span className={cls} data-count="" data-tone={tone} aria-hidden={ariaHidden || undefined}>
+                {badge.label
+                    ? <><span aria-hidden="true">{text}</span><span className="ui-visually-hidden">{badge.label}</span></>
+                    : text}
+            </span>
+        );
+    }
+    const { variant = 'scrim', icon, children } = props;
     return (
-        <span className="ui-badge" data-variant={variant}>
+        <span className={cls} data-variant={variant} aria-hidden={ariaHidden || undefined}>
             {variant === 'live' ? <span className="ui-live-dot" aria-hidden="true" /> : null}
             {icon ? <Icon icon={icon} size="sm" /> : null}
             {children}
