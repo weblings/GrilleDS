@@ -31,5 +31,8 @@ export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { Toast, type ToastProps } from './Toast';
 export { ActionList, ActionListItem, type ActionListProps, type ActionListItemProps } from './ActionList';
 export { FieldList, FieldNote } from './FieldList';
+export { Badge, LiveMark, StatePill, KindTag, UnseenDot, type BadgeProps, type LiveMarkProps, type StatePillProps, type StatePillState, type KindTagProps, type UnseenDotProps } from './Badge';
+export { MediaCard, type MediaCardProps } from './MediaCard';
+export { SplitPane, type SplitPaneProps } from './SplitPane';
 export { mountIsland } from './mountIsland';
 import './styles/ui.css';
