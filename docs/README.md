@@ -13,7 +13,8 @@ Map of what's here. Filing rules for lessons live in `lessons/README.md`; the ru
   rules.
 - **`log/`** — append-only, dated record of closed/paused milestones. See `log/INDEX.md`.
 - **Root** — evergreen reference docs that fit no bucket above. Kept intentionally small; if root
-  accumulates files, split into `planning/` + `archive/`.
+  accumulates files, split into `planning/` + `archive/`. Currently [[xr-reference]], the geometry
+  and state spec for spatial (XR) ports.
 
 ## Citing other docs: the `Id:`/`[[id]]` convention
 

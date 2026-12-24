@@ -8,6 +8,7 @@
   .ui-select-trigger[data-focus-visible],
   .ui-slider-thumb[data-focus-visible],
   .ui-switch[data-focus-visible] .ui-switch-track,
+  .ui-radio[data-focus-visible],
   .ui-disclosure-trigger[data-focus-visible],
   .ui-tree-section-item[data-focus-visible] > .ui-tree-section,
   .ui-tree-card-item[data-focus-visible] > .ui-tree-card,
@@ -60,6 +61,37 @@
   /* Soft-disabled stays focusable and takes press and hover, so only the look is disabled (hover and pressed fills are skipped above). */
   /* Warning outline is an inset shadow so the size does not change. Primary and strong ignore it. */
   .ui-button[data-tone="warning"]:is([data-variant="secondary"], [data-variant="ghost"]) { box-shadow: inset 0 0 0 1px var(--ui-color-text-warning); }
+  /* Pill shape: fully rounded action/state pills. Fixed heights at lg/xl; icon pills are circles. */
+  .ui-button[data-shape="pill"] { border-radius: var(--ui-size-radius-pill); padding-inline: var(--ui-size-space-xl); }
+  .ui-button[data-size="lg"] { height: var(--ui-size-button-height-lg); padding-block: 0; font-size: var(--ui-size-font-sm); }
+  .ui-button[data-size="xl"] { height: var(--ui-size-button-height-xl); padding-block: 0; font-size: var(--ui-size-font-sm); }
+  /* Square toggles: lg icon is the 32px square, xl icon matches its 38px height. */
+  .ui-button[data-icon][data-size="lg"] { width: var(--ui-size-button-icon-size-lg); height: var(--ui-size-button-icon-size-lg); padding: 0; }
+  .ui-button[data-icon][data-size="xl"] { width: var(--ui-size-button-height-xl); height: var(--ui-size-button-height-xl); padding: 0; }
+  /* Toggle on (aria-pressed): filled, so on reads at a glance next to off. Momentary press darkens further. */
+  .ui-button[aria-pressed="true"] { background: var(--ui-color-primary-bg); color: var(--ui-color-text-on-primary); }
+  .ui-button[aria-pressed="true"][data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-primary-bg-hover); }
+  .ui-button[aria-pressed="true"][data-pressed]:not([data-soft-disabled]) { background: var(--ui-color-primary-bg-active); }
+  .ui-button[data-variant="primary"][aria-pressed="true"] { background: var(--ui-color-primary-bg-active); }
+  .ui-button[data-variant="strong"][aria-pressed="true"] { background: var(--ui-color-strong-bg-active); color: var(--ui-color-text-on-primary); }
+  .ui-button[data-variant="ghost"][aria-pressed="true"] { background: var(--ui-color-control-bg); color: var(--ui-color-text-default); }
+  .ui-button[data-variant="ghost"][aria-pressed="true"][data-hovered]:not([data-soft-disabled]) { background: var(--ui-color-control-bg-hover); }
+  /* Count badge: a count pill (16px tall, at least as wide) or an 8px dot, in the error colour unless toned.
+     Scoped by data-count/data-dot so the label Badge pill further down keeps its own geometry. */
+  .ui-badge[data-count], .ui-badge[data-dot] {
+    display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+    min-width: var(--ui-size-space-xl); height: var(--ui-size-space-xl); padding: 0 var(--ui-size-space-xs);
+    border-radius: var(--ui-size-radius-pill);
+    background: var(--ui-color-text-error); color: var(--ui-color-text-on-primary);
+    font-size: var(--ui-size-font-xs); font-weight: var(--ui-font-weight-semibold); line-height: 1;
+  }
+  .ui-badge[data-tone="warning"] { background: var(--ui-color-text-warning); }
+  .ui-badge[data-tone="neutral"] { background: var(--ui-color-control-bg-hover); color: var(--ui-color-text-default); }
+  .ui-badge[data-dot] { min-width: 0; width: var(--ui-size-space-md); height: var(--ui-size-space-md); padding: 0; border-radius: 50%; }
+  /* On a button the badge overlays the top-end corner, overhanging it; it never takes the press. */
+  .ui-button[data-badge] { position: relative; }
+  .ui-button-badge { position: absolute; top: 0; inset-inline-end: 0; translate: 35% -35%; pointer-events: none; }
+  [dir="rtl"] .ui-button-badge { translate: -35% -35%; }
 
   /* The glyph is drawn larger than its layout box: the margin pulls the overhang back in, so Vidstack's 32 grid
      and Zest's 24 grid (both padded) read at the same weight as text. Layout size is --ui-size-icon; glyph is that plus 2x overhang. */
@@ -257,9 +289,16 @@
   }
   .ui-menu-item-submenu { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-size-space-lg); }
   .ui-menu-item-submenu[data-open] { background: var(--ui-color-popup-bg-hover); }
-  .ui-menu-item:has(> .ui-menu-check) { display: flex; align-items: center; }
+  .ui-menu-item:has(> .ui-menu-check, > .ui-menu-item-icon) { display: flex; align-items: center; }
   .ui-menu-check { display: inline-flex; flex: none; width: var(--ui-size-icon-sm); margin-right: var(--ui-size-space-md); }
-  .ui-menu-item-body { min-width: 0; }
+  /* Leading icon slot: a fixed box so labels align down the menu; the glyph is muted unless the row is danger. */
+  .ui-menu-item-icon {
+    display: inline-flex; flex: none; align-items: center; justify-content: center;
+    width: var(--ui-size-icon); margin-right: var(--ui-size-space-md); color: var(--ui-color-text-muted);
+  }
+  .ui-menu-item[data-tone="danger"]:not([data-disabled]) { color: var(--ui-color-text-error); }
+  .ui-menu-item[data-tone="danger"]:not([data-disabled]) .ui-menu-item-icon { color: inherit; }
+  .ui-menu-item-body { flex: 1; min-width: 0; }
   .ui-menu-chevron { color: var(--ui-color-text-disabled); }
   .ui-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ui-menu-item[data-focused] { background: var(--ui-color-popup-bg-hover); }
@@ -290,13 +329,40 @@
   .ui-option[data-focused] { background: var(--ui-color-popup-bg-hover); }
   .ui-option { border-radius: var(--ui-size-radius-sm); }
   .ui-option[data-selected] { font-weight: var(--ui-font-weight-semibold); }
+  .ui-option[data-disabled] { color: var(--ui-color-text-disabled); cursor: not-allowed; }
+  /* An option with an icon or a description: mark, then label over muted description. */
+  .ui-option[data-rich] { display: flex; align-items: center; gap: var(--ui-size-space-lg); }
+  .ui-option-icon { display: flex; flex: none; color: var(--ui-color-text-secondary); }
+  .ui-option[data-disabled] .ui-option-icon { color: inherit; }
+  .ui-option-body { display: flex; flex-direction: column; min-width: 0; }
+  .ui-option-description { color: var(--ui-color-text-muted); font-size: var(--ui-size-font-xs); font-weight: var(--ui-font-weight-regular); line-height: 1.5; }
 
   .ui-autocomplete { display: flex; flex-direction: column; }
   .ui-search-field { grid-template-columns: max-content 1fr; }
   .ui-search-field .ui-text-input::-webkit-search-cancel-button { display: none; }
+  /* The input and its clear button share a wrapper so the button can sit inside the field's right end. */
+  .ui-search-control { position: relative; display: inline-flex; justify-self: start; min-width: 0; }
+  .ui-search-field[data-clearable] .ui-text-input { padding-right: calc(var(--ui-size-space-2xl) + var(--ui-size-space-sm)); }
+  .ui-search-control > [data-search-clear] { position: absolute; right: var(--ui-size-space-xs); top: 50%; translate: 0 -50%; }
+  /* React Aria marks the field data-empty; the clear button only shows while there is text to clear. */
+  .ui-search-field[data-empty] [data-search-clear] { display: none; }
+  /* Compact header field: no visible label, no row padding, fills its container. */
+  .ui-search-field[data-label-hidden] { display: block; padding: 0; position: relative; }
+  .ui-search-field[data-label-hidden] > .ui-field-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .ui-search-field[data-label-hidden] .ui-search-control { display: flex; }
+  .ui-search-field[data-label-hidden] .ui-text-input { flex: 1 1 auto; min-width: 0; }
+  /* Expanded collapsible search: the field takes the row, Cancel sits at its right. */
+  .ui-search-expanded { display: flex; align-items: center; gap: var(--ui-size-space-sm); }
+  .ui-search-expanded .ui-search-field { flex: 1 1 auto; min-width: 0; }
+  .ui-search-expanded .ui-search-control { display: flex; }
+  .ui-search-expanded .ui-text-input { flex: 1 1 auto; min-width: 0; }
+  .ui-search-expanded > .ui-button { flex: none; }
   /* The input's size=40 gives it an intrinsic width; inside an Autocomplete the field fills its container instead. */
   .ui-autocomplete .ui-search-field { grid-template-columns: max-content minmax(0, 1fr); }
-  .ui-autocomplete .ui-search-field .ui-text-input { justify-self: stretch; min-width: 0; }
+  .ui-autocomplete .ui-search-control { display: flex; justify-self: stretch; }
+  .ui-autocomplete .ui-search-field .ui-text-input { flex: 1 1 auto; min-width: 0; }
   .ui-section-header {
     padding: var(--ui-size-space-sm) var(--ui-size-control-pad-x);
     color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-semibold);
@@ -360,6 +426,37 @@
     .ui-switch-knob { transition: transform 0.2s; }
   }
   .ui-slider-output { font-size: var(--ui-size-font-xs); color: var(--ui-color-text-secondary); }
+
+  /* Single-choice rows, ~40px tall: radio mark, name with an optional tag, detail/reason under it. */
+  .ui-radio-group { display: flex; flex-direction: column; }
+  .ui-radio-group-label { padding-right: 0; margin-bottom: var(--ui-size-space-sm); }
+  .ui-radio {
+    display: flex; align-items: center; gap: var(--ui-size-space-lg);
+    min-height: 40px; box-sizing: border-box;
+    padding: var(--ui-size-space-sm) var(--ui-size-space-md);
+    border-radius: var(--ui-size-radius-md);
+    color: var(--ui-color-text-default); font-size: var(--ui-size-font-sm); cursor: pointer;
+  }
+  .ui-radio[data-hovered] { background: var(--ui-color-popup-bg-hover); }
+  .ui-radio-mark {
+    position: relative; flex: none; box-sizing: border-box; width: 16px; height: 16px;
+    border: 2px solid var(--ui-color-border-default); border-radius: var(--ui-size-radius-pill);
+  }
+  .ui-radio[data-selected] .ui-radio-mark { border-color: var(--ui-color-text-default); }
+  .ui-radio[data-selected] .ui-radio-mark::after {
+    content: ''; position: absolute; inset: 3px; border-radius: var(--ui-size-radius-pill);
+    background: var(--ui-color-text-default);
+  }
+  .ui-radio-text { display: flex; flex-direction: column; gap: var(--ui-size-space-xs); min-width: 0; }
+  .ui-radio-name b { font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-bold); }
+  .ui-radio-tag {
+    margin-left: var(--ui-size-space-md); color: var(--ui-color-text-secondary);
+    font-size: var(--ui-size-font-xs); font-weight: var(--ui-font-weight-regular);
+  }
+  .ui-radio-detail, .ui-radio-reason { color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-xs); }
+  .ui-radio[data-disabled] { color: var(--ui-color-text-disabled); cursor: not-allowed; }
+  .ui-radio[data-disabled] .ui-radio-detail, .ui-radio[data-disabled] .ui-radio-tag { color: var(--ui-color-text-disabled); }
+  .ui-radio[data-disabled] .ui-radio-reason { color: var(--ui-color-text-muted); }
 
   .ui-disclosure { margin-top: var(--ui-size-disclosure-margin-top); }
   .ui-disclosure-header { display: flex; align-items: center; gap: var(--ui-size-space-md); }
@@ -445,6 +542,7 @@
   .ui-status-message { margin-top: var(--ui-size-space-xs); font-size: var(--ui-size-font-sm); display: flex; align-items: baseline; gap: var(--ui-size-space-md); }
   .ui-status-message[data-tone="warning"] { color: var(--ui-color-text-warning); }
   .ui-status-message[data-tone="error"] { color: var(--ui-color-text-error); }
+  .ui-status-message[data-tone="success"] { color: var(--ui-color-text-success); }
   .ui-status-message[data-flush] { margin-top: 0; }
 
   .ui-spinner {
@@ -468,6 +566,28 @@
   }
   @keyframes ui-progress-sweep { from { translate: -100%; } to { translate: 286%; } }
 
+  /* Determinate ring: track at reduced opacity, arc full strength; frozen/muted grey both. */
+  .ui-progress-ring { flex: none; display: inline-flex; width: 24px; height: 24px; color: var(--ui-color-text-default); }
+  .ui-progress-ring[data-size="sm"] { width: 20px; height: 20px; }
+  .ui-progress-ring[data-size="lg"] { width: 32px; height: 32px; }
+  .ui-progress-ring[data-tone="muted"], .ui-progress-ring[data-frozen] { color: var(--ui-color-text-muted); }
+  .ui-progress-ring-svg { display: block; width: 100%; height: 100%; }
+  .ui-progress-ring-track, .ui-progress-ring-arc { fill: none; stroke: currentColor; stroke-width: 2; }
+  .ui-progress-ring-track { opacity: 0.35; }
+  .ui-progress-ring-arc { stroke-linecap: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-progress-ring-arc { transition: stroke-dasharray var(--ui-motion-duration-move) var(--ui-motion-easing-move); }
+  }
+  /* Loading placeholder. A text line box is exactly 1lh of the surrounding font, with the bar
+     centred in it, so real text of the same size swaps in without moving its neighbours. */
+  .ui-skeleton { display: block; }
+  .ui-skeleton-line { display: flex; align-items: center; height: 1lh; }
+  .ui-skeleton-bar { display: block; width: 100%; height: 0.72em; border-radius: var(--ui-size-radius-pill); background: var(--ui-color-control-bg); }
+  .ui-skeleton-line:not(:only-child):last-child .ui-skeleton-bar { width: 62%; }
+  .ui-skeleton[data-variant="block"] { width: 100%; border-radius: var(--ui-size-radius-md); background: var(--ui-color-control-bg); }
+  @media (prefers-reduced-motion: no-preference) { .ui-skeleton { animation: ui-skeleton-pulse 1.6s ease-in-out infinite; } }
+  @keyframes ui-skeleton-pulse { 50% { opacity: 0.45; } }
+
   /* Bottom-centred over the nearest positioned ancestor. */
   .ui-toast {
     position: absolute; left: 50%; bottom: var(--ui-size-space-xl); transform: translateX(-50%); z-index: 20;
@@ -482,6 +602,14 @@
   }
   .ui-toast .ui-status-message { text-align: left; }
   .ui-toast-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-size-space-md); }
+  /* Neutral/success pill: symbol-free, one line, actions inline after the text. */
+  .ui-toast[data-pill] {
+    display: flex; align-items: center; flex-wrap: nowrap; gap: var(--ui-size-space-md);
+    border-radius: var(--ui-size-radius-pill); text-align: left;
+  }
+  .ui-toast-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ui-toast[data-pill] .ui-toast-actions { flex: none; flex-wrap: nowrap; }
+  .ui-toast[data-pill] .ui-button { flex: none; white-space: nowrap; }
 
   .ui-action-list {
     flex: 1; display: flex; flex-direction: column; overflow: auto; min-height: 0;
@@ -510,10 +638,22 @@
   .ui-message-row[data-tone="error"] .ui-message-row-mark { color: var(--ui-color-text-error); }
   .ui-message-row[data-tone="warning"] { border-color: var(--ui-color-text-warning); }
   .ui-message-row[data-tone="warning"] .ui-message-row-mark { color: var(--ui-color-text-warning); }
+  .ui-message-row[data-tone="success"] { border-color: var(--ui-color-text-success); }
+  .ui-message-row[data-tone="success"] .ui-message-row-mark { color: var(--ui-color-text-success); }
   .ui-message-row-text { grid-column: 2; grid-row: 1; min-width: 0; text-wrap: pretty; }
   .ui-message-row-slot { grid-column: 2; grid-row: 2; margin-top: var(--ui-size-space-lg); }
   /* Centres the 24px ghost button on the first message line, so it never makes row 1 taller. */
   .ui-message-row-dismiss { grid-column: 3; grid-row: 1; display: flex; margin-block: calc((1lh - var(--ui-size-button-icon-size-sm)) / 2); }
+  /* Shell strip: full width, raised surface, a rule underneath instead of the card border, and
+     the slot (Retry and the like) inline at the right of the message. */
+  .ui-message-row[data-variant="strip"] {
+    grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
+    border: none; border-bottom: 1px solid var(--ui-color-border-default); border-radius: 0;
+    background: var(--ui-color-surface-raised);
+    padding: var(--ui-size-space-md) var(--ui-size-space-xl);
+  }
+  .ui-message-row[data-variant="strip"] .ui-message-row-slot { grid-column: 3; grid-row: 1; margin-top: 0; }
+  .ui-message-row[data-variant="strip"] .ui-message-row-dismiss { grid-column: 4; margin-block: 0; }
 
   .ui-tab-list { display: flex; justify-content: center; gap: var(--ui-size-space-md); margin-bottom: var(--ui-size-space-2xl); }
   .ui-tab {
@@ -555,6 +695,13 @@
     background: var(--ui-color-control-bg); color: var(--ui-color-text-default);
   }
   .ui-segmented-item[data-disabled] { background: transparent; color: var(--ui-color-text-disabled); opacity: 0.6; cursor: not-allowed; }
+  /* Soft-disabled (a disabledReason): same look, but focusable so the reason is reachable. */
+  .ui-segmented-item[data-soft-disabled] { background: transparent; color: var(--ui-color-text-disabled); opacity: 0.6; cursor: not-allowed; }
+  .ui-segmented-item[data-soft-disabled][data-selected] { background: var(--ui-color-control-bg); }
+  /* Accessory (info button and the like) beside the group; with fill the group takes the rest. */
+  .ui-segmented-wrap { display: flex; align-items: center; gap: var(--ui-size-space-sm); width: fit-content; }
+  .ui-segmented-wrap[data-fill] { width: 100%; }
+  .ui-segmented-wrap[data-fill] .ui-segmented { flex: 1 1 auto; width: auto; }
   .ui-segmented-item[data-focus-visible], .ui-tabs[data-variant="segmented"] .ui-tab[data-focus-visible] {
     outline: var(--ui-size-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: calc(-1 * var(--ui-size-focus-ring-width));
   }
@@ -600,6 +747,14 @@
   .ui-tab-status { display: inline-flex; vertical-align: middle; margin-inline-end: var(--ui-size-space-sm); color: inherit; }
   .ui-tab-status[data-tone="error"] { color: var(--ui-color-text-error); }
   .ui-tab-status[data-tone="warning"] { color: var(--ui-color-text-warning); }
+  /* Leading live dot: the badge dot's 8px circle in the error colour, before the label. */
+  .ui-tab-live {
+    display: inline-block; vertical-align: middle; flex: none;
+    width: var(--ui-size-space-md); height: var(--ui-size-space-md); border-radius: 50%;
+    margin-inline-end: var(--ui-size-space-sm); background: var(--ui-color-text-error);
+  }
+  /* Trailing badge, inline after the label (never overlaid: the joined strip clips its overflow). */
+  .ui-tab-badge { vertical-align: middle; margin-inline-start: var(--ui-size-space-sm); }
   /* Inset ring: the list clips its overflow and the selected tab meets the bar. */
   .ui-tabs[data-variant="joined"] .ui-tab[data-focus-visible] { outline-offset: calc(-1 * var(--ui-size-focus-ring-width)); }
   .ui-tabs[data-variant="joined"] .ui-tab-panel { padding: 0; }
@@ -624,4 +779,96 @@
     content: ""; position: absolute; top: 0; height: 3px; background: var(--ui-color-surface-raised);
     left: calc(-1 * var(--ui-tab-panel-bleed, 0px)); right: calc(-1 * var(--ui-tab-panel-bleed, 0px));
   }
+
+  /* Badge family: non-interactive pills. Scrim sits on media, outline is a state on a plain surface. */
+  .ui-badge {
+    display: inline-flex; align-items: center; gap: var(--ui-size-space-sm); flex: none;
+    padding: var(--ui-size-space-xs) var(--ui-size-space-lg); border-radius: var(--ui-size-radius-pill);
+    font-size: var(--ui-size-font-xs); line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .ui-badge[data-variant="scrim"], .ui-badge[data-variant="live"] { background: var(--ui-color-scrim-bg); color: var(--ui-color-text-default); }
+  .ui-badge[data-variant="outline"] {
+    background: transparent; color: var(--ui-color-text-secondary);
+    box-shadow: inset 0 0 0 1px var(--ui-color-border-default);
+  }
+  .ui-live-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ui-color-text-error); }
+  .ui-live-mark[data-variant="bare"] { display: inline-flex; align-items: center; gap: var(--ui-size-space-sm); }
+  .ui-state-pill .ui-spinner { width: 12px; height: 12px; border-width: 2px; }
+  .ui-state-pill-ring {
+    flex: none; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--ui-color-border-default);
+  }
+  .ui-kind-tag {
+    display: inline-flex; align-items: center; flex: none; padding: 2px var(--ui-size-space-sm);
+    border-radius: var(--ui-size-radius-xs); font-size: var(--ui-size-font-xs); line-height: 1.35; white-space: nowrap;
+  }
+  .ui-kind-tag[data-variant="outline"] { color: var(--ui-color-text-muted); box-shadow: inset 0 0 0 1px var(--ui-color-border-default); }
+  .ui-kind-tag[data-variant="scrim"] { background: var(--ui-color-scrim-bg); color: var(--ui-color-text-secondary); }
+  .ui-unseen-dot {
+    display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ui-color-primary-bg); vertical-align: middle;
+  }
+
+  /* Media card: cover, overlay badges, title/date/meta, overflow at the right of the text. */
+  .ui-media-card { display: flex; flex-direction: column; gap: var(--ui-size-space-md); min-width: 0; }
+  .ui-media-card-cover {
+    position: relative; overflow: hidden; border-radius: var(--ui-size-radius-md);
+    background: var(--ui-color-surface-media);
+  }
+  /* Inset ring as a pseudo-element: an outline on the cover paints under the media and action. */
+  .ui-media-card[data-selected] .ui-media-card-cover::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 var(--ui-size-focus-ring-width) var(--ui-color-primary-bg);
+  }
+  .ui-media-card-media { position: absolute; inset: 0; }
+  .ui-media-card-media > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ui-media-card-action {
+    position: absolute; inset: 0; padding: 0; border: none; background: transparent; cursor: pointer;
+  }
+  .ui-media-card-action[data-hovered] { background: color-mix(in srgb, var(--ui-color-scrim-bg) 35%, transparent); }
+  .ui-media-card-action[data-pressed] { background: color-mix(in srgb, var(--ui-color-scrim-bg) 60%, transparent); }
+  .ui-media-card-action[data-disabled] { cursor: not-allowed; }
+  /* Inset ring: the cover clips its overflow. */
+  .ui-media-card-action[data-focus-visible] {
+    outline: var(--ui-size-focus-ring-width) solid var(--ui-color-focus-ring);
+    outline-offset: calc(-1 * var(--ui-size-focus-ring-width));
+  }
+  .ui-media-card-overlay {
+    position: absolute; display: flex; align-items: center; gap: var(--ui-size-space-sm); pointer-events: none;
+  }
+  .ui-media-card-overlay[data-position="top"] { top: var(--ui-size-space-md); left: var(--ui-size-space-md); }
+  .ui-media-card-overlay[data-position="bottom"] { right: var(--ui-size-space-md); bottom: var(--ui-size-space-md); }
+  .ui-media-card-body { display: flex; align-items: flex-start; gap: var(--ui-size-space-sm); min-width: 0; }
+  .ui-media-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ui-media-card-title {
+    font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-semibold); line-height: 1.35;
+    color: var(--ui-color-text-default); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ui-media-card-date, .ui-media-card-meta {
+    font-size: var(--ui-size-font-xs); line-height: 1.35; color: var(--ui-color-text-muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ui-media-card-meta { color: var(--ui-color-text-secondary); }
+  /* Centres a 24px overflow button on the title line instead of growing the text block. */
+  .ui-media-card-overflow { flex: none; display: flex; margin-top: -3px; margin-right: calc(-1 * var(--ui-size-space-xs)); }
+
+  /* Split pane: the separator is an 8px hit area with a hairline through its centre. */
+  .ui-split-pane { display: flex; height: 100%; min-height: 0; min-width: 0; }
+  .ui-split-pane[data-orientation="vertical"] { flex-direction: column; }
+  .ui-split-pane-pane { flex: 1 1 0; min-width: 0; min-height: 0; overflow: auto; }
+  .ui-split-pane-separator {
+    position: relative; flex: none; width: 8px; cursor: col-resize; touch-action: none; outline: none;
+  }
+  .ui-split-pane-separator::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; translate: -50% 0;
+    background: var(--ui-color-border-default);
+  }
+  .ui-split-pane[data-orientation="vertical"] .ui-split-pane-separator { width: auto; height: 8px; cursor: row-resize; }
+  .ui-split-pane[data-orientation="vertical"] .ui-split-pane-separator::before {
+    top: 50%; right: 0; bottom: auto; left: 0; width: auto; height: 1px; translate: 0 -50%;
+  }
+  .ui-split-pane-separator:hover::before, .ui-split-pane-separator[data-dragging]::before { background: var(--ui-color-control-bg-active); }
+  .ui-split-pane-separator[data-dragging]::before { width: 2px; }
+  .ui-split-pane[data-orientation="vertical"] .ui-split-pane-separator[data-dragging]::before { width: auto; height: 2px; }
+  .ui-split-pane-separator:focus-visible { outline: var(--ui-size-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: calc(-1 * var(--ui-size-focus-ring-width)); }
 }

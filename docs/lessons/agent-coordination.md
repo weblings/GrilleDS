@@ -251,3 +251,19 @@ conflict was resolved with `bd vc merge origin/main --strategy theirs` (row-leve
 
 **Fix:** claim before editing and sync often to avoid divergent edits; on exit 2 stop and alert a
 human, never auto-resolve or force.
+
+---
+
+## Parallel batches that share a component name need the name assigned in the brief
+
+Tags: subagents, parallel, naming, merge, coordinator
+Applies-when: splitting one epic across parallel worktrees where two beads could claim the same component name
+
+Grille-bq9 wave (2026-12-24): the Badge-family bead and the Tabs/Button badge-slot bead ran in
+separate worktrees and each created `src/Badge.tsx` with a different API (label pill vs count/dot),
+plus colliding `ui-badge` CSS. Both were internally correct; the coordinator unified them into one
+discriminated component at merge, which cost more than assigning the shared name and shape in the
+briefs would have.
+
+**Fix:** when fanning out, scan the bead list for shared nouns (Badge, Toast, Card) and assign each
+name's owner and API shape in every brief that touches it, or sequence those beads in one batch.

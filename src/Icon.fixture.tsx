@@ -136,7 +136,41 @@ function AsMessageMark() {
     );
 }
 
+
+// State glyphs: loader-play, queue, sort both ways, retry and the loop toggle, each beside its
+// filled (XR) variant where the drawing is stroked or composite.
+const stateIcons = [
+    ['loaderPlay', icons.loaderPlayIcon],
+    ['loaderPlayFilled', icons.loaderPlayFilledIcon],
+    ['queueList', icons.queueListIcon],
+    ['queueListFilled', icons.queueListFilledIcon],
+    ['sortAscending', icons.sortAscendingIcon],
+    ['sortAscendingFilled', icons.sortAscendingFilledIcon],
+    ['sortDescending', icons.sortDescendingIcon],
+    ['sortDescendingFilled', icons.sortDescendingFilledIcon],
+    ['retry', icons.retryIcon],
+    ['refresh', icons.refreshIcon],
+    ['repeatSquare', icons.repeatSquareIcon],
+    ['repeatOn', icons.repeatOnIcon],
+] as const;
+
+function StateIcons() {
+    return (
+        <div style={{ display: 'grid', gap: 8 }}>
+            {stateIcons.map(([name, icon]) => (
+                <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13 }}>
+                    <span style={{ outline: '1px dashed #8886', display: 'inline-flex' }}><Icon icon={icon} /></span>
+                    <span style={{ outline: '1px dashed #8886', display: 'inline-flex' }}><Icon icon={icon} size="sm" /></span>
+                    <Button icon size="sm" variant="ghost" aria-label={name}><Icon icon={icon} size="sm" /></Button>
+                    <span>{name}</span>
+                </div>
+            ))}
+        </div>
+    );
+}
+
 export default {
+    'state icons': <StateIcons />,
     all: <Catalog />,
     'on buttons': <OnButtons />,
     'beside 12, 13 and 15px text': <BesideText />,

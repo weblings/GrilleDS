@@ -35,4 +35,20 @@ for (const name of ['1 line', '6 lines'] as const) {
     fixtures[`warning ${name} with buttons and dismiss`] = box(warnWidth[name], <MessageRow tone="warning" message={lines[name]} onDismiss={() => {}}>{buttons}</MessageRow>);
 }
 
+fixtures['success 1 line'] = box(420, <MessageRow tone="success" message="Export finished." />);
+fixtures['success with dismiss'] = box(420, <MessageRow tone="success" message="Export finished." onDismiss={() => {}} />);
+
+// Shell strip: full width, Retry inline at the right instead of under the message.
+fixtures['error strip with retry'] = box(640, (
+    <MessageRow variant="strip" tone="error" message="Could not reach the capture server.">
+        <Button size="sm">Retry</Button>
+    </MessageRow>
+));
+fixtures['error strip with retry and dismiss'] = box(640, (
+    <MessageRow variant="strip" tone="error" message={two} onDismiss={() => {}}>
+        <Button size="sm">Retry</Button>
+    </MessageRow>
+));
+fixtures['success strip'] = box(640, <MessageRow variant="strip" tone="success" message="Connected to the capture server." onDismiss={() => {}} />);
+
 export default fixtures;

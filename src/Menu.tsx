@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEventHandler, ReactNode, RefObject } from 'react';
 import { Icon } from './Icon';
-import { checkIcon, chevronRightIcon } from './icons';
+import { checkIcon, chevronRightIcon, type IconData } from './icons';
 import { Header as AriaHeader, Menu as AriaMenu, MenuContext, MenuItem as AriaMenuItem, MenuSection as AriaMenuSection, Popover as AriaPopover, Separator, SubmenuTrigger, Text, Tooltip as AriaTooltip, TooltipTriggerStateContext } from 'react-aria-components';
 
 interface MenuBaseProps {
@@ -50,6 +50,10 @@ interface RowTooltipProps {
 
 export interface MenuItemProps extends RowTooltipProps {
     id: string;
+    // A leading icon in a fixed slot before the label. Give every row in the menu one, or none, so labels align.
+    icon?: IconData;
+    // 'danger' colours the row (and its icon) with the error token, for destructive actions. Disabled still wins.
+    tone?: 'danger';
     // Fires for this item only, after the menu's onAction.
     onAction?: () => void;
     isDisabled?: boolean;
@@ -96,15 +100,16 @@ function ItemBody({ description, bodyRef, children }: { description?: string; bo
     );
 }
 
-export function MenuItem({ description, tooltip, tooltipOnlyWhenTruncated, children, ...rest }: MenuItemProps) {
+export function MenuItem({ description, tooltip, tooltipOnlyWhenTruncated, icon, tone, children, ...rest }: MenuItemProps) {
     const rowRef = useRef<HTMLDivElement>(null);
     const bodyRef = useRef<HTMLSpanElement>(null);
     return (
-        <AriaMenuItem {...rest} ref={rowRef} className="ui-menu-item">
+        <AriaMenuItem {...rest} ref={rowRef} className="ui-menu-item" data-tone={tone}>
             {({ selectionMode, isSelected, isFocusVisible, isHovered }) => (
                 <>
                     {/* The slot is reserved on every row of a selectable menu so labels stay aligned. */}
                     {selectionMode !== 'none' && <span className="ui-menu-check">{isSelected && <Icon icon={checkIcon} size="sm" />}</span>}
+                    {icon && <span className="ui-menu-item-icon"><Icon icon={icon} size="sm" /></span>}
                     <ItemBody description={description} bodyRef={bodyRef}>{children}</ItemBody>
                     {tooltip && <RowTooltip content={tooltip} onlyWhenTruncated={tooltipOnlyWhenTruncated} focused={isFocusVisible} hovered={isHovered} rowRef={rowRef} bodyRef={bodyRef} />}
                 </>
@@ -116,6 +121,9 @@ export function MenuItem({ description, tooltip, tooltipOnlyWhenTruncated, child
 export interface SubmenuItemProps extends RowTooltipProps {
     id: string;
     isDisabled?: boolean;
+    // As on MenuItem: a leading icon slot, and 'danger' colouring.
+    icon?: IconData;
+    tone?: 'danger';
     // Screen-reader text, as on MenuItem.
     description?: string;
     // The row's label.
@@ -132,14 +140,15 @@ export interface SubmenuItemProps extends RowTooltipProps {
 
 // A row that opens a flyout menu beside it: hover or ArrowRight opens, ArrowLeft or Escape closes one level.
 // Its tooltip hides while the flyout is open.
-export function SubmenuItem({ id, isDisabled, description, tooltip, tooltipOnlyWhenTruncated, label, onAction, maxHeight, children, 'aria-label': ariaLabel }: SubmenuItemProps) {
+export function SubmenuItem({ id, isDisabled, description, tooltip, tooltipOnlyWhenTruncated, icon, tone, label, onAction, maxHeight, children, 'aria-label': ariaLabel }: SubmenuItemProps) {
     const rowRef = useRef<HTMLDivElement>(null);
     const bodyRef = useRef<HTMLSpanElement>(null);
     return (
         <SubmenuTrigger>
-            <AriaMenuItem id={id} ref={rowRef} isDisabled={isDisabled} textValue={ariaLabel} className="ui-menu-item ui-menu-item-submenu">
+            <AriaMenuItem id={id} ref={rowRef} isDisabled={isDisabled} textValue={ariaLabel} className="ui-menu-item ui-menu-item-submenu" data-tone={tone}>
                 {({ isFocusVisible, isHovered, isOpen }) => (
                     <>
+                        {icon && <span className="ui-menu-item-icon"><Icon icon={icon} size="sm" /></span>}
                         <ItemBody description={description} bodyRef={bodyRef}>{label}</ItemBody>
                         <span className="ui-menu-chevron"><Icon icon={chevronRightIcon} size="sm" /></span>
                         {tooltip && <RowTooltip content={tooltip} onlyWhenTruncated={tooltipOnlyWhenTruncated} focused={isFocusVisible} hovered={isHovered} suppressed={isOpen} rowRef={rowRef} bodyRef={bodyRef} />}

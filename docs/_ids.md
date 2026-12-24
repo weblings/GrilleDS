@@ -126,5 +126,7 @@ every run. Human lookup for `[[id]]` citations elsewhere in `docs/`.
 | `2026-12-11-slider-compact-hidden-label-output` | [log/2026-12-11-slider-compact-hidden-label-output.md](log/2026-12-11-slider-compact-hidden-label-output.md) | Slider hideLabel, hideOutput and compact |
 | `2026-12-11-tooltip-arrow-max-width` | [log/2026-12-11-tooltip-arrow-max-width.md](log/2026-12-11-tooltip-arrow-max-width.md) | Tooltip arrow and maxWidth |
 | `2026-12-11-tooltip-classname-quiet` | [log/2026-12-11-tooltip-classname-quiet.md](log/2026-12-11-tooltip-classname-quiet.md) | Tooltip className and isQuiet fade |
+| `2026-12-24-gallery-player-deltas-0-2-4-dev-1` | [log/2026-12-24-gallery-player-deltas-0-2-4-dev-1.md](log/2026-12-24-gallery-player-deltas-0-2-4-dev-1.md) | Gallery/player deltas: Grille-bq9 wave, version 0.2.4-dev.1 |
 | `aurora-docs-migration` | [archive/AuroraDocsMigrationPlan.md](archive/AuroraDocsMigrationPlan.md) | Migrate docs infra to Aurora's system (docs/ tree, check scripts, AGENTS.md) |
 | `lesson-agent-coordination` | [lessons/agent-coordination.md](lessons/agent-coordination.md) | Agent coordination lessons |
+| `xr-reference` | [xr-reference.md](xr-reference.md) | XR reference: geometry and states |

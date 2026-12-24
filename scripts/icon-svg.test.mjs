@@ -38,6 +38,12 @@ describe('icon svg export', () => {
         expect(svg).toContain('stroke-linecap="round" stroke-linejoin="round"');
     });
 
+    it('carries a path opacity through, for composite glyphs', () => {
+        const svg = iconToSvg({ viewBox: '0 0 10 10', paths: [{ d: 'M0 0h10', opacity: 0.45 }, { d: 'M0 5h10' }] });
+        expect(svg).toContain('opacity="0.45"');
+        expect(svg.match(/opacity=/g)).toHaveLength(1);
+    });
+
     it('strokes a path that asks for a stroke', () => {
         const svg = iconToSvg({ viewBox: '0 0 10 10', paths: [{ d: 'M0 0h10', stroke: { width: 1.5 } }] });
         expect(svg).toContain('fill="none" stroke="currentColor" stroke-width="1.5"');

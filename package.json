@@ -1,6 +1,6 @@
 {
   "name": "@weblings_things/grille",
-  "version": "0.2.3",
+  "version": "0.2.4-dev.1",
   "description": "Shared design tokens and React Aria components for the weblings projects",
   "license": "MIT",
   "type": "module",
@@ -21,7 +21,22 @@
     "./tokens.json": "./tokens/tokens.json",
     "./ui.css": "./dist/ui.css",
     "./fonts.css": "./dist/fonts.css",
-    "./icons/*.svg": "./dist/icons/*.svg"
+    "./icons/*.svg": "./dist/icons/*.svg",
+    "./xr": {
+      "types": "./dist/xr/index.d.ts",
+      "import": "./dist/xr/index.js"
+    },
+    "./xr/tokens": {
+      "types": "./dist/xr/tokens.d.ts",
+      "import": "./dist/xr/tokens.js"
+    },
+    "./xr/tokens.json": "./dist/xr/tokens.json",
+    "./xr/icons": {
+      "types": "./dist/xr/icons.d.ts",
+      "import": "./dist/xr/icons.js"
+    },
+    "./xr/icons.json": "./dist/xr/icons.json",
+    "./xr/icons/*.svg": "./dist/xr/icons/*.svg"
   },
   "publishConfig": {
     "access": "public"
@@ -34,7 +49,7 @@
   "scripts": {
     "dev": "npm run build:tokens && cosmos",
     "dev:base": "node scripts/dev-base.mjs",
-    "build": "npm run build:tokens && vite build && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs && node scripts/build-icon-svgs.mjs",
+    "build": "npm run build:tokens && vite build && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs && node scripts/build-icon-svgs.mjs && node scripts/build-xr.mjs",
     "build:tokens": "node scripts/build-tokens.mjs",
     "prepare": "npm run build",
     "test": "vitest run",
