@@ -306,13 +306,40 @@
   .ui-option[data-focused] { background: var(--ui-color-popup-bg-hover); }
   .ui-option { border-radius: var(--ui-size-radius-sm); }
   .ui-option[data-selected] { font-weight: var(--ui-font-weight-semibold); }
+  .ui-option[data-disabled] { color: var(--ui-color-text-disabled); cursor: not-allowed; }
+  /* An option with an icon or a description: mark, then label over muted description. */
+  .ui-option[data-rich] { display: flex; align-items: center; gap: var(--ui-size-space-lg); }
+  .ui-option-icon { display: flex; flex: none; color: var(--ui-color-text-secondary); }
+  .ui-option[data-disabled] .ui-option-icon { color: inherit; }
+  .ui-option-body { display: flex; flex-direction: column; min-width: 0; }
+  .ui-option-description { color: var(--ui-color-text-muted); font-size: var(--ui-size-font-xs); font-weight: var(--ui-font-weight-regular); line-height: 1.5; }
 
   .ui-autocomplete { display: flex; flex-direction: column; }
   .ui-search-field { grid-template-columns: max-content 1fr; }
   .ui-search-field .ui-text-input::-webkit-search-cancel-button { display: none; }
+  /* The input and its clear button share a wrapper so the button can sit inside the field's right end. */
+  .ui-search-control { position: relative; display: inline-flex; justify-self: start; min-width: 0; }
+  .ui-search-field[data-clearable] .ui-text-input { padding-right: calc(var(--ui-size-space-2xl) + var(--ui-size-space-sm)); }
+  .ui-search-control > [data-search-clear] { position: absolute; right: var(--ui-size-space-xs); top: 50%; translate: 0 -50%; }
+  /* React Aria marks the field data-empty; the clear button only shows while there is text to clear. */
+  .ui-search-field[data-empty] [data-search-clear] { display: none; }
+  /* Compact header field: no visible label, no row padding, fills its container. */
+  .ui-search-field[data-label-hidden] { display: block; padding: 0; position: relative; }
+  .ui-search-field[data-label-hidden] > .ui-field-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .ui-search-field[data-label-hidden] .ui-search-control { display: flex; }
+  .ui-search-field[data-label-hidden] .ui-text-input { flex: 1 1 auto; min-width: 0; }
+  /* Expanded collapsible search: the field takes the row, Cancel sits at its right. */
+  .ui-search-expanded { display: flex; align-items: center; gap: var(--ui-size-space-sm); }
+  .ui-search-expanded .ui-search-field { flex: 1 1 auto; min-width: 0; }
+  .ui-search-expanded .ui-search-control { display: flex; }
+  .ui-search-expanded .ui-text-input { flex: 1 1 auto; min-width: 0; }
+  .ui-search-expanded > .ui-button { flex: none; }
   /* The input's size=40 gives it an intrinsic width; inside an Autocomplete the field fills its container instead. */
   .ui-autocomplete .ui-search-field { grid-template-columns: max-content minmax(0, 1fr); }
-  .ui-autocomplete .ui-search-field .ui-text-input { justify-self: stretch; min-width: 0; }
+  .ui-autocomplete .ui-search-control { display: flex; justify-self: stretch; }
+  .ui-autocomplete .ui-search-field .ui-text-input { flex: 1 1 auto; min-width: 0; }
   .ui-section-header {
     padding: var(--ui-size-space-sm) var(--ui-size-control-pad-x);
     color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-semibold);
@@ -492,6 +519,7 @@
   .ui-status-message { margin-top: var(--ui-size-space-xs); font-size: var(--ui-size-font-sm); display: flex; align-items: baseline; gap: var(--ui-size-space-md); }
   .ui-status-message[data-tone="warning"] { color: var(--ui-color-text-warning); }
   .ui-status-message[data-tone="error"] { color: var(--ui-color-text-error); }
+  .ui-status-message[data-tone="success"] { color: var(--ui-color-text-success); }
   .ui-status-message[data-flush] { margin-top: 0; }
 
   .ui-spinner {
@@ -527,6 +555,15 @@
   @media (prefers-reduced-motion: no-preference) {
     .ui-progress-ring-arc { transition: stroke-dasharray var(--ui-motion-duration-move) var(--ui-motion-easing-move); }
   }
+  /* Loading placeholder. A text line box is exactly 1lh of the surrounding font, with the bar
+     centred in it, so real text of the same size swaps in without moving its neighbours. */
+  .ui-skeleton { display: block; }
+  .ui-skeleton-line { display: flex; align-items: center; height: 1lh; }
+  .ui-skeleton-bar { display: block; width: 100%; height: 0.72em; border-radius: var(--ui-size-radius-pill); background: var(--ui-color-control-bg); }
+  .ui-skeleton-line:not(:only-child):last-child .ui-skeleton-bar { width: 62%; }
+  .ui-skeleton[data-variant="block"] { width: 100%; border-radius: var(--ui-size-radius-md); background: var(--ui-color-control-bg); }
+  @media (prefers-reduced-motion: no-preference) { .ui-skeleton { animation: ui-skeleton-pulse 1.6s ease-in-out infinite; } }
+  @keyframes ui-skeleton-pulse { 50% { opacity: 0.45; } }
 
   /* Bottom-centred over the nearest positioned ancestor. */
   .ui-toast {
@@ -578,10 +615,22 @@
   .ui-message-row[data-tone="error"] .ui-message-row-mark { color: var(--ui-color-text-error); }
   .ui-message-row[data-tone="warning"] { border-color: var(--ui-color-text-warning); }
   .ui-message-row[data-tone="warning"] .ui-message-row-mark { color: var(--ui-color-text-warning); }
+  .ui-message-row[data-tone="success"] { border-color: var(--ui-color-text-success); }
+  .ui-message-row[data-tone="success"] .ui-message-row-mark { color: var(--ui-color-text-success); }
   .ui-message-row-text { grid-column: 2; grid-row: 1; min-width: 0; text-wrap: pretty; }
   .ui-message-row-slot { grid-column: 2; grid-row: 2; margin-top: var(--ui-size-space-lg); }
   /* Centres the 24px ghost button on the first message line, so it never makes row 1 taller. */
   .ui-message-row-dismiss { grid-column: 3; grid-row: 1; display: flex; margin-block: calc((1lh - var(--ui-size-button-icon-size-sm)) / 2); }
+  /* Shell strip: full width, raised surface, a rule underneath instead of the card border, and
+     the slot (Retry and the like) inline at the right of the message. */
+  .ui-message-row[data-variant="strip"] {
+    grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
+    border: none; border-bottom: 1px solid var(--ui-color-border-default); border-radius: 0;
+    background: var(--ui-color-surface-raised);
+    padding: var(--ui-size-space-md) var(--ui-size-space-xl);
+  }
+  .ui-message-row[data-variant="strip"] .ui-message-row-slot { grid-column: 3; grid-row: 1; margin-top: 0; }
+  .ui-message-row[data-variant="strip"] .ui-message-row-dismiss { grid-column: 4; margin-block: 0; }
 
   .ui-tab-list { display: flex; justify-content: center; gap: var(--ui-size-space-md); margin-bottom: var(--ui-size-space-2xl); }
   .ui-tab {
@@ -623,6 +672,13 @@
     background: var(--ui-color-control-bg); color: var(--ui-color-text-default);
   }
   .ui-segmented-item[data-disabled] { background: transparent; color: var(--ui-color-text-disabled); opacity: 0.6; cursor: not-allowed; }
+  /* Soft-disabled (a disabledReason): same look, but focusable so the reason is reachable. */
+  .ui-segmented-item[data-soft-disabled] { background: transparent; color: var(--ui-color-text-disabled); opacity: 0.6; cursor: not-allowed; }
+  .ui-segmented-item[data-soft-disabled][data-selected] { background: var(--ui-color-control-bg); }
+  /* Accessory (info button and the like) beside the group; with fill the group takes the rest. */
+  .ui-segmented-wrap { display: flex; align-items: center; gap: var(--ui-size-space-sm); width: fit-content; }
+  .ui-segmented-wrap[data-fill] { width: 100%; }
+  .ui-segmented-wrap[data-fill] .ui-segmented { flex: 1 1 auto; width: auto; }
   .ui-segmented-item[data-focus-visible], .ui-tabs[data-variant="segmented"] .ui-tab[data-focus-visible] {
     outline: var(--ui-size-focus-ring-width) solid var(--ui-color-focus-ring); outline-offset: calc(-1 * var(--ui-size-focus-ring-width));
   }

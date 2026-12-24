@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { FieldList, Select } from './index';
+import { FieldList, Select, micIcon, playIcon, type SelectOption } from './index';
 
 const options = ['Vocals', 'Backing', 'Harmony'];
 
@@ -31,6 +31,18 @@ function Labelled({ disabled, fullWidth }: { disabled?: boolean; fullWidth?: boo
     return <div style={{ width: 360 }}><FieldList><Select label="Refresh" options={rates} value={id} onChange={setId} isDisabled={disabled} fullWidth={fullWidth} /></FieldList></div>;
 }
 
+// Rich options: icon, description, and a disabled option that cannot be chosen.
+const qualities: SelectOption[] = [
+    { id: 'detailed', label: 'Detailed', icon: playIcon, description: 'Sharpest. Takes the longest to render.' },
+    { id: 'balanced', label: 'Balanced', icon: playIcon, description: 'Good detail, much faster.' },
+    { id: 'live', label: 'Live', icon: micIcon, description: 'Needs a live session.', isDisabled: true },
+];
+
+function Rich({ open = false }: { open?: boolean }) {
+    const [id, setId] = useState('balanced');
+    return <div style={{ width: 360 }}><FieldList><Select label="Quality" options={qualities} value={id} onChange={setId} defaultOpen={open} /></FieldList></div>;
+}
+
 function Hidden() {
     const [id, setId] = useState('60');
     return <div style={{ width: 360 }}><FieldList><Select hideLabel fullWidth label="Refresh" options={rates} value={id} onChange={setId} /></FieldList></div>;
@@ -45,4 +57,6 @@ export default {
     disabled: <Labelled disabled />,
     'full width': <Labelled fullWidth />,
     'label hidden': <Hidden />,
+    'rich options, closed': <Rich />,
+    'rich options, open': <Rich open />,
 };

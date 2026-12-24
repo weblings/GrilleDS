@@ -27,6 +27,7 @@ export { Callout, type CalloutProps } from './Callout';
 export { MessageRow, type MessageRowProps } from './MessageRow';
 export { StatusMessage, type StatusMessageProps } from './StatusMessage';
 export { Spinner, type SpinnerProps } from './Spinner';
+export { Skeleton, type SkeletonProps } from './Skeleton';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { ProgressRing, type ProgressRingProps } from './ProgressRing';
 export { RadioGroup, Radio, type RadioGroupProps, type RadioProps } from './RadioGroup';
