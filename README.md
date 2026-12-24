@@ -57,6 +57,16 @@ part of the API:
 - Put your CSS reset in `@layer reset`. An unlayered reset overrides the skin.
 - `@layer app` rules can't override `ui`. Only unlayered rules can.
 
+### Gallery and player pieces
+
+`RadioGroup`/`Radio` rows carry a name, tag, detail and disabled reason. `MediaCard` is the cover
+card (overlay badges, title/date/meta lines, overflow slot, selected ring); `Badge`, `LiveMark`,
+`StatePill`, `KindTag` and `UnseenDot` are its marks. `Button shape="pill"` with
+`isPressed`/`defaultPressed`/`onPressedChange` is the action/toggle pill. `ProgressRing` is the
+determinate ring (with a frozen paused state), `Skeleton` the loading placeholder, and `SplitPane`
+the resizable preview pane. A neutral `Toast` (`tone="neutral"`) is the symbol-free one-line pill
+with inline actions; `autoHidePolicy="opt-in"` keeps it until dismissed.
+
 ### Dropdown triggers
 
 A trigger with `aria-expanded="true"` shows its chevron flipped. `Select` does this on its own. For

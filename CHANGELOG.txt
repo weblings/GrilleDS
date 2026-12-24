@@ -1,3 +1,20 @@
+v0.2.4-dev.1:
+- New - RadioGroup/Radio rows with name, tag, detail and disabled reason; arrow keys rove and select
+- New - Toast tone="neutral"/"success": symbol-free one-line pill with inline actions; completion toasts auto-hide, opt-in toasts stay
+- Icons - New loaderPlayIcon, queueListIcon, sortAscendingIcon, sortDescendingIcon, retryIcon, repeatSquareIcon, plus filled loaderPlay/queueList/sort variants for XR
+- New - ProgressRing, a determinate ring with a frozen (paused) state
+- Button - New shape="pill", pressed/toggle state (isPressed/defaultPressed/onPressedChange), lg (36px, 32px square icon) and xl (38px) sizes, and a badge count/dot slot
+- New - Badge label pills (scrim/outline/live) and count/dot badges, LiveMark, StatePill, KindTag and UnseenDot
+- New - MediaCard (cover, overlay badges, title/date/meta, overflow slot, selected ring) and SplitPane (drag, arrow keys, clamp, double-click reset)
+- New - Skeleton text-line/block placeholders with reduced-motion-safe pulse
+- SearchField - New hideLabel, clearable clear button, and collapsible icon mode with Cancel
+- Select - Options take isDisabled, icon and description; SegmentedControl items take disabledReason and the control takes an accessory slot
+- MessageRow/StatusMessage - New success tone and color.text.success token; MessageRow variant="strip" for error shells
+- Menu - MenuItem/SubmenuItem icon and tone="danger" slots; nested menu-in-popover composition is supported and tested
+- New - InfoTooltip: hover/focus explanation that tap or click pins open
+- Tabs - Items take a badge count/dot and a live leading dot
+- New - XR export (./xr): numeric tokens and filled icons for spatial renderers, with a reference spec in docs
+
 v0.2.3:
 - Stable release of the 0.2.3-dev.1 to dev.14 line: SegmentedControl, MenuTrigger, DialogTrigger, MessageArea, Spinner, Toast, ActionList, TabBar and joined Tabs, ProgressBar, player icons (eye, volume, picture-in-picture), compact Slider, Tooltip arrow and maxWidth
 - Breaking for dev-line users: Tabs indicator corner dot removed in dev.11, use tab status instead

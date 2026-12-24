@@ -130,3 +130,4 @@ No backfill: earlier work is recorded in git history and closed beads (`bd list 
 | 2026-12-11 | [[2026-12-11-beads-dolt-seed]] — refs/dolt/data seeded from the Ember clone via standalone dolt | Grille-ecp |
 | 2026-12-11 | [[2026-12-11-beads-canary-closes]] — claim race, conflict, offline and propagation canaries closed via Dolt sync | Grille-h05, Grille-g4c, Grille-28a, Grille-ybo, Grille-8w2 |
 | 2026-12-11 | [[2026-12-11-beads-dolt-locked]] — Dolt sync locked on dev via PR #30; trial beads closed | Grille-ecp, Grille-jwq |
+| 2026-12-24 | [[2026-12-24-gallery-player-deltas-0-2-4-dev-1]] — gallery/player delta wave (Radio, Toast pill, state icons, ProgressRing, Badge family, MediaCard, SplitPane, Skeleton, XR export), version 0.2.4-dev.1, not released | Grille-bq9, Grille-bq9.1 to Grille-bq9.16 |
