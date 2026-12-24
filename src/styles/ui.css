@@ -8,6 +8,7 @@
   .ui-select-trigger[data-focus-visible],
   .ui-slider-thumb[data-focus-visible],
   .ui-switch[data-focus-visible] .ui-switch-track,
+  .ui-radio[data-focus-visible],
   .ui-disclosure-trigger[data-focus-visible],
   .ui-tree-section-item[data-focus-visible] > .ui-tree-section,
   .ui-tree-card-item[data-focus-visible] > .ui-tree-card,
@@ -361,6 +362,37 @@
   }
   .ui-slider-output { font-size: var(--ui-size-font-xs); color: var(--ui-color-text-secondary); }
 
+  /* Single-choice rows, ~40px tall: radio mark, name with an optional tag, detail/reason under it. */
+  .ui-radio-group { display: flex; flex-direction: column; }
+  .ui-radio-group-label { padding-right: 0; margin-bottom: var(--ui-size-space-sm); }
+  .ui-radio {
+    display: flex; align-items: center; gap: var(--ui-size-space-lg);
+    min-height: 40px; box-sizing: border-box;
+    padding: var(--ui-size-space-sm) var(--ui-size-space-md);
+    border-radius: var(--ui-size-radius-md);
+    color: var(--ui-color-text-default); font-size: var(--ui-size-font-sm); cursor: pointer;
+  }
+  .ui-radio[data-hovered] { background: var(--ui-color-popup-bg-hover); }
+  .ui-radio-mark {
+    position: relative; flex: none; box-sizing: border-box; width: 16px; height: 16px;
+    border: 2px solid var(--ui-color-border-default); border-radius: var(--ui-size-radius-pill);
+  }
+  .ui-radio[data-selected] .ui-radio-mark { border-color: var(--ui-color-text-default); }
+  .ui-radio[data-selected] .ui-radio-mark::after {
+    content: ''; position: absolute; inset: 3px; border-radius: var(--ui-size-radius-pill);
+    background: var(--ui-color-text-default);
+  }
+  .ui-radio-text { display: flex; flex-direction: column; gap: var(--ui-size-space-xs); min-width: 0; }
+  .ui-radio-name b { font-size: var(--ui-size-font-sm); font-weight: var(--ui-font-weight-bold); }
+  .ui-radio-tag {
+    margin-left: var(--ui-size-space-md); color: var(--ui-color-text-secondary);
+    font-size: var(--ui-size-font-xs); font-weight: var(--ui-font-weight-regular);
+  }
+  .ui-radio-detail, .ui-radio-reason { color: var(--ui-color-text-secondary); font-size: var(--ui-size-font-xs); }
+  .ui-radio[data-disabled] { color: var(--ui-color-text-disabled); cursor: not-allowed; }
+  .ui-radio[data-disabled] .ui-radio-detail, .ui-radio[data-disabled] .ui-radio-tag { color: var(--ui-color-text-disabled); }
+  .ui-radio[data-disabled] .ui-radio-reason { color: var(--ui-color-text-muted); }
+
   .ui-disclosure { margin-top: var(--ui-size-disclosure-margin-top); }
   .ui-disclosure-header { display: flex; align-items: center; gap: var(--ui-size-space-md); }
   .ui-disclosure-heading { display: flex; margin: 0; font-size: inherit; font-weight: inherit; }
@@ -468,6 +500,19 @@
   }
   @keyframes ui-progress-sweep { from { translate: -100%; } to { translate: 286%; } }
 
+  /* Determinate ring: track at reduced opacity, arc full strength; frozen/muted grey both. */
+  .ui-progress-ring { flex: none; display: inline-flex; width: 24px; height: 24px; color: var(--ui-color-text-default); }
+  .ui-progress-ring[data-size="sm"] { width: 20px; height: 20px; }
+  .ui-progress-ring[data-size="lg"] { width: 32px; height: 32px; }
+  .ui-progress-ring[data-tone="muted"], .ui-progress-ring[data-frozen] { color: var(--ui-color-text-muted); }
+  .ui-progress-ring-svg { display: block; width: 100%; height: 100%; }
+  .ui-progress-ring-track, .ui-progress-ring-arc { fill: none; stroke: currentColor; stroke-width: 2; }
+  .ui-progress-ring-track { opacity: 0.35; }
+  .ui-progress-ring-arc { stroke-linecap: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-progress-ring-arc { transition: stroke-dasharray var(--ui-motion-duration-move) var(--ui-motion-easing-move); }
+  }
+
   /* Bottom-centred over the nearest positioned ancestor. */
   .ui-toast {
     position: absolute; left: 50%; bottom: var(--ui-size-space-xl); transform: translateX(-50%); z-index: 20;
@@ -482,6 +527,14 @@
   }
   .ui-toast .ui-status-message { text-align: left; }
   .ui-toast-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-size-space-md); }
+  /* Neutral/success pill: symbol-free, one line, actions inline after the text. */
+  .ui-toast[data-pill] {
+    display: flex; align-items: center; flex-wrap: nowrap; gap: var(--ui-size-space-md);
+    border-radius: var(--ui-size-radius-pill); text-align: left;
+  }
+  .ui-toast-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ui-toast[data-pill] .ui-toast-actions { flex: none; flex-wrap: nowrap; }
+  .ui-toast[data-pill] .ui-button { flex: none; white-space: nowrap; }
 
   .ui-action-list {
     flex: 1; display: flex; flex-direction: column; overflow: auto; min-height: 0;

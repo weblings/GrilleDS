@@ -4,6 +4,8 @@ export interface IconPath {
     fillRule?: 'evenodd' | 'nonzero';
     /** Paint with currentColor as a stroke instead of a fill (outline shapes). */
     stroke?: { width: number; /** Round line caps and joins. */ round?: boolean };
+    /** Paint this path at reduced opacity, so a composite glyph can mute one part in the same currentColor. */
+    opacity?: number;
 }
 
 export interface IconData {
